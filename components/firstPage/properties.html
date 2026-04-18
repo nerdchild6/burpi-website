@@ -1,0 +1,134 @@
+<!-- Google Fonts: Prompt for Thai & English -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* Base Container */
+  .supp-site-properties-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 24px;
+    background-color: #ffffff;
+    border-top: 2px solid #FDF6F5; /* Subtle top border based on the image's top edge */
+    font-family: 'Prompt', sans-serif;
+    color: #4A4A4A;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  /* Individual Property Item */
+  .supp-site-property-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  /* Hover effect for interactivity requirement */
+  .supp-site-property-item:hover {
+    transform: translateY(-2px);
+    color: #B21655;
+  }
+
+  /* Icon Wrapper */
+  .supp-site-property-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  /* SVG Styling */
+  .supp-site-property-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .supp-site-properties-bar {
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .supp-site-properties-bar {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      justify-content: center;
+      column-gap: 32px;
+      row-gap: 20px;
+      padding: 24px 16px;
+    }
+    .supp-site-property-item {
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .supp-site-properties-bar {
+      grid-template-columns: 1fr;
+      justify-content: flex-start;
+      row-gap: 16px;
+    }
+    .supp-site-property-item {
+      font-size: 14px;
+      justify-content: flex-start;
+    }
+  }
+</style>
+
+<div class="supp-site-properties-bar">
+  <!-- Property 1 -->
+  <div class="supp-site-property-item">
+    <div class="supp-site-property-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#B21655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M8 12l3 3 5-6"></path>
+      </svg>
+    </div>
+    <span>Creatine 3g (Purest Form)</span>
+  </div>
+
+  <!-- Property 2 -->
+  <div class="supp-site-property-item">
+    <div class="supp-site-property-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#B21655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M8 12l3 3 5-6"></path>
+      </svg>
+    </div>
+    <span>มี Burpine™ เทคโนโลยีลดบวม</span>
+  </div>
+
+  <!-- Property 3 -->
+  <div class="supp-site-property-item">
+    <div class="supp-site-property-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#B21655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M8 12l3 3 5-6"></path>
+      </svg>
+    </div>
+    <span>ช่วยเร่งการเผาผลาญ</span>
+  </div>
+
+  <!-- Property 4 -->
+  <div class="supp-site-property-item">
+    <div class="supp-site-property-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#B21655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M8 12l3 3 5-6"></path>
+      </svg>
+    </div>
+    <span>30 Servings</span>
+  </div>
+</div>
