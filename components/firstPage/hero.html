@@ -1,8 +1,8 @@
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap');
 
 .supp-site-wrapper {
-  font-family: 'Prompt', sans-serif !important;
+  font-family: 'Kanit', 'Leelawadee UI', 'Tahoma', sans-serif !important;
   background: linear-gradient(135deg, #fcf3f3 0%, #f7e8ea 100%);
   color: #2b2b2b;
   padding: 5rem 2rem;
@@ -11,10 +11,18 @@
   align-items: center;
   box-sizing: border-box;
   width: 100%;
+  text-rendering: optimizeLegibility !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
 }
 
-.supp-site-wrapper * {
+div.supp-site-wrapper * {
   box-sizing: inherit;
+  text-transform: none !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  font-variant-ligatures: normal !important;
+  font-feature-settings: "liga" 1, "kern" 1, "mark" 1, "mkmk" 1 !important;
 }
 
 .supp-site-container {
@@ -31,30 +39,37 @@
   max-width: 580px;
 }
 
-/* Added !important to override Elementor's global typography settings */
 .supp-site-title {
-  font-size: clamp(2rem, 4vw, 3.5rem) !important;
-  line-height: 1.5 !important; 
+  /* Using fixed px fallback for browsers struggling with rem subpixel math */
+  font-size: clamp(32px, 4vw, 56px) !important;
+  line-height: 1.4 !important; 
   font-weight: 700 !important;
   margin: 0 0 1.5rem 0 !important;
   color: #333333 !important;
   padding: 0 !important;
+  letter-spacing: 0.5px !important;
 }
 
 .supp-site-title-pink {
   color: #ff006b !important;
   display: block !important;
-  line-height: 1.5 !important;
+  line-height: 1.4 !important;
 }
 
-/* Forced line-height and margin with !important to prevent overlap */
 .supp-site-description {
-  font-size: 1.125rem !important;
+  /* CRITICAL FIX: Explicit pixel size stops fractional rendering glitches */
+  font-size: 18px !important; 
   color: #666666 !important;
   margin: 0 0 2.5rem 0 !important;
   line-height: 1.8 !important;
   font-weight: 400 !important;
   padding: 0 !important;
+  letter-spacing: 0.2px !important;
+  
+  /* GPU Acceleration hack to bypass Chrome/Windows CPU subpixel text rendering bugs */
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+  -webkit-font-smoothing: subpixel-antialiased !important;
 }
 
 .supp-site-btn {
@@ -67,7 +82,7 @@
   border-radius: 50px !important;
   text-decoration: none !important;
   font-weight: 500 !important;
-  font-size: 1.125rem !important;
+  font-size: 18px !important;
   transition: transform 0.3s ease, box-shadow 0.3s ease !important;
   box-shadow: 0 10px 20px -5px rgba(255, 75, 139, 0.4) !important;
   border: none !important;
@@ -95,7 +110,6 @@
   box-shadow: 0 10px 70px 10px rgba(240, 110, 150, 0.15) !important; 
 }
 
-/* Forced border-radius with !important to defeat Elementor global image resets */
 .supp-site-main-img {
   width: 100% !important;
   height: auto !important;
@@ -136,19 +150,20 @@
 .supp-site-badge-text {
   display: flex !important;
   flex-direction: column !important;
+  text-align: left !important;
 }
 
 .supp-site-badge-title {
   font-weight: 600 !important;
   color: #333333 !important;
-  font-size: 1.15rem !important;
+  font-size: 18px !important;
   line-height: 1.2 !important;
   margin: 0 !important;
 }
 
 .supp-site-badge-subtitle {
   color: #888888 !important;
-  font-size: 0.95rem !important;
+  font-size: 15px !important;
   line-height: 1.2 !important;
   margin-top: 0.2rem !important;
 }
@@ -224,11 +239,11 @@
   }
   
   .supp-site-badge-title {
-    font-size: 1.05rem !important;
+    font-size: 16px !important;
   }
   
   .supp-site-badge-subtitle {
-    font-size: 0.85rem !important;
+    font-size: 14px !important;
   }
 }
 </style>
@@ -245,8 +260,7 @@
       </h1>
       
       <p class="supp-site-description supp-site-animate-in supp-site-delay-2">
-        ครั้งแรกกับ Creatine Lean-Muscle ที่ออกแบบมาเพื่อ สรีระผู้หญิงโดยเฉพาะ
-        ช่วยลดอาการบวมน้ำ เพิ่มความกระชับ และบูสต์พลังงานในทุกกิจกรรม
+        ครั้งแรกกับ Creatine Lean-Muscle ที่ออกแบบมาเพื่อ สรีระผู้หญิงโดยเฉพาะ ช่วยลดอาการบวมน้ำ เพิ่มความกระชับ และบูสต์พลังงานในทุกกิจกรรม
       </p>
       
       <div class="supp-site-animate-in supp-site-delay-3">
