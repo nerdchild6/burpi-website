@@ -2,19 +2,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
 
 .supp-site-wrapper {
-  font-family: 'Prompt', sans-serif;
-  background: linear-gradient(135deg, #fdf6f5 0%, #f6eaea 100%);
+  font-family: 'Prompt', sans-serif !important;
+  background: linear-gradient(135deg, #fcf3f3 0%, #f7e8ea 100%);
   color: #2b2b2b;
   padding: 5rem 2rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
   box-sizing: border-box;
-  min-height: 80vh;
+  width: 100%;
 }
 
-.supp-site-wrapper *, .supp-site-wrapper *::before, .supp-site-wrapper *::after {
+.supp-site-wrapper * {
   box-sizing: inherit;
 }
 
@@ -32,48 +31,53 @@
   max-width: 580px;
 }
 
+/* Added !important to override Elementor's global typography settings */
 .supp-site-title {
-  font-size: clamp(2.5rem, 4vw, 3.8rem);
-  line-height: 1.15;
-  font-weight: 700;
-  margin: 0 0 1.5rem 0;
-  color: #333333;
+  font-size: clamp(2rem, 4vw, 3.5rem) !important;
+  line-height: 1.5 !important; 
+  font-weight: 700 !important;
+  margin: 0 0 1.5rem 0 !important;
+  color: #333333 !important;
+  padding: 0 !important;
 }
 
 .supp-site-title-pink {
-  color: #ff006b;
-  display: block;
+  color: #ff006b !important;
+  display: block !important;
+  line-height: 1.5 !important;
 }
 
+/* Forced line-height and margin with !important to prevent overlap */
 .supp-site-description {
-  font-size: 1.125rem;
-  color: #666666;
-  margin: 0 0 2.5rem 0;
-  line-height: 1.6;
-  font-weight: 400;
+  font-size: 1.125rem !important;
+  color: #666666 !important;
+  margin: 0 0 2.5rem 0 !important;
+  line-height: 1.8 !important;
+  font-weight: 400 !important;
+  padding: 0 !important;
 }
 
 .supp-site-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: linear-gradient(90deg, #d4145a 0%, #ff4b8b 100%);
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  background: linear-gradient(90deg, #d4145a 0%, #ff4b8b 100%) !important;
   color: #ffffff !important;
-  padding: 1rem 2.25rem;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 1.125rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 10px 20px -5px rgba(255, 75, 139, 0.4);
-  border: none;
-  cursor: pointer;
+  padding: 1rem 2.25rem !important;
+  border-radius: 50px !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  font-size: 1.125rem !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  box-shadow: 0 10px 20px -5px rgba(255, 75, 139, 0.4) !important;
+  border: none !important;
+  cursor: pointer !important;
 }
 
 .supp-site-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 25px -5px rgba(255, 75, 139, 0.6);
-  color: #ffffff;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 15px 25px -5px rgba(255, 75, 139, 0.6) !important;
+  color: #ffffff !important;
 }
 
 .supp-site-image-container {
@@ -87,60 +91,66 @@
   position: relative;
   width: 100%;
   max-width: 520px;
-  border-radius: 40px;
-  box-shadow: 0 10px 70px 10px rgba(240, 110, 150, 0.35); /* Soft pink glow */
+  border-radius: 40px !important;
+  box-shadow: 0 10px 70px 10px rgba(240, 110, 150, 0.15) !important; 
 }
 
+/* Forced border-radius with !important to defeat Elementor global image resets */
 .supp-site-main-img {
-  width: 100%;
-  height: auto;
-  border-radius: 40px;
-  display: block;
-  object-fit: cover;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 40px !important; 
+  display: block !important;
+  object-fit: cover !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .supp-site-badge {
-  position: absolute;
-  bottom: -24px;
-  right: -24px;
-  background: #ffffff;
-  padding: 1rem 1.6rem;
-  border-radius: 20px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  z-index: 2;
-  white-space: nowrap;
+  position: absolute !important;
+  bottom: -24px !important;
+  right: -24px !important;
+  background: #ffffff !important;
+  padding: 1rem 1.6rem !important;
+  border-radius: 20px !important;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.25rem !important;
+  z-index: 2 !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
 }
 
 .supp-site-badge-icon {
-  width: 48px;
-  height: 48px;
-  background-color: #fcf1f5;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 48px !important;
+  height: 48px !important;
+  background-color: #fcf1f5 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 .supp-site-badge-text {
-  display: flex;
-  flex-direction: column;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
 .supp-site-badge-title {
-  font-weight: 600;
-  color: #333333;
-  font-size: 1.15rem;
-  line-height: 1.2;
+  font-weight: 600 !important;
+  color: #333333 !important;
+  font-size: 1.15rem !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
 }
 
 .supp-site-badge-subtitle {
-  color: #888888;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  margin-top: 0.2rem;
+  color: #888888 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.2 !important;
+  margin-top: 0.2rem !important;
 }
 
 /* Base animations */
@@ -168,57 +178,57 @@
 /* Responsive adjustments */
 @media (max-width: 991px) {
   .supp-site-wrapper {
-    padding: 4rem 1.5rem;
+    padding: 4rem 1.5rem !important;
   }
   
   .supp-site-container {
-    flex-direction: column;
-    text-align: center;
-    gap: 3.5rem;
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 3.5rem !important;
   }
   
   .supp-site-content {
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
   }
   
   .supp-site-image-container {
-    width: 100%;
-    justify-content: center;
+    width: 100% !important;
+    justify-content: center !important;
   }
   
   .supp-site-image-inner {
-    max-width: 100%;
+    max-width: 100% !important;
   }
   
   .supp-site-badge {
-    right: 50%;
-    transform: translateX(50%);
-    bottom: -32px;
+    right: 50% !important;
+    transform: translateX(50%) !important;
+    bottom: -32px !important;
   }
 }
 
 @media (max-width: 480px) {
   .supp-site-badge {
-    padding: 0.8rem 1.2rem;
-    gap: 1rem;
-    width: 90%;
-    justify-content: center;
+    padding: 0.8rem 1.2rem !important;
+    gap: 1rem !important;
+    width: 90% !important;
+    justify-content: center !important;
   }
   
   .supp-site-badge-icon {
-    width: 40px;
-    height: 40px;
+    width: 40px !important;
+    height: 40px !important;
   }
   
   .supp-site-badge-title {
-    font-size: 1.05rem;
+    font-size: 1.05rem !important;
   }
   
   .supp-site-badge-subtitle {
-    font-size: 0.85rem;
+    font-size: 0.85rem !important;
   }
 }
 </style>
@@ -254,8 +264,8 @@
     <!-- Right Image -->
     <div class="supp-site-image-container supp-site-animate-in supp-site-delay-4">
       <div class="supp-site-image-inner">
-        <!-- REPLACE SRC BELOW WITH THE ACTUAL WORDPRESS MEDIA LIBRARY LINK FOR MODEL IMAGE -->
-        <img src="https://via.placeholder.com/600x600/E8E0DF/8B8B8B?text=Model+Image+Here" alt="Creatine for Women" class="supp-site-main-img">
+        <!-- REPLACE SRC BELOW WITH THE ACTUAL WORDPRESS MEDIA LIBRARY LINK -->
+        <img src="https://targacar.com/wp-content/uploads/994c286af16992e9d8f843843be129fad7eafdc1.png" alt="Creatine for Women" class="supp-site-main-img">
         
         <div class="supp-site-badge">
           <div class="supp-site-badge-icon">
@@ -274,8 +284,3 @@
 
   </div>
 </div>
-
-<script>
-  // Self-contained JavaScript logic can be placed here if mobile menu or slider logic is appended in the future.
-  // CSS handles the current hover states, animations, and responsive breakpoints cleanly.
-</script>
