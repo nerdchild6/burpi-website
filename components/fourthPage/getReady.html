@@ -1,0 +1,185 @@
+<style>
+/* 
+  Color Palette:
+  Dark Pink (Left): #c4145b
+  Light Pink (Right): #fb608d
+  Background/Text: #ffffff
+*/
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+.supp-site-cta-wrapper {
+  /* Container to mimic the light gray background from Figma, can be adjusted or removed in WordPress */
+  padding: 60px 20px;
+  background-color: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.supp-site-cta-box {
+  background: linear-gradient(90deg, #c4145b 0%, #fb608d 100%);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 950px;
+  padding: 64px 40px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Kanit', sans-serif;
+  text-align: center;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 15px 35px rgba(196, 20, 91, 0.15);
+}
+
+.supp-site-cta-watermark {
+  /* The large "b" watermark on the right side */
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  transform: translateY(-50%);
+  font-size: 450px;
+  font-weight: 800;
+  color: rgba(160, 10, 60, 0.12); /* Darker shade of pink with low opacity */
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.supp-site-cta-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.supp-site-cta-heading {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+}
+
+.supp-site-cta-subheading {
+  font-size: 18px;
+  font-weight: 300;
+  margin: 0 0 40px 0;
+  opacity: 0.95;
+}
+
+.supp-site-cta-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.supp-site-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  min-width: 190px;
+  cursor: pointer;
+}
+
+.supp-site-cta-btn-primary {
+  background-color: #ffffff;
+  color: #c4145b;
+  border: 2px solid #ffffff;
+}
+
+.supp-site-cta-btn-primary:hover {
+  background-color: #fdfdfd;
+  color: #a80e4b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.supp-site-cta-btn-secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.supp-site-cta-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .supp-site-cta-box {
+    padding: 48px 24px;
+    border-radius: 20px;
+  }
+
+  .supp-site-cta-heading {
+    font-size: 26px;
+  }
+
+  .supp-site-cta-subheading {
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .supp-site-cta-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .supp-site-cta-btn {
+    width: 100%;
+  }
+
+  .supp-site-cta-watermark {
+    font-size: 300px;
+    right: -30px;
+  }
+}
+</style>
+
+<div class="supp-site-cta-wrapper">
+  <div class="supp-site-cta-box">
+    <!-- Replace this text with an <img> tag if you have a specific vector graphic for the watermark -->
+    <div class="supp-site-cta-watermark">b</div>
+    
+    <div class="supp-site-cta-content">
+      <h2 class="supp-site-cta-heading">พร้อมที่จะเริ่ม ความเปลี่ยนแปลง ของคุณหรือยัง?</h2>
+      <p class="supp-site-cta-subheading">เข้าร่วมเป็นส่วนหนึ่งของสาวๆ BURPI ที่มั่นใจในตัวเองในทุกๆ วัน</p>
+      
+      <div class="supp-site-cta-actions">
+        <!-- Replace href="#" with actual destination links -->
+        <a href="#" class="supp-site-cta-btn supp-site-cta-btn-primary">ดูสินค้าทั้งหมด</a>
+        <a href="#" class="supp-site-cta-btn supp-site-cta-btn-secondary">ปรึกษาผู้เชี่ยวชาญ</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Vanilla JS for any necessary interactions
+  // Currently, hover states and responsive layouts are handled entirely via CSS for better performance.
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.supp-site-cta-btn');
+    
+    // Optional: Add ripple effect or tracking on click
+    buttons.forEach(button => {
+      button.addEventListener('click', function(e) {
+        // e.preventDefault(); 
+        // Uncomment if you want to handle routing via JS or add animation before navigation
+        console.log('CTA Button clicked:', this.textContent.trim());
+      });
+    });
+  });
+</script>
