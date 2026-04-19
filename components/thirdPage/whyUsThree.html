@@ -1,0 +1,234 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+  .supp-site-whyus-section {
+    --whyus-bg: #FD006A;
+    --whyus-card-bg: #FFFFFF;
+    --whyus-title-color: #FFFFFF;
+    --whyus-card-title-color: #FD006A;
+    --whyus-card-desc-color: #6B7280;
+    --whyus-icon-bg: #F5EFEB;
+    
+    background-color: var(--whyus-bg);
+    padding: 100px 20px;
+    font-family: 'Prompt', sans-serif;
+    overflow: hidden;
+  }
+
+  .supp-site-whyus-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .supp-site-whyus-title {
+    text-align: center;
+    color: var(--whyus-title-color);
+    font-size: 40px;
+    font-weight: 600;
+    margin-bottom: 60px;
+    margin-top: 0;
+    letter-spacing: -0.5px;
+  }
+
+  .supp-site-whyus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .supp-site-whyus-card {
+    background-color: var(--whyus-card-bg);
+    border-radius: 28px;
+    padding: 40px 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    
+    /* Animation Base */
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.3s ease;
+  }
+
+  /* State applied via JS Observation */
+  .supp-site-whyus-card.supp-site-is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .supp-site-whyus-card.supp-site-is-visible:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .supp-site-whyus-icon-wrapper {
+    background-color: var(--whyus-icon-bg);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transition: transform 0.3s ease;
+  }
+
+  .supp-site-whyus-card.supp-site-is-visible:hover .supp-site-whyus-icon-wrapper {
+    transform: scale(1.1);
+  }
+
+  .supp-site-whyus-icon {
+    object-fit: cover;
+  }
+
+  .supp-site-whyus-card-title {
+    color: var(--whyus-card-title-color);
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+  }
+
+  .supp-site-whyus-card-desc {
+    color: var(--whyus-card-desc-color);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 1024px) {
+    .supp-site-whyus-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .supp-site-whyus-title {
+      font-size: 36px;
+      margin-bottom: 48px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .supp-site-whyus-section {
+      padding: 60px 16px;
+    }
+    .supp-site-whyus-grid {
+      grid-template-columns: 1fr;
+    }
+    .supp-site-whyus-title {
+      font-size: 28px;
+      margin-bottom: 32px;
+    }
+    .supp-site-whyus-card {
+      padding: 32px 24px;
+      border-radius: 24px;
+    }
+  }
+</style>
+
+<div class="supp-site-whyus-section">
+  <div class="supp-site-whyus-container">
+    <h2 class="supp-site-whyus-title">ทำไมต้อง BURPI</h2>
+    
+    <div class="supp-site-whyus-grid">
+      <!-- Card 1 -->
+      <div class="supp-site-whyus-card">
+        <div class="supp-site-whyus-icon-wrapper">
+          <!-- TODO: Insert WordPress Media Library link here for the Flower/Berry icon -->
+          <img src="https://targacar.com/wp-content/uploads/Dandelion-1.png" alt="Berry Icon" class="supp-site-whyus-icon">
+        </div>
+        <h3 class="supp-site-whyus-card-title">สกัดจากเยอรมัน</h3>
+        <p class="supp-site-whyus-card-desc">ครีเอทินบริสุทธิ์ 99.95% ผ่านมาตรฐาน GMP ระดับยุโรป ปลอดสารเจือปน ไม่มีสารต้องห้าม</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="supp-site-whyus-card">
+        <div class="supp-site-whyus-icon-wrapper">
+          <!-- TODO: Insert WordPress Media Library link here for the Leaf icon -->
+          <img src="https://targacar.com/wp-content/uploads/Cranberry.png" alt="Leaf Icon" class="supp-site-whyus-icon">
+        </div>
+        <h3 class="supp-site-whyus-card-title">Burpine™ Formula</h3>
+        <p class="supp-site-whyus-card-desc">สูตรเฉพาะที่พัฒนา 3 ปี ผสมสารจากธรรมชาติที่ช่วยให้ผู้หญิงได้ประโยชน์สูงสุด โดยไม่มีผลข้างเคียง</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="supp-site-whyus-card">
+        <div class="supp-site-whyus-icon-wrapper">
+          <!-- TODO: Insert WordPress Media Library link here for the Plant Pot icon -->
+          <img src="https://targacar.com/wp-content/uploads/Cactas.png" alt="Plant Icon" class="supp-site-whyus-icon">
+        </div>
+        <h3 class="supp-site-whyus-card-title">ไม่มีอาการบวมน้ำ</h3>
+        <p class="supp-site-whyus-card-desc">Dandelion + Cactus ช่วยระบบน้ำในร่างกาย ไม่มีอาการบวมน้ำ ผิวกระจ่างขึ้นภายใน 7 วัน</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="supp-site-whyus-card">
+        <div class="supp-site-whyus-icon-wrapper">
+          <!-- TODO: Insert WordPress Media Library link here for the Berry/Flower icon -->
+          <img src="https://targacar.com/wp-content/uploads/Dandelion-1.png" alt="Berry Icon" class="supp-site-whyus-icon">
+        </div>
+        <h3 class="supp-site-whyus-card-title">แข็งแรง + อ่อนโยน</h3>
+        <p class="supp-site-whyus-card-desc">เพิ่มความแข็งแรงและ Lean Muscle โดยไม่ต้องสังเวยความเป็นตัวเอง เข้มแข็งและอ่อนโยนได้พร้อมกัน</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="supp-site-whyus-card">
+        <div class="supp-site-whyus-icon-wrapper">
+          <!-- TODO: Insert WordPress Media Library link here for the Leaf icon -->
+          <img src="https://targacar.com/wp-content/uploads/Cranberry.png" alt="Leaf Icon" class="supp-site-whyus-icon">
+        </div>
+        <h3 class="supp-site-whyus-card-title">รสชาติที่หลงรัก</h3>
+        <p class="supp-site-whyus-card-desc">รสชาติที่คัดสรรสำหรับผู้หญิงอยากดื่มทุกวัน</p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="supp-site-whyus-card">
+        <div class="supp-site-whyus-icon-wrapper">
+          <!-- TODO: Insert WordPress Media Library link here for the Plant Pot icon -->
+          <img src="https://targacar.com/wp-content/uploads/Cactas.png" alt="Plant Icon" class="supp-site-whyus-icon">
+        </div>
+        <h3 class="supp-site-whyus-card-title">มีผลรับรองจากผู้เชี่ยวชาญ</h3>
+        <p class="supp-site-whyus-card-desc">ข้อมูลผ่านการรับรองจากผู้เชี่ยวชาญด้านโภชนาการสำหรับผู้หญิงโดยเฉพาะ ปลอดภัย 100%</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.supp-site-whyus-card');
+    
+    // Intersection Observer for scroll animation
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('supp-site-is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -50px 0px',
+      threshold: 0.1
+    });
+
+    cards.forEach((card, index) => {
+      // Dynamic staggered delay based on the index
+      card.style.transitionDelay = `${index * 0.1}s`;
+      observer.observe(card);
+
+      // Reset delay on hover so the CSS hover effects kick in instantly
+      card.addEventListener('mouseenter', () => {
+        card.style.transitionDelay = '0s';
+      });
+      
+      // Optionally re-apply a slight delay when mouse leaves to keep smoothness
+      card.addEventListener('mouseleave', () => {
+        card.style.transitionDelay = '0s';
+      });
+    });
+  });
+</script>
