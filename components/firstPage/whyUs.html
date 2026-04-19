@@ -4,154 +4,157 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  /* 
-   * CSS Prefix: supp-site-
+  /* * CSS Prefix: brp-widget-
    * Scoped styles to prevent conflicts with WordPress/Elementor themes 
    */
 
-  .supp-site-container {
-    --supp-site-color-primary: #F7006E; /* Bright Pink */
-    --supp-site-color-primary-light: #FDF1F5;
-    --supp-site-color-grey-light: #F4F4F4;
-    --supp-site-color-text-dark: #2B2B2B;
-    --supp-site-color-text-muted: #6B6B6B;
-    --supp-site-color-error-icon: #D9465B;
-    --supp-site-color-error-bg: #F9E2E5;
+  .brp-widget-wrapper {
+    /* Color Palette Extracted from Design */
+    --brp-color-primary: #F30067;       /* Bright Pink */
+    --brp-color-card-pos-bg: #FBEAF1;   /* Light Pink Card BG */
+    --brp-color-card-neg-bg: #F3F4F6;   /* Light Grey Card BG */
+    --brp-color-icon-neg-bg: #F8E3E6;   /* Soft Red/Pink for X Icon BG */
+    --brp-color-icon-neg: #D33B4D;      /* Red X Icon */
+    --brp-color-text-main: #333333;
+    --brp-color-text-muted: #666666;
     
+    /* Variables */
     font-family: 'Prompt', sans-serif;
-    color: var(--supp-site-color-text-dark);
+    color: var(--brp-color-text-main);
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 60px 20px;
+    padding: 80px 24px;
     box-sizing: border-box;
     line-height: 1.5;
   }
 
-  .supp-site-container *, 
-  .supp-site-container *::before, 
-  .supp-site-container *::after {
+  .brp-widget-wrapper *, 
+  .brp-widget-wrapper *::before, 
+  .brp-widget-wrapper *::after {
     box-sizing: inherit;
   }
 
-  .supp-site-row {
-    display: flex;
-    flex-wrap: wrap;
+  /* Main Layout Grid */
+  .brp-widget-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
     align-items: center;
-    gap: 50px;
   }
 
-  /* Left Side: Image and Badge */
-  .supp-site-col-image {
-    flex: 1 1 45%;
+  /* --- LEFT COLUMN: IMAGE & BADGE --- */
+  .brp-widget-image-col {
     position: relative;
-    max-width: 600px;
+    max-width: 540px;
     margin: 0 auto;
+    width: 100%;
   }
 
-  .supp-site-image-wrapper {
+  .brp-widget-image-container {
     position: relative;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
-    /* Subtle hover effect for interactivity */
-    transition: transform 0.4s ease;
+    border-radius: 32px; /* Large rounded corners from design */
+    overflow: visible; /* Important for badge overlap */
   }
 
-  .supp-site-image-wrapper:hover {
-    transform: translateY(-5px);
-  }
-
-  .supp-site-main-img {
+  .brp-widget-main-img {
     width: 100%;
     height: auto;
     display: block;
     object-fit: cover;
-    aspect-ratio: 4 / 4.5;
+    border-radius: 32px !important;
+    aspect-ratio: 4 / 4.8; /* Adjusted for portrait proportion */
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease;
   }
 
-  .supp-site-badge {
+  .brp-widget-image-container:hover .brp-widget-main-img {
+    transform: translateY(-8px);
+  }
+
+  /* Overlapping Pink Badge */
+  .brp-widget-badge {
     position: absolute;
-    top: -20px;
-    right: -20px;
-    background-color: var(--supp-site-color-primary);
-    color: white;
-    width: 140px;
-    height: 140px;
+    top: -24px;
+    right: -24px;
+    background-color: var(--brp-color-primary);
+    color: #ffffff;
+    width: 156px;
+    height: 156px;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    box-shadow: 0 10px 20px rgba(247, 0, 110, 0.3);
-    z-index: 2;
-    padding: 15px;
-    /* Gentle pulsing animation for the badge */
-    animation: supp-site-pulse 3s infinite ease-in-out;
+    box-shadow: 0 16px 32px rgba(243, 0, 103, 0.3);
+    z-index: 10;
+    padding: 20px;
+    animation: brp-pulse-subtle 4s infinite ease-in-out;
   }
 
-  @keyframes supp-site-pulse {
-    0% { transform: scale(1); box-shadow: 0 10px 20px rgba(247, 0, 110, 0.3); }
-    50% { transform: scale(1.05); box-shadow: 0 15px 30px rgba(247, 0, 110, 0.4); }
-    100% { transform: scale(1); box-shadow: 0 10px 20px rgba(247, 0, 110, 0.3); }
-  }
-
-  .supp-site-badge strong {
-    font-size: 16px;
+  .brp-widget-badge strong {
+    font-size: 17px;
     font-weight: 600;
     line-height: 1.2;
     margin-bottom: 4px;
-    display: block;
+    letter-spacing: 0.3px;
   }
 
-  .supp-site-badge span {
-    font-size: 12px;
+  .brp-widget-badge span {
+    font-size: 13px;
     font-weight: 300;
-    line-height: 1.2;
+    line-height: 1.25;
     opacity: 0.95;
   }
 
-  /* Right Side: Content and Feature Cards */
-  .supp-site-col-content {
-    flex: 1 1 45%;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
+  @keyframes brp-pulse-subtle {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
   }
 
-  .supp-site-heading {
+  /* --- RIGHT COLUMN: CONTENT & CARDS --- */
+  .brp-widget-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .brp-widget-heading {
     margin: 0;
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 600;
-    color: var(--supp-site-color-text-dark);
+    color: var(--brp-color-text-main);
     line-height: 1.3;
+    letter-spacing: -0.5px;
   }
 
-  .supp-site-cards {
+  .brp-widget-cards-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
   }
 
-  /* Reusable Card Pattern */
-  .supp-site-card-whyUs {
+  /* Reusable Card Base */
+  .brp-widget-card {
     display: flex;
     align-items: flex-start;
-    padding: 24px;
-    border-radius: 20px;
-    gap: 20px;
+    padding: 32px;
+    border-radius: 24px;
+    gap: 24px;
     transition: all 0.3s ease;
   }
 
-  .supp-site-card-whyUs:hover {
-    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
-    transform: translateY(-2px);
+  .brp-widget-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
   }
 
-  .supp-site-card-icon {
+  .brp-widget-card-icon {
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -159,49 +162,50 @@
     margin-top: 2px;
   }
 
-  .supp-site-card-content h3 {
-    margin: 0 0 8px 0;
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.4;
+  .brp-widget-card-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
   }
 
-  .supp-site-card-content p {
+  .brp-widget-card-content p {
     margin: 0;
-    font-size: 14px;
-    color: var(--supp-site-color-text-muted);
+    font-size: 15px;
+    color: var(--brp-color-text-muted);
     font-weight: 300;
     line-height: 1.6;
   }
 
-  /* Negative Card Variant (Creatine) */
-  .supp-site-card-negative {
-    background-color: var(--supp-site-color-grey-light);
+  /* Negative Variant (Creatine) */
+  .brp-widget-card-negative {
+    background-color: var(--brp-color-card-neg-bg);
   }
 
-  .supp-site-card-negative .supp-site-card-icon {
-    background-color: var(--supp-site-color-error-bg);
-    color: var(--supp-site-color-error-icon);
+  .brp-widget-card-negative .brp-widget-card-icon {
+    background-color: var(--brp-color-icon-neg-bg);
+    color: var(--brp-color-icon-neg);
   }
 
-  /* Positive Card Variant (Burpine) */
-  .supp-site-card-positive {
-    background-color: var(--supp-site-color-primary-light);
+  /* Positive Variant (Burpine) */
+  .brp-widget-card-positive {
+    background-color: var(--brp-color-card-pos-bg);
   }
 
-  .supp-site-card-positive .supp-site-card-icon {
-    background-color: var(--supp-site-color-primary);
-    color: white;
+  .brp-widget-card-positive .brp-widget-card-icon {
+    background-color: var(--brp-color-primary);
+    color: #ffffff;
   }
 
-  .supp-site-card-positive h3 {
-    color: var(--supp-site-color-primary);
+  .brp-widget-card-positive h3 {
+    color: var(--brp-color-primary);
+    font-weight: 600;
   }
 
-  /* SVG Icons */
-  .supp-site-icon-svg {
-    width: 14px;
-    height: 14px;
+  /* SVG Icon Styles */
+  .brp-widget-svg-icon {
+    width: 16px;
+    height: 16px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2.5;
@@ -209,136 +213,139 @@
     stroke-linejoin: round;
   }
 
-  /* Intersection Observer Fade-in Utility Classes */
-  .supp-site-fade-in {
+  /* Animation Utilities */
+  .brp-animate-up {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
   
-  .supp-site-fade-in.supp-site-visible {
+  .brp-animate-up.brp-visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* Responsive Adjustments */
-  @media (max-width: 991px) {
-    .supp-site-row {
-      flex-direction: column;
-      gap: 60px;
+  /* --- RESPONSIVE MEDIA QUERIES --- */
+  @media (max-width: 992px) {
+    .brp-widget-grid {
+      grid-template-columns: 1fr;
+      gap: 64px;
     }
     
-    .supp-site-col-image, 
-    .supp-site-col-content {
-      flex: 1 1 100%;
-      width: 100%;
-    }
-    
-    .supp-site-heading {
-      font-size: 30px;
+    .brp-widget-heading {
+      font-size: 32px;
       text-align: center;
     }
-    
-    .supp-site-badge {
-      width: 120px;
-      height: 120px;
-      top: -15px;
-      right: -5px;
+  }
+
+  @media (max-width: 768px) {
+    .brp-widget-badge {
+      width: 130px;
+      height: 130px;
+      top: -16px;
+      right: -16px;
+      padding: 16px;
     }
 
-    .supp-site-badge strong {
-      font-size: 14px;
+    .brp-widget-badge strong {
+      font-size: 15px;
     }
     
-    .supp-site-badge span {
+    .brp-widget-badge span {
       font-size: 11px;
     }
   }
 
   @media (max-width: 576px) {
-    .supp-site-container {
-      padding: 40px 15px;
+    .brp-widget-wrapper {
+      padding: 50px 16px;
     }
     
-    .supp-site-heading {
-      font-size: 26px;
+    .brp-widget-heading {
+      font-size: 28px;
       text-align: left;
     }
     
-    .supp-site-card-whyUs {
-      padding: 20px 15px;
-      gap: 15px;
-    }
-    
-    .supp-site-badge {
-      width: 100px;
-      height: 100px;
-      padding: 10px;
-      top: -10px;
-      right: -10px;
+    .brp-widget-card {
+      padding: 24px 20px;
+      gap: 16px;
+      border-radius: 20px;
     }
 
-    .supp-site-badge strong {
-      font-size: 12px;
+    .brp-widget-card-content h3 {
+      font-size: 18px;
     }
     
-    .supp-site-badge span {
+    .brp-widget-badge {
+      width: 110px;
+      height: 110px;
+      top: -12px;
+      right: -12px;
+    }
+
+    .brp-widget-badge strong {
+      font-size: 13px;
+    }
+    
+    .brp-widget-badge span {
       font-size: 10px;
+      line-height: 1.1;
     }
   }
 </style>
 
-<section class="supp-site-container">
-  <div class="supp-site-row">
+<div class="brp-widget-wrapper">
+  <div class="brp-widget-grid">
     
-    <!-- Left Image Column -->
-    <div class="supp-site-col-image supp-site-fade-in">
-      <div class="supp-site-image-wrapper">
-        <!-- Badge -->
-        <div class="supp-site-badge">
+    <!-- Left Column: Image & Badge -->
+    <div class="brp-widget-image-col brp-animate-up">
+      <div class="brp-widget-image-container">
+        
+        <!-- Callout Badge -->
+        <div class="brp-widget-badge">
           <strong>ผลลัพธ์ชัดเจน</strong>
           <span>ไม่ต้องกังวล<br>เรื่องบวม</span>
         </div>
         
-        <!-- Replace 'src' below with WP Media Library URL -->
+        <!-- Replace src with your WordPress Media Library URL -->
         <img src="https://targacar.com/wp-content/uploads/whyUs.png" 
-             alt="Healthy woman exercising" 
-             class="supp-site-main-img" 
+             alt="Healthy woman stretching after taking Burpine supplements" 
+             class="brp-widget-main-img" 
              loading="lazy">
       </div>
     </div>
 
-    <!-- Right Content Column -->
-    <div class="supp-site-col-content">
-      <h2 class="supp-site-heading supp-site-fade-in" style="transition-delay: 0.1s;">
+    <!-- Right Column: Content -->
+    <div class="brp-widget-content-col">
+      <h2 class="brp-widget-heading brp-animate-up" style="transition-delay: 0.1s;">
         ทำไมต้อง Burpine™<br>
         ปัญหากับทางออกที่ชัดเจน
       </h2>
 
-      <div class="supp-site-cards">
+      <div class="brp-widget-cards-wrapper">
         
-        <!-- Negative Card Example (Creatine) -->
-        <div class="supp-site-card-whyUs supp-site-card-negative supp-site-fade-in" style="transition-delay: 0.2s;">
-          <div class="supp-site-card-icon">
-            <svg class="supp-site-icon-svg" viewBox="0 0 24 24">
+        <!-- Negative Card (General Creatine) -->
+        <div class="brp-widget-card brp-widget-card-negative brp-animate-up" style="transition-delay: 0.2s;">
+          <div class="brp-widget-card-icon">
+            <svg class="brp-widget-svg-icon" viewBox="0 0 24 24">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
           </div>
-          <div class="supp-site-card-content">
+          <div class="brp-widget-card-content">
             <h3>Creatine ทั่วไป</h3>
             <p>มักทำให้เกิดอาการ Water Retention หรือ "ตัวบวม" น้ำหนักขึ้นเร็ว หน้าอืด ทำให้ผู้หญิงหลายคนไม่กล้าทาน</p>
           </div>
         </div>
 
-        <!-- Positive Card Solution (Burpine) -->
-        <div class="supp-site-card-whyUs supp-site-card-positive supp-site-fade-in" style="transition-delay: 0.3s;">
-          <div class="supp-site-card-icon">
-            <svg class="supp-site-icon-svg" viewBox="0 0 24 24">
+        <!-- Positive Card (Burpine Solution) -->
+        <div class="brp-widget-card brp-widget-card-positive brp-animate-up" style="transition-delay: 0.3s;">
+          <div class="brp-widget-card-icon">
+            <svg class="brp-widget-svg-icon" viewBox="0 0 24 24">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <div class="supp-site-card-content">
+          <div class="brp-widget-card-content">
             <h3>BURPI with Burpine™</h3>
             <p>ออกแบบมาเพื่อดึงน้ำเข้า "เซลล์กล้ามเนื้อ" โดยตรง ไม่ได้กักเก็บที่ผิวหนัง ช่วยให้กล้ามเนื้อกระชับโดยไม่บวมหน้า</p>
           </div>
@@ -348,38 +355,36 @@
     </div>
 
   </div>
-</section>
+</div>
 
 <script>
   /**
-   * Intersection Observer for scroll animations
-   * Adds 'supp-site-visible' class when elements enter the viewport
+   * Vanilla JS Intersection Observer
+   * Handles scroll-triggered fade-in animations
    */
   document.addEventListener('DOMContentLoaded', () => {
     const observerOptions = {
       root: null,
-      rootMargin: '0px',
-      threshold: 0.15
+      rootMargin: '0px 0px -50px 0px', // Triggers slightly before element enters view
+      threshold: 0.1
     };
 
-    const observer = new IntersectionObserver((entries, observer) => {
+    const animateOnScroll = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('supp-site-visible');
-          // Once animated, we can unobserve if we only want it to animate once
-          observer.unobserve(entry.target);
+          entry.target.classList.add('brp-visible');
+          observer.unobserve(entry.target); // Run animation only once
         }
       });
     }, observerOptions);
 
-    // Select all elements with the fade-in class
-    const elementsToAnimate = document.querySelectorAll('.supp-site-fade-in');
+    const elementsToAnimate = document.querySelectorAll('.brp-animate-up');
     
-    // Fallback for older browsers or if observer fails
+    // Fallback if IntersectionObserver is not supported
     if (!('IntersectionObserver' in window)) {
-      elementsToAnimate.forEach(el => el.classList.add('supp-site-visible'));
+      elementsToAnimate.forEach(el => el.classList.add('brp-visible'));
     } else {
-      elementsToAnimate.forEach(el => observer.observe(el));
+      elementsToAnimate.forEach(el => animateOnScroll.observe(el));
     }
   });
 </script>
