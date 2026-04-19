@@ -1,200 +1,206 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
 
-  .supp-reviews-section {
+  .supp-site-reviews-section {
     font-family: 'Prompt', sans-serif;
-    /* Base background color from design snippet */
     background-color: #EBD4DB; 
     padding: 60px 20px;
     box-sizing: border-box;
     width: 100%;
-    /* Subtle gradient to mimic lighting if needed, but solid color usually matches flat designs best */
-    background: linear-gradient(180deg, #EDD7DE 0%, #E6CDD5 100%); 
   }
 
-  .supp-reviews-container {
+  .supp-site-reviews-container {
     max-width: 1140px;
     margin: 0 auto;
   }
 
-  .supp-reviews-header {
+  .supp-site-reviews-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     margin-bottom: 40px;
   }
 
-  .supp-reviews-title-wrapper {
+  .supp-site-reviews-title-wrapper {
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  .supp-reviews-title {
+  .supp-site-reviews-title {
     font-size: 32px;
-    font-weight: 800; /* Extra bold matching design */
+    font-weight: 800;
     color: #1D1D1F;
     margin: 0;
     line-height: 1.1;
     letter-spacing: -0.02em;
   }
 
-  .supp-reviews-subtitle {
+  .supp-site-reviews-subtitle {
     font-size: 16px;
     color: #6E6E73;
     font-weight: 400;
     margin: 0;
   }
 
-  .supp-reviews-view-all {
+  .supp-site-reviews-view-all {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #B31B54; /* Exact brand pink/burgundy */
+    color: #B31B54;
     font-weight: 600;
     text-decoration: none;
     font-size: 16px;
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
-  .supp-reviews-view-all svg {
+  .supp-site-reviews-view-all svg {
     width: 16px;
     height: 16px;
     fill: currentColor;
     transition: transform 0.2s ease;
   }
 
-  .supp-reviews-view-all:hover {
+  .supp-site-reviews-view-all:hover {
     opacity: 0.8;
   }
 
-  .supp-reviews-view-all:hover svg {
+  .supp-site-reviews-view-all:hover svg {
     transform: translateX(4px);
   }
 
-  .supp-reviews-grid {
+  .supp-site-reviews-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
     align-items: stretch;
   }
 
-  .supp-reviews-card {
+  .supp-site-reviews-card {
     background-color: #FFFFFF;
     border-radius: 28px;
     padding: 32px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03); /* Soft, premium shadow */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .supp-reviews-card:hover {
+  .supp-site-reviews-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 50px rgba(0, 0, 0, 0.06);
   }
 
-  .supp-reviews-stars {
+  .supp-site-reviews-stars {
     display: flex;
     gap: 2px;
-    color: #B31B54; /* Brand color */
+    color: #B31B54;
   }
 
-  .supp-reviews-stars svg {
+  .supp-site-reviews-stars svg {
     width: 18px;
     height: 18px;
     fill: currentColor;
   }
 
-  .supp-reviews-quote {
+  .supp-site-reviews-quote {
     font-size: 15px;
     color: #4A4A4A;
     line-height: 1.6;
     margin: 0;
     font-weight: 400;
-    flex-grow: 1; /* Ensures user profile stays at bottom regardless of text length */
+    flex-grow: 1;
   }
 
-  .supp-reviews-user {
+  .supp-site-reviews-user {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 8px;
   }
 
-  .supp-reviews-avatar {
-    width: 48px;
-    height: 48px;
+  /* --- BULLETPROOF CIRCLE FIX --- */
+  .supp-site-reviews-avatar {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    aspect-ratio: 1 / 1 !important;
+    flex-shrink: 0 !important;
     border-radius: 50% !important;
-    object-fit: cover;
+    object-fit: cover !important;
     background-color: #f0f0f0;
+    display: block !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    border: none !important;
   }
 
-  .supp-reviews-user-info {
+  .supp-site-reviews-user-info {
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
 
-  .supp-reviews-user-name {
+  .supp-site-reviews-user-name {
     font-weight: 700;
     font-size: 15px;
     color: #1D1D1F;
     line-height: 1.2;
   }
 
-  .supp-reviews-user-status {
+  .supp-site-reviews-user-status {
     font-size: 13px;
     color: #86868B;
     font-weight: 400;
   }
 
-  /* Responsive Adjustments */
   @media (max-width: 991px) {
-    .supp-reviews-grid {
+    .supp-site-reviews-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 767px) {
-    .supp-reviews-section {
+    .supp-site-reviews-section {
       padding: 40px 16px;
     }
 
-    .supp-reviews-grid {
+    .supp-site-reviews-grid {
       grid-template-columns: 1fr;
       gap: 16px;
     }
 
-    .supp-reviews-header {
+    .supp-site-reviews-header {
       flex-direction: column;
       align-items: flex-start;
       gap: 16px;
       margin-bottom: 24px;
     }
 
-    .supp-reviews-title {
+    .supp-site-reviews-title {
       font-size: 26px;
     }
 
-    .supp-reviews-card {
+    .supp-site-reviews-card {
       padding: 24px;
       border-radius: 20px;
     }
   }
 </style>
 
-<section class="supp-reviews-section">
-  <div class="supp-reviews-container">
+<section class="supp-site-reviews-section">
+  <div class="supp-site-reviews-container">
     
-    <!-- Top Header & Subtitle -->
-    <div class="supp-reviews-header">
-      <div class="supp-reviews-title-wrapper">
-        <h2 class="supp-reviews-title">รีวิวจากผู้ใช้จริง</h2>
-        <p class="supp-reviews-subtitle">กว่า 10,000+ ผู้หญิงที่เปลี่ยนตัวเองไปกับ burpi</p>
+    <div class="supp-site-reviews-header">
+      <div class="supp-site-reviews-title-wrapper">
+        <h2 class="supp-site-reviews-title">รีวิวจากผู้ใช้จริง</h2>
+        <p class="supp-site-reviews-subtitle">กว่า 10,000+ ผู้หญิงที่เปลี่ยนตัวเองไปกับ burpi</p>
       </div>
-      <a href="#" class="supp-reviews-view-all">
+      <a href="#" class="supp-site-reviews-view-all">
         ดูทั้งหมด 
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -202,65 +208,58 @@
       </a>
     </div>
 
-    <!-- Reviews Grid -->
-    <div class="supp-reviews-grid">
+    <div class="supp-site-reviews-grid">
       
-      <!-- Review Card 1 -->
-      <div class="supp-reviews-card">
-        <div class="supp-reviews-stars">
+      <div class="supp-site-reviews-card">
+        <div class="supp-site-reviews-stars">
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         </div>
-        <p class="supp-reviews-quote">"ดื่มมา 2 สัปดาห์ รู้สึกเบาสบายตัวขึ้นมากค่ะ รสชาติอร่อยมาก เหมือนน้ำผลไม้ปกติเลย ไม่เหม็นยา ชอบมากค่ะ"</p>
-        <div class="supp-reviews-user">
-          <!-- INSERT WORDPRESS MEDIA LIBRARY URL FOR AVATAR -->
-          <img src="https://targacar.com/wp-content/uploads/cusOne.jpg" alt="คุณแพรวา" class="supp-reviews-avatar">
-          <div class="supp-reviews-user-info">
-            <span class="supp-reviews-user-name">คุณแพรวา</span>
-            <span class="supp-reviews-user-status">Verified Buyer</span>
+        <p class="supp-site-reviews-quote">"ดื่มมา 2 สัปดาห์ รู้สึกเบาสบายตัวขึ้นมากค่ะ รสชาติอร่อยมาก เหมือนน้ำผลไม้ปกติเลย ไม่เหม็นยา ชอบมากค่ะ"</p>
+        <div class="supp-site-reviews-user">
+          <img src="https://targacar.com/wp-content/uploads/cusOne.jpg" alt="คุณแพรวา" class="supp-site-reviews-avatar">
+          <div class="supp-site-reviews-user-info">
+            <span class="supp-site-reviews-user-name">คุณแพรวา</span>
+            <span class="supp-site-reviews-user-status">Verified Buyer</span>
           </div>
         </div>
       </div>
 
-      <!-- Review Card 2 -->
-      <div class="supp-reviews-card">
-        <div class="supp-reviews-stars">
+      <div class="supp-site-reviews-card">
+        <div class="supp-site-reviews-stars">
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         </div>
-        <p class="supp-reviews-quote">"เป็นคนระบบเผาผลาญไม่ดี พอเริ่มดื่มตัวนี้คู่กับการเดินเร็ว รู้สึกเหงื่อออกดีมาก และสัดส่วนลดลงเห็นได้ชัดเจน"</p>
-        <div class="supp-reviews-user">
-          <!-- INSERT WORDPRESS MEDIA LIBRARY URL FOR AVATAR -->
-          <img src="https://targacar.com/wp-content/uploads/cusTwo.jpg" alt="คุณจอย" class="supp-reviews-avatar">
-          <div class="supp-reviews-user-info">
-            <span class="supp-reviews-user-name">คุณจอย</span>
-            <span class="supp-reviews-user-status">Verified Buyer</span>
+        <p class="supp-site-reviews-quote">"เป็นคนระบบเผาผลาญไม่ดี พอเริ่มดื่มตัวนี้คู่กับการเดินเร็ว รู้สึกเหงื่อออกดีมาก และสัดส่วนลดลงเห็นได้ชัดเจน"</p>
+        <div class="supp-site-reviews-user">
+          <img src="https://targacar.com/wp-content/uploads/cusTwo.jpg" alt="คุณจอย" class="supp-site-reviews-avatar">
+          <div class="supp-site-reviews-user-info">
+            <span class="supp-site-reviews-user-name">คุณจอย</span>
+            <span class="supp-site-reviews-user-status">Verified Buyer</span>
           </div>
         </div>
       </div>
 
-      <!-- Review Card 3 -->
-      <div class="supp-reviews-card">
-        <div class="supp-reviews-stars">
+      <div class="supp-site-reviews-card">
+        <div class="supp-site-reviews-stars">
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
           <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         </div>
-        <p class="supp-reviews-quote">"ช่วยเรื่องบวมน้ำได้ดีจริงๆ ค่ะ ดื่มตอนเช้าแล้วรู้สึกสดชื่น มีพลังทำงานทั้งวัน ไม่เพลียเหมือนยาลดน้ำหนักที่เคยทาน"</p>
-        <div class="supp-reviews-user">
-          <!-- INSERT WORDPRESS MEDIA LIBRARY URL FOR AVATAR -->
-          <img src="https://targacar.com/wp-content/uploads/cusThree.jpg" alt="คุณฟ้า" class="supp-reviews-avatar">
-          <div class="supp-reviews-user-info">
-            <span class="supp-reviews-user-name">คุณฟ้า</span>
-            <span class="supp-reviews-user-status">Verified Buyer</span>
+        <p class="supp-site-reviews-quote">"ช่วยเรื่องบวมน้ำได้ดีจริงๆ ค่ะ ดื่มตอนเช้าแล้วรู้สึกสดชื่น มีพลังทำงานทั้งวัน ไม่เพลียเหมือนยาลดน้ำหนักที่เคยทาน"</p>
+        <div class="supp-site-reviews-user">
+          <img src="https://targacar.com/wp-content/uploads/cusThree.jpg" alt="คุณฟ้า" class="supp-site-reviews-avatar">
+          <div class="supp-site-reviews-user-info">
+            <span class="supp-site-reviews-user-name">คุณฟ้า</span>
+            <span class="supp-site-reviews-user-status">Verified Buyer</span>
           </div>
         </div>
       </div>
