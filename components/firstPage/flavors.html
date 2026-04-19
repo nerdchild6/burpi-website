@@ -1,0 +1,316 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+
+  .supp-site-flavors-namespace {
+    --brand-pink: #FE007B;
+    --brand-pink-hover: #D00064;
+    --text-primary: #333333;
+    --text-secondary: #6B7280;
+    --bg-section: #F4F0EB;
+    
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-section);
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .supp-site-flavors-namespace *,
+  .supp-site-flavors-namespace *::before,
+  .supp-site-flavors-namespace *::after {
+    box-sizing: border-box;
+  }
+
+  .supp-site-flavors-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .supp-site-flavors-title {
+    color: var(--text-primary);
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+  }
+
+  .supp-site-flavors-subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .supp-site-flavors-carousel-container {
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+  }
+
+  .supp-site-flavors-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 10px 0 20px 0;
+    align-items: stretch; /* Ensures cards match height if images vary */
+  }
+
+  .supp-site-flavors-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .supp-site-flavors-card {
+    flex: 0 0 calc(33.333% - 16px);
+    background: #FFFFFF;
+    border-radius: 24px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .supp-site-flavors-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+
+  @media (max-width: 900px) {
+    .supp-site-flavors-card {
+      flex: 0 0 calc(50% - 12px);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .supp-site-flavors-card {
+      flex: 0 0 85%;
+      scroll-snap-align: center;
+    }
+    .supp-site-flavors-track {
+      gap: 16px;
+      padding-left: 20px;
+      padding-right: 20px;
+      margin-left: -20px;
+      margin-right: -20px;
+      width: calc(100% + 40px);
+    }
+  }
+
+  .supp-site-flavors-image-wrapper {
+    width: 100%;
+    /* Removed padding-top hack to allow natural image aspect ratio */
+    display: flex;
+    background-color: transparent; 
+  }
+
+  .supp-site-flavors-image {
+    width: 100%;
+    height: auto; /* Preserves exact aspect ratio of the provided image */
+    display: block;
+    object-fit: contain;
+  }
+
+  .supp-site-flavors-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .supp-site-flavors-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    width: max-content;
+    text-transform: uppercase;
+  }
+
+  .badge-grey { background-color: #F1F5F9; color: #475569; }
+  .badge-blue { background-color: #E0EFFF; color: #2563EB; }
+  .badge-pink { background-color: #FDF2F8; color: var(--brand-pink); }
+  .badge-green { background-color: #DCFCE7; color: #16A34A; }
+
+  .supp-site-flavors-name {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+  }
+
+  .supp-site-flavors-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0 0 24px 0;
+    flex-grow: 1; /* Pushes the button to the bottom align */
+  }
+
+  .supp-site-flavors-btn {
+    width: 100%;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--brand-pink);
+    color: var(--brand-pink);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--brand-pink);
+    color: #FFFFFF;
+  }
+
+  .btn-solid {
+    background-color: var(--brand-pink);
+    border: 2px solid var(--brand-pink);
+    color: #FFFFFF;
+  }
+
+  .btn-solid:hover {
+    background-color: var(--brand-pink-hover);
+    border-color: var(--brand-pink-hover);
+  }
+
+  .supp-site-flavors-pagination {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .supp-site-flavors-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--brand-pink);
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    padding: 0;
+  }
+
+  .supp-site-flavors-dot.active {
+    background-color: var(--brand-pink);
+  }
+</style>
+
+<div class="supp-site-flavors-namespace">
+  <div class="supp-site-flavors-header">
+    <h2 class="supp-site-flavors-title">รสชาติที่คุณจะหลงรัก</h2>
+    <p class="supp-site-flavors-subtitle">ดื่มง่าย อร่อยสดชื่น ปราศจากน้ำตาล 0 แคลอรี่</p>
+  </div>
+
+  <div class="supp-site-flavors-carousel-container">
+    <div class="supp-site-flavors-track" id="supp-site-flavors-track">
+      <!-- Card 1 -->
+      <div class="supp-site-flavors-card">
+        <div class="supp-site-flavors-image-wrapper">
+          <img class="supp-site-flavors-image" src="https://targacar.com/wp-content/uploads/unflavor.png" alt="Unflavored Creatine">
+        </div>
+        <div class="supp-site-flavors-content">
+          <span class="supp-site-flavors-badge badge-grey">BEST FOR MIXING</span>
+          <h3 class="supp-site-flavors-name" style="color: var(--text-primary);">Unflavored</h3>
+          <p class="supp-site-flavors-desc">รสธรรมชาติ ผสมกับเครื่องดื่มโปรดของคุณได้ทุกชนิด โดยไม่เสียรสชาติ</p>
+          <button class="supp-site-flavors-btn btn-outline" type="button">เลือกขนาด</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="supp-site-flavors-card">
+        <div class="supp-site-flavors-image-wrapper">
+          <img class="supp-site-flavors-image" src="https://targacar.com/wp-content/uploads/blueBlurry.png" alt="Blueberry Yogurt Creatine">
+        </div>
+        <div class="supp-site-flavors-content">
+          <span class="supp-site-flavors-badge badge-blue">BEST SELLER</span>
+          <h3 class="supp-site-flavors-name" style="color: var(--brand-pink);">Blueberry Yogurt</h3>
+          <p class="supp-site-flavors-desc">รสบลูเบอร์รี่โยเกิร์ต หอมหวานอมเปรี้ยว นุ่มละมุน ดื่มได้ทุกวัน</p>
+          <button class="supp-site-flavors-btn btn-solid" type="button">เลือกขนาด</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="supp-site-flavors-card">
+        <div class="supp-site-flavors-image-wrapper">
+          <img class="supp-site-flavors-image" src="https://targacar.com/wp-content/uploads/pinkLemonade.png" alt="Pink Lemonade Creatine">
+        </div>
+        <div class="supp-site-flavors-content">
+          <span class="supp-site-flavors-badge badge-pink">REFRESHING</span>
+          <h3 class="supp-site-flavors-name" style="color: var(--text-primary);">Pink Lemonade</h3>
+          <p class="supp-site-flavors-desc">รสพิงค์เลมอนเนด สดชื่นสะใจ เหมาะสำหรับดื่มก่อนออกกำลังกาย</p>
+          <button class="supp-site-flavors-btn btn-outline" type="button">เลือกขนาด</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="supp-site-flavors-card">
+        <div class="supp-site-flavors-image-wrapper">
+          <img class="supp-site-flavors-image" src="https://via.placeholder.com/600x450/dcfce7/16A34A?text=Matcha+Green+Tea" alt="Matcha Green Tea Creatine">
+        </div>
+        <div class="supp-site-flavors-content">
+          <span class="supp-site-flavors-badge badge-green">NEW ARRIVAL</span>
+          <h3 class="supp-site-flavors-name" style="color: var(--text-primary);">Matcha Green Tea</h3>
+          <p class="supp-site-flavors-desc">รสมัทฉะชาเขียว หอมกลิ่นชาแท้ๆ ปลุกความสดชื่นยามเช้าของคุณ</p>
+          <button class="supp-site-flavors-btn btn-outline" type="button">เลือกขนาด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carousel Pagination -->
+  <div class="supp-site-flavors-pagination" id="supp-site-flavors-dots">
+    <button class="supp-site-flavors-dot active" aria-label="Go to slide 1"></button>
+    <button class="supp-site-flavors-dot" aria-label="Go to slide 2"></button>
+    <button class="supp-site-flavors-dot" aria-label="Go to slide 3"></button>
+    <button class="supp-site-flavors-dot" aria-label="Go to slide 4"></button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const track = document.getElementById('supp-site-flavors-track');
+    const dots = document.querySelectorAll('#supp-site-flavors-dots .supp-site-flavors-dot');
+    const cards = document.querySelectorAll('.supp-site-flavors-card');
+    
+    if(!track || dots.length === 0 || cards.length === 0) return;
+
+    track.addEventListener('scroll', function() {
+      const gap = 24; 
+      const cardWidth = cards[0].offsetWidth;
+      let index = Math.round(track.scrollLeft / (cardWidth + gap)); 
+      
+      if(index < 0) index = 0;
+      if(index >= dots.length) index = dots.length - 1;
+      
+      dots.forEach(d => d.classList.remove('active'));
+      dots[index].classList.add('active');
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        const gap = 24;
+        const cardWidth = cards[0].offsetWidth;
+        const scrollTarget = index * (cardWidth + gap);
+        
+        track.scrollTo({
+          left: scrollTarget,
+          behavior: 'smooth'
+        });
+      });
+    });
+  });
+</script>
