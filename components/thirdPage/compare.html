@@ -1,0 +1,280 @@
+<style>
+/* Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+
+/* Main Wrapper */
+.supp-site-comparison-section {
+    background-color: #F8F9FA;
+    padding: 80px 20px;
+    font-family: 'Prompt', sans-serif;
+    box-sizing: border-box;
+}
+
+.supp-site-comparison-section * {
+    box-sizing: border-box;
+}
+
+.supp-site-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Grid Layout */
+.supp-site-comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* Common Card Styles */
+.supp-site-comp-card {
+    padding: 50px 60px;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.supp-site-comp-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Left Card (General) */
+.supp-site-comp-card-left {
+    background-color: #FFFFFF;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+}
+
+/* Right Card (BURPI Product) */
+.supp-site-comp-card-right {
+    background-color: #FCE6EE; /* Soft pink background */
+}
+
+/* Titles */
+.supp-site-comp-title-left {
+    font-size: 34px;
+    font-weight: 600;
+    margin-bottom: 45px;
+    color: #2D3134;
+}
+
+.supp-site-comp-title-right {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 45px;
+    color: #FA1274; /* Vibrant brand pink */
+}
+
+/* List Structure */
+.supp-site-comp-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.supp-site-comp-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* Icons container */
+.supp-site-comp-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+/* Text Stylings */
+.supp-site-comp-text {
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #4A4A4A;
+}
+
+.supp-site-comp-card-right .supp-site-comp-text {
+    color: #333333;
+    font-weight: 600;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+    .supp-site-comp-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .supp-site-comp-card {
+        padding: 40px 30px;
+    }
+    
+    .supp-site-comp-title-left {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    .supp-site-comp-title-right {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+}
+</style>
+
+<section class="supp-site-comparison-section">
+    <div class="supp-site-container">
+        <div class="supp-site-comp-grid">
+            
+            <!-- Left Card: General Creatine -->
+            <div class="supp-site-comp-card supp-site-comp-card-left">
+                <div class="supp-site-comp-title-left">ครีเอทีนทั่วไป</div>
+                
+                <ul class="supp-site-comp-list">
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M17 9L9 17M9 9L17 17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">Creatine ทั่วไป ไม่ระบุแหล่งที่มา ความบริสุทธิ์ไม่แน่นอน</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M17 9L9 17M9 9L17 17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ไม่มีส่วนผสมเสริมพิเศษ สูตรเดียวกับที่ผู้ชายใช้</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M17 9L9 17M9 9L17 17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">อาจทำให้บวมน้ำ (Water Retention) โดยเฉพาะในผู้หญิงที่ฮอร์โมนผันผวน</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M17 9L9 17M9 9L17 17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ให้พลังงานกล้ามเนื้อเท่านั้น ไม่มีประโยชน์ด้านความสวยงาม</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M17 9L9 17M9 9L17 17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ไม่ได้ออกแบบมาสำหรับรอบฮอร์โมนของผู้หญิง</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M17 9L9 17M9 9L17 17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ผงหยาบ ละลายยาก มีกลิ่นและรสขม ต้องบังคับดื่ม</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M17 9L9 17M9 9L17 17" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ออกแบบมาสำหรับผู้ชายหรือนักกีฬาอาชีพ ปริมาณและสูตรเกินความต้องการของผู้หญิง</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Card: BURPI for Women -->
+            <div class="supp-site-comp-card supp-site-comp-card-right">
+                <div class="supp-site-comp-title-right">BURPI for Women</div>
+                
+                <ul class="supp-site-comp-list">
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M8 13.5L11.5 17L18.5 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">Creatine Monohydrate สกัดจากเยอรมัน บริสุทธิ์ 99.95% ผ่านมาตรฐาน GMP</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M8 13.5L11.5 17L18.5 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">มี Burpine™ — สูตรเฉพาะผู้หญิง ผสม Pine Bark, Cranberry, Dandelion, Cactus</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M8 13.5L11.5 17L18.5 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ไม่บวม ไม่อืด Dandelion ช่วยขับน้ำส่วนเกิน รู้สึกเบากายตั้งแต่สัปดาห์แรก</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M8 13.5L11.5 17L18.5 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">เพิ่มพลังงาน + Pine Bark ช่วยผิวกระจ่าง Radiant Health จากภายในสู่ภายนอก</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M8 13.5L11.5 17L18.5 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ส่วนผสมช่วยสมดุลฮอร์โมน ลดอาการ PMS และความล้าในช่วงรอบเดือน</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M8 13.5L11.5 17L18.5 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ผงเนียนละลายง่าย รสชาติให้เลือกสรร ดื่มง่ายเหมือนน้ำผลไม้</div>
+                    </li>
+                    <li class="supp-site-comp-item">
+                        <div class="supp-site-comp-icon">
+                            <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="13" cy="13" r="13" fill="#FA1274"/>
+                                <path d="M8 13.5L11.5 17L18.5 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="supp-site-comp-text">ปริมาณ 3g ต่อวัน เหมาะสมพอดีสำหรับผู้หญิง ไม่มากเกินไม่น้อยเกิน</div>
+                    </li>
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+</section>
