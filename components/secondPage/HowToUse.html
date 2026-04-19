@@ -1,0 +1,237 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+.supp-site-usage-section {
+    font-family: 'Kanit', sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.supp-site-usage-card {
+    flex: 1;
+    min-width: 320px;
+    border-radius: 24px;
+    padding: 40px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.supp-site-usage-card:hover {
+    transform: translateY(-5px);
+}
+
+.supp-site-how-to {
+    background-color: #ffffff;
+    border: 1.5px solid #E83D8E;
+}
+
+.supp-site-who-for {
+    background-color: #FCEFF4;
+    border: 1.5px solid #E83D8E;
+}
+
+.supp-site-card-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333333;
+    margin-top: 0;
+    margin-bottom: 35px;
+}
+
+/* Left Card: How to use */
+.supp-site-step-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.supp-site-step-item:last-child {
+    margin-bottom: 0;
+}
+
+.supp-site-step-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #DE3882;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.supp-site-step-content {
+    display: flex;
+    flex-direction: column;
+    padding-top: 5px;
+}
+
+.supp-site-step-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 6px;
+}
+
+.supp-site-step-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: #666666;
+    line-height: 1.5;
+}
+
+/* Right Card: Who is it for */
+.supp-site-target-pill {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 30px;
+    padding: 14px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+}
+
+.supp-site-target-pill:last-child {
+    margin-bottom: 0;
+}
+
+.supp-site-target-pill:hover {
+    box-shadow: 0 6px 15px rgba(222, 56, 130, 0.1);
+    transform: scale(1.02);
+}
+
+.supp-site-target-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 16px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #DE3882;
+}
+
+.supp-site-target-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.supp-site-target-text {
+    font-size: 15px;
+    font-weight: 400;
+    color: #333333;
+    line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .supp-site-usage-card {
+        padding: 30px 20px;
+    }
+    
+    .supp-site-card-title {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .supp-site-step-number {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        margin-right: 15px;
+    }
+
+    .supp-site-target-pill {
+        padding: 12px 18px;
+    }
+}
+</style>
+
+<div class="supp-site-usage-section">
+    <!-- Left Card: How to use -->
+    <div class="supp-site-usage-card supp-site-how-to">
+        <h2 class="supp-site-card-title">วิธีใช้</h2>
+        
+        <div class="supp-site-step-item">
+            <div class="supp-site-step-number">1</div>
+            <div class="supp-site-step-content">
+                <div class="supp-site-step-title">ผสมกับน้ำเย็น</div>
+                <div class="supp-site-step-desc">เทผง burpi 1 ซอง ลงในน้ำเย็นปริมาณ 250-300 มล.</div>
+            </div>
+        </div>
+        
+        <div class="supp-site-step-item">
+            <div class="supp-site-step-number">2</div>
+            <div class="supp-site-step-content">
+                <div class="supp-site-step-title">เขย่าหรือคนให้เข้ากัน</div>
+                <div class="supp-site-step-desc">คนหรือเชคให้ละลายจนหมด จะได้น้ำพิงค์เลมอนเนดแสนอร่อย</div>
+            </div>
+        </div>
+        
+        <div class="supp-site-step-item">
+            <div class="supp-site-step-number">3</div>
+            <div class="supp-site-step-content">
+                <div class="supp-site-step-title">ดื่มทันที</div>
+                <div class="supp-site-step-desc">แนะนำให้ดื่มก่อนออกกำลังกาย 30 นาที หรือจิบระหว่างวันเพื่อความสดชื่น</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Card: Who is it for -->
+    <div class="supp-site-usage-card supp-site-who-for">
+        <h2 class="supp-site-card-title">เหมาะกับใคร</h2>
+        
+        <div class="supp-site-target-pill">
+            <div class="supp-site-target-icon">
+                <!-- Dumbbell Icon -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.5 4.5l-1-1-3 3 1 1-2 2-1-1-3 3 1 1-1.5 1.5-3-3L8 11.5l1-1-3-3-1-1-1 1-1.5 1.5c-.3.3-.3.8 0 1.1l11 11c.3.3.8.3 1.1 0l1.5-1.5-1-1-1-1 3-3-1-1 2-2 1 1 3-3 1-1-1.5-1.5zM6.6 15l-1.6 1.6-1.4-1.4L5.2 13.6 6.6 15zm10.8-10.8l1.4 1.4-1.6 1.6-1.4-1.4 1.6-1.6z"/>
+                </svg>
+            </div>
+            <div class="supp-site-target-text">ผู้ที่ต้องการลดน้ำหนักแบบสุขภาพดี</div>
+        </div>
+        
+        <div class="supp-site-target-pill">
+            <div class="supp-site-target-icon">
+                <!-- Briefcase with clock concept -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 16H4V8h16v12z"/>
+                    <path d="M12 9c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3zm1 3.5h-1v-2h1v2z"/>
+                </svg>
+            </div>
+            <div class="supp-site-target-text">พนักงานออฟฟิศที่ไม่มีเวลาออกกำลังกาย</div>
+        </div>
+        
+        <div class="supp-site-target-pill">
+            <div class="supp-site-target-icon">
+                <!-- Yoga / Meditating Icon -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="4" r="2"/>
+                    <path d="M15.89 11.23l-2.02-3.15c-.24-.37-.62-.63-1.07-.74-.83-.21-1.69.17-2.03.96l-1.3 3.01L7 9.53 5.48 10.9 8.24 14H11v6h2v-5.6l2.14-3.17 2.01 3.12 1.7-1.02-2.96-4.1z"/>
+                </svg>
+            </div>
+            <div class="supp-site-target-text">สายเฮลตี้ที่ชอบดื่มเครื่องดื่มรสหวานแต่กังวลเรื่องแคลอรี่</div>
+        </div>
+        
+        <div class="supp-site-target-pill">
+            <div class="supp-site-target-icon">
+                <!-- Moon Icon -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.8 0 1.58-.1 2.33-.29-.68-.69-1.1-1.63-1.1-2.67 0-2.06 1.62-3.74 3.65-3.83-1.6-1.57-2.67-3.79-2.67-6.24 0-1.79.55-3.45 1.48-4.82C14.52 3.1 13.29 3 12 3z"/>
+                </svg>
+            </div>
+            <div class="supp-site-target-text">ผู้ที่มีปัญหาเรื่องบวมน้ำและระบบเผาผลาญ</div>
+        </div>
+    </div>
+</div>
