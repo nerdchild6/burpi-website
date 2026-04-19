@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplement Product Details</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+  /* CSS Variables for Easy Theming
+    Using unique prefix 'supp-site-' to prevent Elementor/Theme conflicts 
+  */
+  :root {
+    --supp-site-primary: #ec236b;
+    --supp-site-primary-hover: #d01d5d;
+    --supp-site-primary-light: #fce6ef;
+    --supp-site-text-dark: #2d2d2d;
+    --supp-site-text-gray: #7a7a7a;
+    --supp-site-bg-wrapper: #f8f9fa;
+    --supp-site-white: #ffffff;
+    --supp-site-border: #e8e8e8;
+    --supp-site-font: 'Kanit', sans-serif;
+  }
+
+  .supp-site-wrapper {
+    font-family: var(--supp-site-font);
+    background-color: var(--supp-site-bg-wrapper);
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    color: var(--supp-site-text-dark);
+  }
+
+  .supp-site-wrapper * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .supp-site-container {
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+    max-width: 1200px;
+    width: 100%;
+    background: transparent;
+  }
+
+  /* Left Column: Gallery */
+  .supp-site-gallery {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 550px;
+  }
+
+  .supp-site-main-image-container {
+    background: var(--supp-site-white);
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  }
+
+  .supp-site-badge-new {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    background: var(--supp-site-primary-light);
+    color: var(--supp-site-primary);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 2;
+  }
+
+  .supp-site-main-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+  }
+
+  .supp-site-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .supp-site-thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 20px !important;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  .supp-site-thumb.active {
+    border-color: var(--supp-site-primary);
+  }
+
+  .supp-site-thumb:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  }
+
+  /* Right Column: Details */
+  .supp-site-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .supp-site-category {
+    color: var(--supp-site-primary);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .supp-site-title {
+    color: var(--supp-site-text-dark);
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .supp-site-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .supp-site-tag-burpine {
+    background: var(--supp-site-primary);
+    color: var(--supp-site-white);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .supp-site-stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .supp-site-stars svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--supp-site-primary);
+  }
+
+  .supp-site-reviews-count {
+    color: var(--supp-site-text-gray);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .supp-site-description {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+
+  .supp-site-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .supp-site-price-current {
+    color: var(--supp-site-text-dark);
+    font-size: 40px;
+    font-weight: 700;
+  }
+
+  .supp-site-price-old {
+    color: var(--supp-site-text-gray);
+    font-size: 20px;
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+
+  .supp-site-price-savings {
+    color: var(--supp-site-primary);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .supp-site-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* Specific overrides for Elementor/Theme interference */
+  .supp-site-wrapper .supp-site-quantity {
+    display: inline-flex !important;
+    align-items: center !important;
+    background-color: #f0f0f0 !important;
+    border-radius: 30px !important;
+    padding: 4px !important;
+    border: none !important;
+    min-height: 48px !important;
+  }
+
+  .supp-site-wrapper .supp-site-qty-btn {
+    background: transparent !important;
+    border: none !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 22px !important;
+    color: var(--supp-site-text-dark) !important;
+    cursor: pointer !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    transition: background 0.2s ease !important;
+  }
+
+  .supp-site-wrapper .supp-site-qty-btn:hover {
+    background-color: rgba(0,0,0,0.08) !important;
+  }
+
+  .supp-site-wrapper .supp-site-qty-input {
+    width: 44px !important;
+    height: 40px !important;
+    text-align: center !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    font-family: var(--supp-site-font) !important;
+    color: var(--supp-site-text-dark) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    -moz-appearance: textfield !important;
+    outline: none !important;
+    border-radius: 0 !important;
+  }
+
+  .supp-site-qty-input::-webkit-outer-spin-button,
+  .supp-site-qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+  }
+
+  .supp-site-stock-alert {
+    color: #ff789e;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .supp-site-button-group {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .supp-site-btn {
+    flex: 1;
+    padding: 16px 24px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--supp-site-font);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .supp-site-btn-outline {
+    background: transparent;
+    border: 2px solid var(--supp-site-primary);
+    color: var(--supp-site-primary);
+  }
+
+  .supp-site-btn-outline:hover {
+    background: var(--supp-site-primary-light);
+  }
+
+  .supp-site-btn-solid {
+    background: linear-gradient(90deg, #ec236b 0%, #da175e 100%);
+    border: none;
+    color: var(--supp-site-white);
+    box-shadow: 0 4px 15px rgba(236, 35, 107, 0.3);
+  }
+
+  .supp-site-btn-solid:hover {
+    background: linear-gradient(90deg, #d01d5d 0%, #c11251 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 35, 107, 0.4);
+  }
+
+  .supp-site-features-box {
+    background: #fdf3f7;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid #fce6ef;
+  }
+
+  .supp-site-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .supp-site-feature-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: var(--supp-site-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .supp-site-feature-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+  }
+
+  .supp-site-feature-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .supp-site-feature-text strong {
+    color: var(--supp-site-text-dark);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .supp-site-feature-text span {
+    color: var(--supp-site-text-gray);
+    font-size: 14px;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 991px) {
+    .supp-site-container {
+      flex-direction: column;
+      gap: 40px;
+    }
+    .supp-site-gallery {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .supp-site-title {
+      font-size: 36px;
+    }
+    .supp-site-price-current {
+      font-size: 32px;
+    }
+    .supp-site-button-group {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .supp-site-wrapper {
+      padding: 30px 15px;
+    }
+    .supp-site-main-image-container {
+      padding: 20px;
+    }
+    .supp-site-title {
+      font-size: 30px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="supp-site-wrapper">
+  <div class="supp-site-container">
+    
+    <!-- Left Column: Gallery -->
+    <div class="supp-site-gallery">
+      <div class="supp-site-main-image-container">
+        <span class="supp-site-badge-new">New Arrival</span>
+        <!-- UPDATE SRC: Insert your WordPress main image URL here -->
+        <img class="supp-site-main-image" src="https://targacar.com/wp-content/uploads/order1.png" id="supp-site-main-img" alt="Creatine Pink Lemonade">
+      </div>
+      
+      <div class="supp-site-thumbnails">
+        <!-- UPDATE SRC: Insert your WordPress thumbnail image URLs here -->
+        <img class="supp-site-thumb active" src="https://targacar.com/wp-content/uploads/order2.png" alt="Gallery 1">
+        <img class="supp-site-thumb" src="https://targacar.com/wp-content/uploads/order3.png" alt="Gallery 2">
+        <img class="supp-site-thumb" src="https://targacar.com/wp-content/uploads/order4.png" alt="Gallery 3">
+        <img class="supp-site-thumb" src="https://targacar.com/wp-content/uploads/order5.png" alt="Gallery 4">
+      </div>
+    </div>
+
+    <!-- Right Column: Details -->
+    <div class="supp-site-details">
+      <div class="supp-site-category">PREMIUM WELLNESS</div>
+      <h1 class="supp-site-title">Pink Lemonade</h1>
+      
+      <div class="supp-site-rating-row">
+        <span class="supp-site-tag-burpine">
+          <svg width="8" height="12" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 14L0.5 7H6.5L2.5 0H8.5L4.5 5H9.5L4.5 14Z" fill="white"/>
+          </svg>
+          with Burpine™
+        </span>
+        <div class="supp-site-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <span class="supp-site-reviews-count">(124 รีวิว)</span>
+      </div>
+
+      <p class="supp-site-description">
+        เติมความสดชื่นและดูแลสุขภาพจากภายในสู่ภายนอก ด้วยรสชาติพิงค์เลมอนเนดที่หอมหวานอมเปรี้ยวผสานนวัตกรรม Burpine™ ลิขสิทธิ์เฉพาะที่ออกแบบมาเพื่อสรีระและระบบเผาผลาญของผู้หญิงโดยเฉพาะ
+      </p>
+
+      <div class="supp-site-price-row">
+        <span class="supp-site-price-current">฿1,290</span>
+        <span class="supp-site-price-old">฿1,590</span>
+      </div>
+      <div class="supp-site-price-savings">ประหยัดทันที ฿300 (ข้อเสนอจำกัดเวลา)</div>
+
+      <div class="supp-site-actions-row">
+        <div class="supp-site-quantity">
+          <button type="button" class="supp-site-qty-btn" id="supp-site-qty-minus">−</button>
+          <input type="number" class="supp-site-qty-input" id="supp-site-qty" value="1" min="1" max="99">
+          <button type="button" class="supp-site-qty-btn" id="supp-site-qty-plus">+</button>
+        </div>
+        <div class="supp-site-stock-alert">เหลือเพียง 12 ชิ้นในสต็อก</div>
+      </div>
+
+      <div class="supp-site-button-group">
+        <button type="button" class="supp-site-btn supp-site-btn-outline">เพิ่มลงตะกร้า</button>
+        <button type="button" class="supp-site-btn supp-site-btn-solid">สั่งซื้อเลย</button>
+      </div>
+
+      <div class="supp-site-features-box">
+        <div class="supp-site-feature-item">
+          <div class="supp-site-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div class="supp-site-feature-text">
+            <strong>จัดส่งฟรีทั่วประเทศ</strong>
+            <span>เมื่อมียอดสั่งซื้อครบ 1,000 ขึ้นไป</span>
+          </div>
+        </div>
+        
+        <div class="supp-site-feature-item">
+          <div class="supp-site-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <div class="supp-site-feature-text">
+            <strong>รับประกันของแท้ 100%</strong>
+            <span>ส่งตรงจากห้องแล็บ burpi</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// Use an immediately invoked function to ensure it runs properly within Elementor's HTML widget
+// regardless of when DOMContentLoaded fires.
+(function() {
+  const initProductUI = function() {
+    // Gallery Logic
+    const mainImage = document.getElementById('supp-site-main-img');
+    const thumbnails = document.querySelectorAll('.supp-site-thumb');
+
+    if (mainImage && thumbnails.length > 0) {
+      thumbnails.forEach(thumb => {
+        // Prevent adding multiple listeners if this script runs twice
+        thumb.replaceWith(thumb.cloneNode(true));
+      });
+      
+      const newThumbnails = document.querySelectorAll('.supp-site-thumb');
+      newThumbnails.forEach(thumb => {
+        thumb.addEventListener('click', function() {
+          mainImage.src = this.src;
+          newThumbnails.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          mainImage.style.opacity = '0.5';
+          setTimeout(() => { mainImage.style.opacity = '1'; }, 50);
+        });
+      });
+    }
+
+    // Quantity Logic
+    const qtyInput = document.getElementById('supp-site-qty');
+    const btnMinus = document.getElementById('supp-site-qty-minus');
+    const btnPlus = document.getElementById('supp-site-qty-plus');
+
+    if (qtyInput && btnMinus && btnPlus) {
+      // Clear existing listeners
+      btnMinus.replaceWith(btnMinus.cloneNode(true));
+      btnPlus.replaceWith(btnPlus.cloneNode(true));
+      
+      const newBtnMinus = document.getElementById('supp-site-qty-minus');
+      const newBtnPlus = document.getElementById('supp-site-qty-plus');
+
+      newBtnMinus.addEventListener('click', (e) => {
+        e.preventDefault(); // Prevent form submission in Elementor
+        let currentVal = parseInt(qtyInput.value) || 1;
+        if (currentVal > parseInt(qtyInput.min || 1)) {
+          qtyInput.value = currentVal - 1;
+        }
+      });
+
+      newBtnPlus.addEventListener('click', (e) => {
+        e.preventDefault(); // Prevent form submission in Elementor
+        let currentVal = parseInt(qtyInput.value) || 1;
+        if (currentVal < parseInt(qtyInput.max || 99)) {
+          qtyInput.value = currentVal + 1;
+        }
+      });
+    }
+  };
+
+  // Run immediately
+  initProductUI();
+  
+  // Also hook into DOMContentLoaded just in case the widget renders slowly
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProductUI);
+  }
+})();
+</script>
+</body>
+</html>
