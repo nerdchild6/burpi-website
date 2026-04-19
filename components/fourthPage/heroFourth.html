@@ -1,0 +1,467 @@
+<!-- 
+SUGGESTED APPROACH: 
+Combined Hero and Features section in a SINGLE Elementor HTML widget. 
+This prevents Elementor from injecting unwanted wrapper spaces and allows 
+the seamless sticky/parallax overlap required by the design.
+-->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap');
+
+/* --- Global & Resets for this component --- */
+.supp-site-wrapper {
+    font-family: 'Prompt', sans-serif;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    /* Removed overflow-x: hidden here so position: sticky can work properly */
+}
+
+.supp-site-wrapper * {
+    box-sizing: border-box;
+}
+
+/* --- Animation Utilities --- */
+.supp-reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.supp-reveal-zoom {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.supp-reveal-active {
+    opacity: 1 !important;
+    transform: translate(0) scale(1) !important;
+}
+
+/* Transition Delays for Staggered Effects */
+.supp-delay-100 { transition-delay: 0.1s; }
+.supp-delay-200 { transition-delay: 0.2s; }
+.supp-delay-300 { transition-delay: 0.3s; }
+.supp-delay-400 { transition-delay: 0.4s; }
+.supp-delay-500 { transition-delay: 0.5s; }
+
+/* --- Hero Section --- */
+.supp-site-hero {
+    /* POSITION STICKY for the creep-in parallax effect */
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh; /* Fixed viewport height to act as a static backdrop */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* BACKGROUND IMAGE PLACEHOLDER - Replace with your Hero Image URL */
+    background-image: url('https://targacar.com/wp-content/uploads/order3.png'); 
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+/* Linear Gradient WHITE BLUR (Frosted Glass) from left to right */
+.supp-site-hero-white-blur-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* White gradient for text readability */
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.65) 45%, rgba(255, 255, 255, 0) 100%);
+    /* Blur effect */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    /* Mask out the effect on the right side so the image remains completely sharp */
+    mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 75%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 75%);
+    z-index: 1;
+}
+
+.supp-site-hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    /* Will be animated via Javascript on scroll */
+    will-change: opacity, transform; 
+}
+
+.supp-site-hero-heading {
+    font-family: 'Inter', sans-serif;
+    font-size: 5rem;
+    font-weight: 600;
+    color: #2b2b2b;
+    line-height: 1.1;
+    margin: 0 0 1.5rem 0;
+    letter-spacing: -0.02em;
+}
+
+.supp-site-hero-heading-highlight {
+    color: #ff006b;
+    font-weight: 600;
+}
+
+.supp-site-hero-subtext {
+    font-size: 1.125rem;
+    font-weight: 400;
+    color: #555555;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 600px;
+}
+
+/* --- Features Overlay Section --- */
+.supp-site-features {
+    position: relative;
+    z-index: 10; /* Ensures it scrolls OVER the sticky hero */
+    width: 100%;
+    background-color: #F5E6EB; /* Light pink background */
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    padding: 100px 40px 80px 40px;
+    /* Subtle shadow to emphasize it gliding over the hero */
+    box-shadow: 0 -15px 40px rgba(0,0,0,0.08); 
+}
+
+.supp-site-features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr; /* Image takes slightly less space than text */
+    gap: 60px;
+    align-items: center;
+}
+
+/* Feature Image */
+.supp-site-feature-image-wrapper {
+    width: 100%;
+    /* ENFORCED ASPECT RATIO: 4/5 ensures it is always taller than it is wide */
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+    background-color: #fff; /* Fallback color */
+}
+
+.supp-site-feature-image-wrapper img {
+    width: 100%;
+    height: 100%; /* Fills the 4/5 aspect ratio container */
+    display: block;
+    object-fit: cover; /* Prevents image distortion */
+    transition: transform 0.8s ease;
+}
+
+.supp-site-feature-image-wrapper:hover img {
+    transform: scale(1.04);
+}
+
+/* Feature Content */
+.supp-site-feature-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.supp-site-features-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2b2b2b;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.supp-site-features-desc {
+    font-size: 1rem;
+    color: #555555;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+}
+
+/* Feature List */
+.supp-site-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.supp-site-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    transition: transform 0.3s ease;
+}
+
+.supp-site-feature-item:hover {
+    transform: translateX(5px);
+}
+
+.supp-site-feature-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-top: 4px;
+    color: #ff006b;
+}
+
+.supp-site-feature-text-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.supp-site-feature-item-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ff006b;
+    margin: 0 0 0.25rem 0;
+}
+
+.supp-site-feature-item-desc {
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* Tablet */
+@media screen and (max-width: 992px) {
+    .supp-site-hero-heading {
+        font-size: 4rem;
+    }
+    
+    .supp-site-features-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .supp-site-feature-image-wrapper {
+        max-width: 500px; /* Keep image from becoming too huge on tablet */
+        margin: 0 auto;
+    }
+    
+    .supp-site-features {
+        padding: 60px 30px;
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+    .supp-site-hero {
+        height: 80vh;
+        background-position: 70% top;
+    }
+    
+    /* Change the frosted glass fade to top-to-bottom for mobile */
+    .supp-site-hero-white-blur-overlay {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.75) 45%, rgba(255, 255, 255, 0) 100%);
+        mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%);
+    }
+
+    .supp-site-hero-content {
+        padding: 0 20px;
+    }
+    
+    .supp-site-hero-heading {
+        font-size: 3.2rem;
+    }
+    
+    .supp-site-features {
+        padding: 60px 20px;
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+    }
+    
+    .supp-site-features-title {
+        font-size: 1.6rem;
+    }
+}
+
+/* Small Mobile */
+@media screen and (max-width: 480px) {
+    .supp-site-hero-heading {
+        font-size: 2.5rem;
+    }
+    
+    .supp-site-hero-subtext {
+        font-size: 1rem;
+    }
+    
+    .supp-site-features-desc {
+        font-size: 0.9rem;
+    }
+    
+    .supp-site-feature-item-desc {
+        font-size: 0.85rem;
+    }
+}
+</style>
+
+<div class="supp-site-wrapper">
+    
+    <!-- SECTION 1: HERO -->
+    <div class="supp-site-hero">
+        <!-- New unified white frosted glass overlay -->
+        <div class="supp-site-hero-white-blur-overlay"></div>
+        <div class="supp-site-hero-content" id="supp-hero-content-wrapper">
+            <!-- Added animation classes -->
+            <h1 class="supp-site-hero-heading supp-reveal-up">
+                Meet <span class="supp-site-hero-heading-highlight">Burpine&trade;</span>
+            </h1>
+            <p class="supp-site-hero-subtext supp-reveal-up supp-delay-200">
+                ปลดล็อกความมั่นใจให้คุณรู้สึกกว่าที่เคยด้วยนวัตกรรมลดบวมสูตรธรรมชาติ<br>
+                ที่ผ่านการวิจัยและพัฒนานานถึง 3 ปี เพื่อผลลัพธ์ที่สมบูรณ์แบบสำหรับผู้หญิง
+            </p>
+        </div>
+    </div>
+
+    <!-- SECTION 2: FEATURES (Creeping over Hero) -->
+    <div class="supp-site-features" id="features-section">
+        <div class="supp-site-features-container">
+            
+            <!-- Left Side: Image -->
+            <!-- Added zoom animation class -->
+            <div class="supp-site-feature-image-wrapper supp-reveal-zoom">
+                <!-- FEATURE IMAGE PLACEHOLDER - Replace URL below with your WordPress Media Library link -->
+                <!-- The aspect-ratio property in CSS ensures this stays portrait shaped -->
+                <img src="https://targacar.com/wp-content/uploads/whyWomenConcern.jpg" alt="Woman feeling confident without bloating">
+            </div>
+
+            <!-- Right Side: Content & List -->
+            <div class="supp-site-feature-content">
+                <!-- Added animation classes -->
+                <h2 class="supp-site-features-title supp-reveal-up">ทำไมผู้หญิงถึงกังวลเรื่อง "อาการบวม"</h2>
+                <p class="supp-site-features-desc supp-reveal-up supp-delay-100">
+                    ปัญหา "บวมน้ำ" (Water Retention) คืออุปสรรคสำคัญที่บั่นทอนความมั่นใจหลายคน เลือกทานอาหารเสริมประเภท Creatine ทั่วไปเพื่อสร้างกล้ามเนื้อ แต่กลับต้องเจอกับผลข้างเคียงที่คาดไม่ถึง นั่นคืออาการ "บวม" ที่เห็นได้ชัด
+                </p>
+
+                <div class="supp-site-feature-list">
+                    
+                    <!-- Item 1 -->
+                    <!-- Added staggered animation classes -->
+                    <div class="supp-site-feature-item supp-reveal-up supp-delay-200">
+                        <div class="supp-site-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div class="supp-site-feature-text-block">
+                            <h3 class="supp-site-feature-item-title">The Creatine Conflict</h3>
+                            <p class="supp-site-feature-item-desc">Creatine บางตัวดูดน้ำกักเก็บไว้ตามกล้ามเนื้อและชั้นผิวหนัง ทำให้ดูตัวบวมและอึดอัด ซึ่งเป็นสิ่งที่ผู้หญิงกังวลที่สุด</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <!-- Added staggered animation classes -->
+                    <div class="supp-site-feature-item supp-reveal-up supp-delay-300">
+                        <div class="supp-site-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 3h6"></path>
+                                <path d="M10 3v5l-5 11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l-5-11V3"></path>
+                                <path d="M5.5 14h13"></path>
+                            </svg>
+                        </div>
+                        <div class="supp-site-feature-text-block">
+                            <h3 class="supp-site-feature-item-title">3 Years of R&D</h3>
+                            <p class="supp-site-feature-item-desc">เราใช้เวลาวิจัยและพัฒนานานถึง 3 ปี เพื่อคิดค้นสูตร Burpine&trade; ที่ทำงานสอดคล้องกับฮอร์โมนและสรีระของผู้หญิงโดยเฉพาะ</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <!-- Added staggered animation classes -->
+                    <div class="supp-site-feature-item supp-reveal-up supp-delay-400">
+                        <div class="supp-site-feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="supp-site-feature-text-block">
+                            <h3 class="supp-site-feature-item-title">No Bloating, Just Glow</h3>
+                            <p class="supp-site-feature-item-desc">เปลี่ยนจากความบวมเป็นความเฟิร์มกระชับ ด้วยวิทยาศาสตร์ธรรมชาติที่ไม่มีสารตกค้าง</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // 1. DOM Load Animation for Hero Section Details
+        setTimeout(() => {
+            const heroElements = document.querySelectorAll('.supp-site-hero .supp-reveal-up');
+            heroElements.forEach(el => {
+                el.classList.add('supp-reveal-active');
+            });
+        }, 100);
+
+        // 2. Parallax Fade & Scroll logic for the Hero Content wrapper
+        const heroContentWrapper = document.getElementById('supp-hero-content-wrapper');
+        let ticking = false;
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    if (heroContentWrapper) {
+                        let scrollY = window.scrollY;
+                        
+                        // Opacity fade (fades out completely by the time you scroll 500px down)
+                        let opacity = Math.max(0, 1 - (scrollY / 500));
+                        
+                        // Parallax shift (text moves up slightly slower than user scrolls)
+                        let translateY = scrollY * 0.35; 
+                        
+                        heroContentWrapper.style.opacity = opacity;
+                        heroContentWrapper.style.transform = `translateY(-${translateY}px)`;
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // 3. Scroll Animation for Features Section items popping in
+        if ('IntersectionObserver' in window) {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -100px 0px', 
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('supp-reveal-active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const scrollElements = document.querySelectorAll('.supp-site-features .supp-reveal-up, .supp-site-features .supp-reveal-zoom');
+            
+            scrollElements.forEach(el => {
+                observer.observe(el);
+            });
+        }
+    });
+</script>
