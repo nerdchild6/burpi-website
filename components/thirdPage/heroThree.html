@@ -1,0 +1,224 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+  .supp-site-hero-compare {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    font-family: 'Kanit', sans-serif;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* Explicit Image Tag Styling */
+  .supp-site-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    z-index: 0;
+    /* Add subtle zoom animation */
+    animation: suppBgZoom 15s ease-out forwards;
+  }
+
+  /* --- Keyframes for Animations --- */
+  @keyframes suppBgZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+  }
+
+  @keyframes suppFadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* -------------------------------- */
+
+  /* Fade gradient overlay to ensure text readability on desktop */
+  .supp-site-hero-compare::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 75%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .supp-site-hero-compare-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .supp-site-hero-compare-content {
+    max-width: 650px;
+  }
+
+  .supp-site-hero-compare-title {
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .supp-site-hero-compare-dark {
+    font-size: 4rem;
+    font-weight: 500;
+    color: #2d2d2d;
+    display: block;
+    margin-bottom: 0.2rem;
+    /* Animation */
+    opacity: 0;
+    animation: suppFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 0.2s;
+  }
+
+  .supp-site-hero-compare-pink {
+    font-size: 4.2rem;
+    font-weight: 500;
+    color: #ff005c;
+    display: block;
+    /* Animation */
+    opacity: 0;
+    animation: suppFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 0.4s;
+  }
+
+  .supp-site-hero-compare-desc {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+    color: #7a7a7a;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 500px;
+    /* Animation */
+    opacity: 0;
+    animation: suppFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 0.6s;
+  }
+
+  /* Responsive Design - Tablet */
+  @media (max-width: 1024px) {
+    .supp-site-hero-compare {
+      min-height: 500px;
+    }
+    .supp-site-hero-bg {
+      object-position: 70% center;
+    }
+    .supp-site-hero-compare-wrapper {
+      padding: 0 30px;
+    }
+    .supp-site-hero-compare-dark {
+      font-size: 3.2rem;
+    }
+    .supp-site-hero-compare-pink {
+      font-size: 3.4rem;
+    }
+  }
+
+  /* Responsive Design - Mobile */
+  @media (max-width: 768px) {
+    .supp-site-hero-compare {
+      min-height: 450px;
+      align-items: flex-end; /* Push text down to keep subject visible */
+      padding-bottom: 60px;
+      padding-top: 60px;
+    }
+    
+    /* Change gradient direction for mobile portrait to a bottom-up fade */
+    .supp-site-hero-compare::before {
+      width: 100%;
+      background: linear-gradient(0deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 60%, rgba(255,255,255,0) 100%);
+    }
+
+    .supp-site-hero-compare-content {
+      text-align: center;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .supp-site-hero-compare-title {
+      align-items: center;
+    }
+
+    .supp-site-hero-compare-dark {
+      font-size: 2.8rem;
+    }
+
+    .supp-site-hero-compare-pink {
+      font-size: 3rem;
+    }
+
+    .supp-site-hero-compare-desc {
+      margin: 1.2rem auto 0;
+      font-size: 1rem;
+    }
+  }
+
+  /* Responsive Design - Small Mobile */
+  @media (max-width: 480px) {
+    .supp-site-hero-compare {
+      min-height: 400px;
+      padding-bottom: 40px;
+    }
+
+    .supp-site-hero-compare-wrapper {
+      padding: 0 20px;
+    }
+
+    .supp-site-hero-compare-dark {
+      font-size: 2.2rem;
+    }
+
+    .supp-site-hero-compare-pink {
+      font-size: 2.4rem;
+    }
+
+    .supp-site-hero-compare-desc {
+      font-size: 0.95rem;
+    }
+  }
+</style>
+
+<section class="supp-site-hero-compare">
+  <!-- [INSERT YOUR WORDPRESS MEDIA LIBRARY IMAGE URL IN THE SRC ATTRIBUTE BELOW] -->
+  <img class="supp-site-hero-bg" src="https://targacar.com/wp-content/uploads/order3.png" alt="Hero Background">
+  
+  <div class="supp-site-hero-compare-wrapper">
+    <div class="supp-site-hero-compare-content">
+      <h1 class="supp-site-hero-compare-title">
+        <span class="supp-site-hero-compare-dark">ครีเอทีนธรรมดา</span>
+        <span class="supp-site-hero-compare-pink">VS ครีเอทีนผู้หญิง</span>
+      </h1>
+      <p class="supp-site-hero-compare-desc">
+        ทำไมผู้หญิงไม่ควรกินครีเอทีนสูตรเดียวกับผู้ชาย และ BURPI แตกต่างอย่างไร
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Self-contained logic initialization
+  document.addEventListener('DOMContentLoaded', () => {
+    // Add any future interactivity required for the hero banner here
+  });
+</script>
