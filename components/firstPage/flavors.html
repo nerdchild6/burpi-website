@@ -68,7 +68,7 @@
     background: #FFFFFF;
     border-radius: 24px;
     overflow: hidden;
-    scroll-snap-align: center;
+    scroll-snap-align: start; /* Adjusted for standard desktop carousel UX */
     display: flex;
     flex-direction: column;
     text-align: left;
@@ -90,6 +90,7 @@
   @media (max-width: 600px) {
     .supp-site-flavors-card {
       flex: 0 0 85%;
+      scroll-snap-align: center; /* Center-snap is better for mobile */
     }
     .supp-site-flavors-track {
       gap: 16px;
@@ -314,34 +315,49 @@
     
     if(!track || dots.length === 0 || cards.length === 0) return;
 
-    // Upgraded to IntersectionObserver for flawless "navigation menu" active states
-    const observerOptions = {
-      root: track,
-      rootMargin: '0px',
-      threshold: 0.6 // Trigger when 60% of the card is visible
-    };
+    // A much more accurate way to determine the active dot based on scroll positioning
+    const updateActiveDot = () => {
+      let activeIndex = 0;
+      let minDiff = Infinity;
+      const trackRect = track.getBoundingClientRect();
+      
+      // On desktop, we anchor to the left edge. On mobile, we anchor to the center.
+      const isMobile = window.innerWidth <= 600;
+      const anchorX = isMobile ? (trackRect.left + trackRect.width / 2) : trackRect.left;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const index = Array.from(cards).indexOf(entry.target);
-          dots.forEach(d => d.classList.remove('active'));
-          if (dots[index]) {
-            dots[index].classList.add('active');
-          }
+      cards.forEach((card, index) => {
+        const cardRect = card.getBoundingClientRect();
+        const cardAnchor = isMobile ? (cardRect.left + cardRect.width / 2) : cardRect.left;
+        
+        const diff = Math.abs(cardAnchor - anchorX);
+
+        if (diff < minDiff) {
+          minDiff = diff;
+          activeIndex = index;
         }
       });
-    }, observerOptions);
 
-    cards.forEach(card => observer.observe(card));
+      dots.forEach(d => d.classList.remove('active'));
+      if (dots[activeIndex]) {
+        dots[activeIndex].classList.add('active');
+      }
+    };
+
+    // Listen to scroll to update dots dynamically
+    track.addEventListener('scroll', updateActiveDot);
+    window.addEventListener('resize', updateActiveDot);
+
+    // Run once on load
+    updateActiveDot();
 
     // Smooth scroll on dot click
     dots.forEach((dot, index) => {
       dot.addEventListener('click', () => {
+        const isMobile = window.innerWidth <= 600;
         cards[index].scrollIntoView({
           behavior: 'smooth',
           block: 'nearest',
-          inline: 'center'
+          inline: isMobile ? 'center' : 'start'
         });
       });
     });
