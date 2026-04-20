@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Section</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
 
@@ -12,6 +18,7 @@
             justify-content: center;
             box-sizing: border-box;
             width: 100%;
+            overflow: hidden; /* Prevents scrollbar issues during animation */
         }
 
         .supp-site-faq-section *,
@@ -23,6 +30,22 @@
         .supp-site-faq-container {
             width: 100%;
             max-width: 860px;
+        }
+
+        /* Initial state for scroll/load animations */
+        .supp-site-animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.4s ease;
+        }
+
+        /* Visible state triggered by JS */
+        .supp-site-is-visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
         }
 
         .supp-site-faq-title {
@@ -50,11 +73,17 @@
             border-radius: 28px;
             border: 2px solid transparent;
             overflow: hidden;
-            transition: all 0.3s ease;
             /* Optional: subtle shadow to detach from grey background */
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
             display: flex;
             flex-direction: column;
+        }
+
+        /* Hover animation effect */
+        .supp-site-faq-item.supp-site-is-visible:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            z-index: 2;
         }
 
         .supp-site-faq-item.supp-site-active {
@@ -62,20 +91,26 @@
             box-shadow: 0 8px 25px rgba(255, 0, 127, 0.08);
         }
 
-        .supp-site-faq-header {
+        .supp-site-faq-item.supp-site-active.supp-site-is-visible:hover {
+            box-shadow: 0 14px 35px rgba(255, 0, 127, 0.15);
+        }
+
+        .supp-site-faq-section .supp-site-faq-header {
             padding: 28px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
             user-select: none;
-            /* Force transparency on the button so the white wrapper shows through */
-            background-color: transparent !important; 
+            /* Aggressively override Elementor/Theme button backgrounds */
+            background: #ffffff !important; 
+            background-color: #ffffff !important;
+            background-image: none !important;
             border: none !important;
             outline: none !important;
             width: 100%;
             text-align: left;
-            transition: background-color 0.3s ease;
+            transition: all 0.3s ease;
             appearance: none;
             -webkit-appearance: none;
             box-shadow: none !important;
@@ -83,7 +118,8 @@
 
         /* Subtle hover effect for inactive items */
         .supp-site-faq-item:not(.supp-site-active) .supp-site-faq-header:hover {
-            background-color: rgba(0, 0, 0, 0.02) !important;
+            background: #fafafa !important;
+            background-color: #fafafa !important;
         }
 
         .supp-site-faq-question {
@@ -104,7 +140,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.3s ease;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             flex-shrink: 0;
             margin-left: 20px;
         }
@@ -128,7 +164,7 @@
         .supp-site-faq-body {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .supp-site-faq-answer {
@@ -138,6 +174,17 @@
             color: #555555;
             line-height: 1.7;
             margin: 0;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            transition-delay: 0s;
+        }
+
+        /* Animate answer text in when body expands */
+        .supp-site-faq-item.supp-site-active .supp-site-faq-answer {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.1s;
         }
         
         .supp-site-faq-answer strong {
@@ -169,14 +216,17 @@
             }
         }
     </style>
+</head>
+<body>
+
 <div class="supp-site-faq-section">
     <div class="supp-site-faq-container">
-        <h2 class="supp-site-faq-title">Q&A คำถามที่พบบ่อย</h2>
+        <h2 class="supp-site-faq-title supp-site-animate-on-scroll">Q&A คำถามที่พบบ่อย</h2>
         
         <div class="supp-site-faq-list">
             
             <!-- FAQ Item 1 -->
-            <div class="supp-site-faq-item">
+            <div class="supp-site-faq-item supp-site-animate-on-scroll">
                 <button class="supp-site-faq-header" aria-expanded="false">
                     <h3 class="supp-site-faq-question">Creatine คืออะไร?</h3>
                     <div class="supp-site-faq-icon">
@@ -193,7 +243,7 @@
             </div>
 
             <!-- FAQ Item 2 -->
-            <div class="supp-site-faq-item">
+            <div class="supp-site-faq-item supp-site-animate-on-scroll">
                 <button class="supp-site-faq-header" aria-expanded="false">
                     <h3 class="supp-site-faq-question">ผู้หญิงกินแล้วบวมไหม?</h3>
                     <div class="supp-site-faq-icon">
@@ -210,7 +260,7 @@
             </div>
 
             <!-- FAQ Item 3 (Active by default based on design) -->
-            <div class="supp-site-faq-item supp-site-active">
+            <div class="supp-site-faq-item supp-site-active supp-site-animate-on-scroll">
                 <button class="supp-site-faq-header" aria-expanded="true">
                     <h3 class="supp-site-faq-question">Burpine™ ช่วยอะไร?</h3>
                     <div class="supp-site-faq-icon">
@@ -227,7 +277,7 @@
             </div>
 
             <!-- FAQ Item 4 -->
-            <div class="supp-site-faq-item">
+            <div class="supp-site-faq-item supp-site-animate-on-scroll">
                 <button class="supp-site-faq-header" aria-expanded="false">
                     <h3 class="supp-site-faq-question">ควรกินตอนไหน?</h3>
                     <div class="supp-site-faq-icon">
@@ -244,7 +294,7 @@
             </div>
 
             <!-- FAQ Item 5 -->
-            <div class="supp-site-faq-item">
+            <div class="supp-site-faq-item supp-site-animate-on-scroll">
                 <button class="supp-site-faq-header" aria-expanded="false">
                     <h3 class="supp-site-faq-question">ต้องกินทุกวันไหม?</h3>
                     <div class="supp-site-faq-icon">
@@ -271,13 +321,13 @@
         
         const faqItems = faqSection.querySelectorAll('.supp-site-faq-item');
 
+        // Accordion Logic
         faqItems.forEach(item => {
             const header = item.querySelector('.supp-site-faq-header');
             const body = item.querySelector('.supp-site-faq-body');
 
             // Initialize correct max-height for pre-active item on load
             if (item.classList.contains('supp-site-active')) {
-                // Set a brief timeout to ensure browser paints before calculating height
                 setTimeout(() => {
                     body.style.maxHeight = body.scrollHeight + 'px';
                 }, 50);
@@ -286,7 +336,7 @@
             header.addEventListener('click', () => {
                 const isActive = item.classList.contains('supp-site-active');
 
-                // Accordion logic: Close all other open items
+                // Close all other open items
                 faqItems.forEach(otherItem => {
                     if (otherItem !== item && otherItem.classList.contains('supp-site-active')) {
                         otherItem.classList.remove('supp-site-active');
@@ -308,7 +358,7 @@
             });
         });
         
-        // Recalculate heights on window resize to prevent text truncation
+        // Recalculate heights on window resize
         let resizeTimer;
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
@@ -323,5 +373,38 @@
                 });
             }, 150);
         });
+
+        // DOM Load & Scroll Animation Logic (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -50px 0px',
+            threshold: 0.1
+        };
+
+        const scrollObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('supp-site-is-visible');
+                    
+                    // Remove the inline transition-delay after animation finishes 
+                    // so the hover effect doesn't get delayed
+                    setTimeout(() => {
+                        entry.target.style.transitionDelay = '0s';
+                    }, 1000); 
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const animatedElements = document.querySelectorAll('.supp-site-animate-on-scroll');
+        animatedElements.forEach((el, index) => {
+            // Apply a staggered delay based on the element's index
+            el.style.transitionDelay = `${index * 0.12}s`;
+            scrollObserver.observe(el);
+        });
     });
 </script>
+
+</body>
+</html>
