@@ -34,6 +34,13 @@
 
 .supp-site-highlight {
     color: #FF006E; /* Bright Pink from design */
+    display: inline-block;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.supp-site-highlight:hover {
+    transform: scale(1.02) rotate(-1deg);
+    text-shadow: 0 4px 15px rgba(255, 0, 110, 0.2);
 }
 
 .supp-site-description {
@@ -66,6 +73,38 @@
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12) !important; 
 }
 
+/* --- Added Animation Utilities --- */
+.supp-anim {
+    will-change: opacity, transform;
+}
+.supp-anim-fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.supp-anim-fade-left {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.supp-anim.supp-anim-active {
+    opacity: 1;
+    transform: translate(0);
+}
+.supp-delay-1 { transition-delay: 0.15s; }
+.supp-delay-2 { transition-delay: 0.3s; }
+
+/* Floating Effect for Image */
+@keyframes suppFloating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+.supp-float {
+    animation: suppFloating 6s ease-in-out infinite;
+}
+/* --------------------------------- */
+
 .supp-site-badge {
     position: absolute;
     bottom: -40px;
@@ -79,12 +118,29 @@
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08); /* Soft drop shadow */
     width: 380px;
     z-index: 2;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Using CSS Variables to combine scroll animation, hover, and centering seamlessly */
+    --supp-center-x: 0px;
+    --supp-hover-y: 0px;
+    --supp-anim-y: 40px; 
+    transform: translateX(var(--supp-center-x)) translateY(calc(var(--supp-anim-y) + var(--supp-hover-y)));
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+}
+
+.supp-site-badge.supp-anim-active {
+    opacity: 1;
+    --supp-anim-y: 0px; /* Resolves the scroll-in animation state */
+    transition-delay: 0.6s; /* Wait for image to appear first */
 }
 
 .supp-site-badge:hover {
-    transform: translateY(-8px);
+    --supp-hover-y: -8px; /* Triggers the hover float state */
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+.supp-site-badge:hover .supp-site-badge-icon svg {
+    transform: rotate(360deg) scale(1.1);
 }
 
 .supp-site-badge-icon {
@@ -100,6 +156,7 @@
 .supp-site-badge-icon svg {
     width: 100%;
     height: 100%;
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .supp-site-badge-text-wrap {
@@ -156,13 +213,13 @@
     }
     .supp-site-badge {
         left: 50%;
-        transform: translateX(-50%);
+        --supp-center-x: -50%; /* Replaces traditional translateX(-50%) to allow animation blending */
         bottom: -40px;
         width: 90%;
         max-width: 380px;
     }
     .supp-site-badge:hover {
-        transform: translateX(-50%) translateY(-8px);
+        /* Handled safely by CSS variables now */
     }
     .supp-site-image-inner {
         margin-bottom: 40px;
@@ -199,22 +256,23 @@
         
         <!-- Text Content -->
         <div class="supp-site-content">
-            <h2 class="supp-site-title">
+            <h2 class="supp-site-title supp-anim supp-anim-fade-up">
                 ความแข็งแกร่ง<br>
                 <span class="supp-site-highlight">แบบผู้หญิง</span>
             </h2>
-            <p class="supp-site-description">
+            <p class="supp-site-description supp-anim supp-anim-fade-up supp-delay-1">
                 เราเชื่อว่าความงามที่แท้จริงเริ่มต้นจากความแข็งแกร่งภายใน burpi ถูกสร้างขึ้นเพื่อสนับสนุนผู้หญิงเอเชียให้ก้าวข้ามขีดจำกัดของตัวเองในทุกๆ วัน
             </p>
         </div>
 
         <!-- Image & Badge Content -->
-        <div class="supp-site-image-wrapper">
-            <div class="supp-site-image-inner">
+        <!-- Added fade-left to wrapper, float to inner so they composite beautifully -->
+        <div class="supp-site-image-wrapper supp-anim supp-anim-fade-left supp-delay-2">
+            <div class="supp-site-image-inner supp-float">
                 <!-- Replace src with your WordPress media library link (Target dimension ~ 600x650) -->
                 <img class="supp-site-main-img" src="https://targacar.com/wp-content/uploads/hero.png" alt="Woman in pink activewear">
                 
-                <div class="supp-site-badge">
+                <div class="supp-site-badge supp-anim">
                     <div class="supp-site-badge-icon">
                         <!-- Expert Approved Rosette Icon -->
                         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -234,6 +292,27 @@
 </div>
 
 <script>
-    // Logic can be added here if hover effects or parallax need to be triggered by JS.
-    // Core interactivity and layout transitions are handled purely by CSS.
+    document.addEventListener('DOMContentLoaded', () => {
+        // Setup Intersection Observer for Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -50px 0px', // Trigger slightly before the element fully enters viewport
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('supp-anim-active');
+                    observer.unobserve(entry.target); // Run animation only once
+                }
+            });
+        }, observerOptions);
+
+        // Target all elements with the animation class
+        const animatedElements = document.querySelectorAll('.supp-anim');
+        animatedElements.forEach((el) => {
+            observer.observe(el);
+        });
+    });
 </script>
