@@ -1,0 +1,327 @@
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+
+        /* * Prefix: supp-site-
+         * Resetting box-sizing specifically for this component 
+         */
+        .supp-site-faq-section {
+            font-family: 'Prompt', sans-serif;
+            background-color: #f7f7f7;
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .supp-site-faq-section *,
+        .supp-site-faq-section *::before,
+        .supp-site-faq-section *::after {
+            box-sizing: border-box;
+        }
+
+        .supp-site-faq-container {
+            width: 100%;
+            max-width: 860px;
+        }
+
+        .supp-site-faq-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #000000;
+            margin-top: 0;
+            margin-bottom: 48px;
+            line-height: 1.2;
+        }
+
+        .supp-site-faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* * FIX FOR BACKGROUND COLOR:
+         * Apply the white background to the parent container (.supp-site-faq-item)
+         * instead of the button. This prevents theme button styles from overriding it.
+         */
+        .supp-site-faq-item {
+            background-color: #ffffff !important;
+            border-radius: 28px;
+            border: 2px solid transparent;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            /* Optional: subtle shadow to detach from grey background */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .supp-site-faq-item.supp-site-active {
+            border-color: #ff007f;
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.08);
+        }
+
+        .supp-site-faq-header {
+            padding: 28px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            /* Force transparency on the button so the white wrapper shows through */
+            background-color: transparent !important; 
+            border: none !important;
+            outline: none !important;
+            width: 100%;
+            text-align: left;
+            transition: background-color 0.3s ease;
+            appearance: none;
+            -webkit-appearance: none;
+            box-shadow: none !important;
+        }
+
+        /* Subtle hover effect for inactive items */
+        .supp-site-faq-item:not(.supp-site-active) .supp-site-faq-header:hover {
+            background-color: rgba(0, 0, 0, 0.02) !important;
+        }
+
+        .supp-site-faq-question {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222222;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+
+        .supp-site-faq-item.supp-site-active .supp-site-faq-question {
+            color: #ff007f;
+        }
+
+        .supp-site-faq-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+        
+        .supp-site-faq-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: #666666;
+            stroke-width: 2.5;
+            transition: stroke 0.3s ease;
+        }
+
+        .supp-site-faq-item.supp-site-active .supp-site-faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .supp-site-faq-item.supp-site-active .supp-site-faq-icon svg {
+            stroke: #ff007f;
+        }
+
+        .supp-site-faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .supp-site-faq-answer {
+            padding: 0 40px 32px 40px;
+            font-size: 16px;
+            font-weight: 400;
+            color: #555555;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        .supp-site-faq-answer strong {
+            font-weight: 600;
+            color: #333333;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .supp-site-faq-section {
+                padding: 60px 16px;
+            }
+            .supp-site-faq-title {
+                font-size: 28px;
+                margin-bottom: 32px;
+            }
+            .supp-site-faq-header {
+                padding: 24px 24px;
+            }
+            .supp-site-faq-answer {
+                padding: 0 24px 24px 24px;
+                font-size: 15px;
+            }
+            .supp-site-faq-question {
+                font-size: 18px;
+            }
+            .supp-site-faq-item {
+                border-radius: 20px;
+            }
+        }
+    </style>
+<div class="supp-site-faq-section">
+    <div class="supp-site-faq-container">
+        <h2 class="supp-site-faq-title">Q&A คำถามที่พบบ่อย</h2>
+        
+        <div class="supp-site-faq-list">
+            
+            <!-- FAQ Item 1 -->
+            <div class="supp-site-faq-item">
+                <button class="supp-site-faq-header" aria-expanded="false">
+                    <h3 class="supp-site-faq-question">Creatine คืออะไร?</h3>
+                    <div class="supp-site-faq-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </button>
+                <div class="supp-site-faq-body">
+                    <div class="supp-site-faq-answer">
+                        ครีเอทีน (Creatine) คือกรดอะมิโนชนิดหนึ่งที่ร่างกายสร้างขึ้นเองได้บางส่วน และได้รับจากอาหาร พบมากในเนื้อสัตว์และปลา ช่วยเพิ่มประสิทธิภาพในการออกกำลังกายและสร้างกล้ามเนื้อ
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="supp-site-faq-item">
+                <button class="supp-site-faq-header" aria-expanded="false">
+                    <h3 class="supp-site-faq-question">ผู้หญิงกินแล้วบวมไหม?</h3>
+                    <div class="supp-site-faq-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </button>
+                <div class="supp-site-faq-body">
+                    <div class="supp-site-faq-answer">
+                        ไม่บวมค่ะ อาการบวมน้ำมักเกิดจากการกักเก็บน้ำในกล้ามเนื้อ (Intracellular Water) ซึ่งทำให้กล้ามเนื้อดูเต็มและเฟิร์มขึ้น ไม่ใช่อาการบวมน้ำใต้ชั้นผิวหนังที่ทำให้ดูอ้วนขึ้นแต่อย่างใด
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 (Active by default based on design) -->
+            <div class="supp-site-faq-item supp-site-active">
+                <button class="supp-site-faq-header" aria-expanded="true">
+                    <h3 class="supp-site-faq-question">Burpine™ ช่วยอะไร?</h3>
+                    <div class="supp-site-faq-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </button>
+                <div class="supp-site-faq-body">
+                    <div class="supp-site-faq-answer">
+                        Burpine™ ไม่ได้มีแค่ Creatine บริสุทธิ์ แต่เราออกแบบสูตรมาเพื่อผู้หญิงโดยเฉพาะ ด้วยส่วนผสมที่ช่วยดูแลผิวพรรณและปรับสมดุลฮอร์โมน ให้คุณแข็งแรงจากภายในและเปล่งประกายสู่ภายนอก (Radiant Health)
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="supp-site-faq-item">
+                <button class="supp-site-faq-header" aria-expanded="false">
+                    <h3 class="supp-site-faq-question">ควรกินตอนไหน?</h3>
+                    <div class="supp-site-faq-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </button>
+                <div class="supp-site-faq-body">
+                    <div class="supp-site-faq-answer">
+                        สามารถทานเวลาไหนก็ได้ที่สะดวก แนะนำให้ทานพร้อมมื้ออาหารหรือหลังออกกำลังกาย เพื่อการดูดซึมที่ดีที่สุด และควรทานเวลาเดิมเป็นประจำทุกวัน
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="supp-site-faq-item">
+                <button class="supp-site-faq-header" aria-expanded="false">
+                    <h3 class="supp-site-faq-question">ต้องกินทุกวันไหม?</h3>
+                    <div class="supp-site-faq-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </button>
+                <div class="supp-site-faq-body">
+                    <div class="supp-site-faq-answer">
+                        แนะนำให้ทานต่อเนื่องทุกวัน เพื่อรักษาระดับ Creatine ในกล้ามเนื้อให้คงที่ แม้ในวันที่ไม่ได้ออกกำลังกายก็ตาม
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const faqSection = document.querySelector('.supp-site-faq-section');
+        if (!faqSection) return;
+        
+        const faqItems = faqSection.querySelectorAll('.supp-site-faq-item');
+
+        faqItems.forEach(item => {
+            const header = item.querySelector('.supp-site-faq-header');
+            const body = item.querySelector('.supp-site-faq-body');
+
+            // Initialize correct max-height for pre-active item on load
+            if (item.classList.contains('supp-site-active')) {
+                // Set a brief timeout to ensure browser paints before calculating height
+                setTimeout(() => {
+                    body.style.maxHeight = body.scrollHeight + 'px';
+                }, 50);
+            }
+
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('supp-site-active');
+
+                // Accordion logic: Close all other open items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('supp-site-active')) {
+                        otherItem.classList.remove('supp-site-active');
+                        otherItem.querySelector('.supp-site-faq-body').style.maxHeight = '0px';
+                        otherItem.querySelector('.supp-site-faq-header').setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('supp-site-active');
+                    body.style.maxHeight = body.scrollHeight + 'px';
+                    header.setAttribute('aria-expanded', 'true');
+                } else {
+                    item.classList.remove('supp-site-active');
+                    body.style.maxHeight = '0px';
+                    header.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+        
+        // Recalculate heights on window resize to prevent text truncation
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                faqItems.forEach(item => {
+                    if (item.classList.contains('supp-site-active')) {
+                        const body = item.querySelector('.supp-site-faq-body');
+                        body.style.maxHeight = 'none'; // Temporarily clear to recalculate
+                        const newHeight = body.scrollHeight; 
+                        body.style.maxHeight = newHeight + 'px';
+                    }
+                });
+            }, 150);
+        });
+    });
+</script>
