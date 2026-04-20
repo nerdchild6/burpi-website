@@ -1,0 +1,358 @@
+<style>
+/* Import Google Fonts - Prompt is a premium, modern sans-serif ideal for Thai & English typography */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+/* --- Reset & Variables for component --- */
+.supp-site-wrapper {
+    background-color: #F8F9FA; /* Premium light gray off-white background */
+    font-family: 'Prompt', sans-serif;
+    padding: 100px 20px;
+    overflow: hidden; /* Prevents horizontal scroll from absolute positioned elements */
+    box-sizing: border-box;
+}
+
+.supp-site-wrapper * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Layout --- */
+.supp-site-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+/* --- Left Column: Text & CTA --- */
+.supp-site-text-col {
+    flex: 1;
+    max-width: 580px;
+    z-index: 2;
+}
+
+.supp-site-title {
+    margin-bottom: 24px;
+    line-height: 1.15;
+}
+
+.supp-site-title-dark {
+    font-size: 3.5rem;
+    font-weight: 400;
+    color: #333333;
+    display: block;
+}
+
+.supp-site-title-pink {
+    font-size: 4rem;
+    font-weight: 500;
+    color: #FF007F; /* Extracted vibrant brand pink */
+    display: block;
+    margin-top: 5px;
+}
+
+.supp-site-subtitle {
+    font-size: 1.1rem;
+    color: #707070;
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 40px;
+    max-width: 480px;
+}
+
+/* --- Review Widget / Ratings --- */
+.supp-site-ratings {
+    display: inline-flex;
+    align-items: center;
+    background: #FFFFFF;
+    padding: 12px 24px 12px 14px;
+    border-radius: 50px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    gap: 16px;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+    cursor: default;
+    border: 1px solid rgba(255,255,255, 0.8);
+}
+
+.supp-site-ratings:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 45px rgba(255, 0, 127, 0.08); /* Subtle pink glow on hover */
+}
+
+.supp-site-avatars {
+    display: flex;
+}
+
+.supp-site-avatar-img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50% !important;
+    object-fit: cover;
+    border: 2px solid #FFFFFF;
+    margin-left: -16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, z-index 0s;
+    position: relative;
+}
+
+/* Elevate hovered avatar for premium micro-interaction */
+.supp-site-avatar-img:hover {
+    transform: translateY(-3px) scale(1.1);
+    z-index: 10;
+}
+
+.supp-site-avatar-img:first-child {
+    margin-left: 0;
+    z-index: 3;
+}
+.supp-site-avatar-img:nth-child(2) { z-index: 2; }
+.supp-site-avatar-img:nth-child(3) { z-index: 1; }
+
+.supp-site-rating-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.supp-site-rating-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2D2D2D;
+    line-height: 1.2;
+}
+
+.supp-site-rating-label {
+    font-size: 0.8rem;
+    color: #888888;
+    font-weight: 300;
+    margin-top: 2px;
+}
+
+/* --- Right Column: Image & Floating Card --- */
+.supp-site-img-col {
+    position: relative;
+    flex: 1;
+    max-width: 520px;
+    z-index: 1;
+}
+
+.supp-site-main-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    border-radius: 40px !important;
+    overflow: hidden;
+    transform: rotate(3.5deg); /* Distinctive slant from Figma */
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.12);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.6s ease;
+}
+
+/* Un-rotate slightly on hover for dynamic aesthetic */
+.supp-site-main-img-wrapper:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+
+.supp-site-main-img {
+    /* Position absolute ensures the image stretches perfectly to the wrapper's dimensions */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* Keeps the subject's face in view if cropped */
+    display: block;
+}
+
+/* Overlay Customer Quote Card */
+.supp-site-quote-card {
+    position: absolute;
+    bottom: 25px;
+    left: -70px; /* Overlaps left side of image wrapper */
+    background: #FFFFFF;
+    padding: 26px 32px;
+    border-radius: 24px !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+    max-width: 310px;
+    z-index: 10;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Interactive hover on floating card */
+.supp-site-quote-card:hover {
+    transform: translateX(10px) translateY(-5px);
+}
+
+.supp-site-quote-text {
+    color: #FF007F; /* Brand Pink */
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.supp-site-quote-author {
+    color: #7A7A7A;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+/* --- Scroll Animations via JS (Intersection Observer) --- */
+.supp-site-fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.supp-site-fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.supp-site-delay-1 { transition-delay: 0.1s; }
+.supp-site-delay-2 { transition-delay: 0.3s; }
+.supp-site-delay-3 { transition-delay: 0.5s; }
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 1024px) {
+    .supp-site-container {
+        gap: 40px;
+    }
+    .supp-site-quote-card {
+        left: -40px;
+        padding: 20px 24px;
+    }
+}
+
+@media (max-width: 860px) {
+    .supp-site-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 70px;
+    }
+    
+    .supp-site-text-col {
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .supp-site-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .supp-site-title-dark { font-size: 2.8rem; }
+    .supp-site-title-pink { font-size: 3.2rem; }
+    
+    .supp-site-img-col {
+        width: 100%;
+        max-width: 480px;
+        margin-top: 20px;
+    }
+
+    .supp-site-quote-card {
+        /* Re-position to center overlap on mobile/tablet */
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -35px;
+        width: 90%;
+        max-width: 320px;
+        text-align: left;
+    }
+    
+    .supp-site-quote-card:hover {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+@media (max-width: 480px) {
+    .supp-site-wrapper { padding: 60px 15px 80px 15px; }
+    .supp-site-title-dark { font-size: 2.2rem; }
+    .supp-site-title-pink { font-size: 2.6rem; }
+    .supp-site-subtitle { font-size: 1rem; }
+    
+    .supp-site-ratings {
+        padding: 10px 20px 10px 12px;
+    }
+    .supp-site-avatar-img {
+        width: 40px; 
+        height: 40px;
+    }
+}
+</style>
+
+<section class="supp-site-wrapper">
+    <div class="supp-site-container">
+        
+        <!-- Left Text Content -->
+        <div class="supp-site-text-col supp-site-fade-up supp-site-delay-1">
+            <h2 class="supp-site-title">
+                <span class="supp-site-title-dark">เสียงจากสาวๆ ที่เลือก</span>
+                <span class="supp-site-title-pink">BURPI</span>
+            </h2>
+            <p class="supp-site-subtitle">
+                สัมผัสความเปลี่ยนแปลงที่พิสูจน์ได้จริงจากผู้ใช้กว่า 10,000+ ราย<br>
+                ที่รักในรูปร่างและสุขภาพที่ดีขึ้นทุกวัน
+            </p>
+            
+            <div class="supp-site-ratings supp-site-fade-up supp-site-delay-2">
+                <div class="supp-site-avatars">
+                    <!-- REPLACE src links below with WordPress Media Library links for avatars -->
+                    <img src="https://targacar.com/wp-content/uploads/cusReview1.png" alt="Reviewer 1" class="supp-site-avatar-img" />
+                    <img src="https://targacar.com/wp-content/uploads/cusReview2.png" alt="Reviewer 2" class="supp-site-avatar-img" />
+                    <img src="https://targacar.com/wp-content/uploads/cusReview3.png" alt="Reviewer 3" class="supp-site-avatar-img" />
+                </div>
+                <div class="supp-site-rating-info">
+                    <span class="supp-site-rating-value">4.9/5 Average</span>
+                    <span class="supp-site-rating-label">จากรีวิวสาวๆ ตัวจริง</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Image Content -->
+        <div class="supp-site-img-col supp-site-fade-up supp-site-delay-3">
+            <div class="supp-site-main-img-wrapper">
+                <!-- REPLACE src link below with WordPress Media Library link for main product user image -->
+                <img src="https://targacar.com/wp-content/uploads/heroFifth.png" alt="Burpi User Transformation" class="supp-site-main-img" />
+            </div>
+            
+            <div class="supp-site-quote-card">
+                <div class="supp-site-quote-text">"กินง่ายมาก!"</div>
+                <div class="supp-site-quote-author">— คุณกิ๊ฟท์, กุ๊กกิ๊ก แฟนคลับ BURPI</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+// Vanilla JS for smooth, premium scroll reveal entrance animation
+document.addEventListener("DOMContentLoaded", () => {
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -50px 0px', // Triggers slightly before coming into bottom view
+        threshold: 0.1
+    };
+
+    const intersectCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target); // Stop observing once it's visible
+            }
+        });
+    };
+
+    const fadeInObserver = new IntersectionObserver(intersectCallback, observerOptions);
+    const triggerElements = document.querySelectorAll('.supp-site-fade-up');
+
+    triggerElements.forEach(el => fadeInObserver.observe(el));
+});
+</script>
