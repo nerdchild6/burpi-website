@@ -1,0 +1,446 @@
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+        .supp-site-reviews-section {
+            background-color: #fcecf2;
+            padding: 60px 20px;
+            font-family: 'Kanit', sans-serif;
+            color: #333;
+            box-sizing: border-box;
+        }
+
+        .supp-site-reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .supp-site-reviews-left {
+            flex: 0 0 350px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+            box-sizing: border-box;
+        }
+
+        .supp-site-reviews-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            margin-top: 0;
+            color: #222;
+        }
+
+        .supp-site-reviews-score-block {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .supp-site-reviews-score-number {
+            font-size: 56px;
+            font-weight: 700;
+            color: #fa0071;
+            line-height: 1;
+        }
+
+        .supp-site-reviews-score-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .supp-site-reviews-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .supp-site-reviews-stars svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .supp-site-reviews-count {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .supp-site-reviews-bar-item {
+            margin-bottom: 22px;
+        }
+
+        .supp-site-reviews-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .supp-site-reviews-bar-track {
+            width: 100%;
+            height: 8px;
+            background-color: #ececec;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .supp-site-reviews-bar-fill {
+            height: 100%;
+            background-color: #fa0071;
+            border-radius: 4px;
+        }
+
+        .supp-site-reviews-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            min-width: 0;
+        }
+
+        .supp-site-reviews-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+
+        .supp-site-reviews-filter {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .supp-site-reviews-filter:hover {
+            background-color: #ffe6f0;
+            color: #fa0071;
+            transform: translateY(-1px);
+        }
+
+        .supp-site-reviews-filter.active {
+            background-color: #fa0071;
+            color: #ffffff;
+            box-shadow: 0 6px 15px rgba(250, 0, 113, 0.2);
+        }
+
+        .supp-site-reviews-card-large {
+            display: flex;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 24px;
+            gap: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+            align-items: center;
+        }
+
+        .supp-site-reviews-card-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 18px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .supp-site-reviews-card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .supp-site-reviews-text {
+            font-size: 17px;
+            line-height: 1.6;
+            margin: 0;
+            color: #333;
+        }
+
+        .supp-site-reviews-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .supp-site-reviews-author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            background-color: #fa0071;
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .supp-site-reviews-author-avatar-img {
+            width: 45px !important;
+            height: 45px !important;
+            border-radius: 50% !important;
+            object-fit: cover;
+        }
+        
+        .supp-site-reviews-author-avatar-pink {
+            background-color: #fcd5e5;
+            color: transparent;
+        }
+
+        .supp-site-reviews-author-avatar-beige {
+            background-color: #f2e2df;
+            color: #333;
+        }
+
+        .supp-site-reviews-author-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .supp-site-reviews-author-status {
+            font-size: 12px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .supp-site-reviews-card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .supp-site-reviews-card-small {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .supp-site-reviews-card-small .supp-site-reviews-text {
+            font-size: 14px;
+            flex-grow: 1;
+        }
+
+        .supp-site-reviews-action {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .supp-site-reviews-load-more {
+            background-color: #fa0071;
+            color: #ffffff;
+            border: none;
+            padding: 14px 45px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-shadow: 0 6px 20px rgba(250, 0, 113, 0.25);
+        }
+
+        .supp-site-reviews-load-more:hover {
+            background-color: #e00066;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(250, 0, 113, 0.35);
+        }
+
+        @media (max-width: 1024px) {
+            .supp-site-reviews-container {
+                flex-direction: column;
+            }
+            .supp-site-reviews-left {
+                width: 100%;
+                flex: auto;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .supp-site-reviews-card-large {
+                flex-direction: column;
+            }
+            .supp-site-reviews-card-img {
+                width: 100%;
+                height: 220px;
+            }
+            .supp-site-reviews-card-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<section class="supp-site-reviews-section">
+    <div class="supp-site-reviews-container">
+        <!-- Left Column: Overview -->
+        <div class="supp-site-reviews-left">
+            <h2 class="supp-site-reviews-title">ภาพรวมความประทับใจ</h2>
+            <div class="supp-site-reviews-score-block">
+                <div class="supp-site-reviews-score-number">4.9</div>
+                <div class="supp-site-reviews-score-details">
+                    <div class="supp-site-reviews-stars">
+                        <!-- Star SVG -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    </div>
+                    <div class="supp-site-reviews-count">จากผู้ใช้ 1,240 ท่าน</div>
+                </div>
+            </div>
+
+            <div class="supp-site-reviews-bars">
+                <!-- Bar 1 -->
+                <div class="supp-site-reviews-bar-item">
+                    <div class="supp-site-reviews-bar-label">
+                        <span>รสชาติ (Taste)</span>
+                        <span>4.9/5</span>
+                    </div>
+                    <div class="supp-site-reviews-bar-track">
+                        <div class="supp-site-reviews-bar-fill" style="width: 98%;"></div>
+                    </div>
+                </div>
+                <!-- Bar 2 -->
+                <div class="supp-site-reviews-bar-item">
+                    <div class="supp-site-reviews-bar-label">
+                        <span>ความสบายตัว (Comfort)</span>
+                        <span>4.8/5</span>
+                    </div>
+                    <div class="supp-site-reviews-bar-track">
+                        <div class="supp-site-reviews-bar-fill" style="width: 96%;"></div>
+                    </div>
+                </div>
+                <!-- Bar 3 -->
+                <div class="supp-site-reviews-bar-item">
+                    <div class="supp-site-reviews-bar-label">
+                        <span>ความคุ้มค่า (Value)</span>
+                        <span>4.7/5</span>
+                    </div>
+                    <div class="supp-site-reviews-bar-track">
+                        <div class="supp-site-reviews-bar-fill" style="width: 94%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Filters and Cards -->
+        <div class="supp-site-reviews-right">
+            <!-- Filters -->
+            <div class="supp-site-reviews-filters">
+                <button class="supp-site-reviews-filter active">ทั้งหมด</button>
+                <button class="supp-site-reviews-filter">รสชาติ</button>
+                <button class="supp-site-reviews-filter">ความสบายตัว</button>
+                <button class="supp-site-reviews-filter">ผลลัพธ์</button>
+                <button class="supp-site-reviews-filter">จัดส่ง</button>
+            </div>
+
+            <!-- Review Card Large -->
+            <div class="supp-site-reviews-card-large">
+                <!-- REPLACE img src with WordPress media url -->
+                <img class="supp-site-reviews-card-img" src="https://targacar.com/wp-content/uploads/cusReview4.png" alt="Review Image Placeholder">
+                
+                <div class="supp-site-reviews-card-content">
+                    <div class="supp-site-reviews-stars">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    </div>
+                    <p class="supp-site-reviews-text">"ทาน BURPI มาได้ 2 สัปดาห์แล้ว รู้สึกได้เลยว่าระบบขับถ่ายดีขึ้นมาก ไม่ปวดบิดเลย แถมรสชาติอร่อยเหมือนทานน้ำผลไม้จริงๆ ประทับใจมากค่ะ"</p>
+                    <div class="supp-site-reviews-author">
+                        <div class="supp-site-reviews-author-avatar supp-site-reviews-author-avatar-pink"></div>
+                        <div class="supp-site-reviews-author-info">
+                            <div class="supp-site-reviews-author-name">คุณนีน่า กุลวดี</div>
+                            <div class="supp-site-reviews-author-status">Verified Buyer • 3 วันที่แล้ว</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Card Row (2 Columns) -->
+            <div class="supp-site-reviews-card-row">
+                <!-- Card Small 1 -->
+                <div class="supp-site-reviews-card-small">
+                    <div class="supp-site-reviews-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    </div>
+                    <p class="supp-site-reviews-text">"พกพาสะดวกมากค่ะ ชอบตรงที่ละลายง่าย ไม่เป็นก้อน รสชาติดีที่สุดเท่าที่เคยลองมาหลายแบรนด์ แนะนำเพื่อนๆ ไปหลายคนแล้วค่ะ"</p>
+                    <div class="supp-site-reviews-author">
+                        <!-- REPLACE img src with WordPress media url -->
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150" alt="Avatar" class="supp-site-reviews-author-avatar-img">
+                        <div class="supp-site-reviews-author-info">
+                            <div class="supp-site-reviews-author-name">คุณอาย ภัสสร</div>
+                            <div class="supp-site-reviews-author-status">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Small 2 -->
+                <div class="supp-site-reviews-card-small">
+                    <div class="supp-site-reviews-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fa0071" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    </div>
+                    <p class="supp-site-reviews-text">"ความสบายตัวให้ 10/10 เลยค่ะ จากที่เคยอึดอัดตัวบ่อยๆ ตอนนี้รู้สึกเบาสบายขึ้นมาก มั่นใจขึ้นเวลาใส่เสื้อผ้าชุดรัดรูป"</p>
+                    <div class="supp-site-reviews-author">
+                        <div class="supp-site-reviews-author-avatar supp-site-reviews-author-avatar-beige">จ</div>
+                        <div class="supp-site-reviews-author-info">
+                            <div class="supp-site-reviews-author-name">คุณเจนจิรา</div>
+                            <div class="supp-site-reviews-author-status">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="supp-site-reviews-action">
+                <button class="supp-site-reviews-load-more">โหลดรีวิวเพิ่มเติม</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const filters = document.querySelectorAll('.supp-site-reviews-filter');
+        
+        // Simple filter toggle logic
+        filters.forEach(filter => {
+            filter.addEventListener('click', (e) => {
+                // Remove active class from all
+                filters.forEach(f => f.classList.remove('active'));
+                // Add active class to clicked
+                e.target.classList.add('active');
+            });
+        });
+    });
+</script>
