@@ -1,7 +1,10 @@
+<!-- ==========================================================================
+ Typography & Google Fonts (Loaded via Link for Elementor compatibility)
+ ========================================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
   rel="stylesheet"
 />
 
@@ -10,17 +13,17 @@
    IMPORTANT: @import is required here because Elementor often strips <link> 
    tags from HTML widgets. This ensures the font actually loads.
    ========================================================================== */
-  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap");
 
   /* ==========================================================================
    Variables
    ========================================================================== */
   :root {
-    --supp-site-primary: #f63b84; /* Adjusted vibrant pink from image */
+    --supp-site-primary: #f63b84;
     --supp-site-primary-grad: linear-gradient(90deg, #ed297b 0%, #fa418c 100%);
-    --supp-site-text: #555555; /* Medium gray for inactive items */
+    --supp-site-text: #555555;
     --supp-site-text-hover: #111111;
-    --supp-site-bg: #fdfcf8; /* Very light beige/off-white background */
+    --supp-site-bg: #fdfcf8;
     --supp-site-font:
       "Poppins", "Inter", "Fredoka", "Noto Sans Thai", sans-serif;
     --supp-site-transition: all 0.3s ease;
@@ -29,8 +32,6 @@
   /* ==========================================================================
    Base Styles & Aggressive Font Reset for Elementor
    ========================================================================== */
-
-  /* Added spacer to prevent content jump when header becomes fixed */
   .supp-site-header-spacer {
     height: 90px;
     width: 100%;
@@ -38,18 +39,15 @@
   }
 
   .supp-site-header-wrapper {
-    position: fixed !important; /* Changed from sticky to fixed for Elementor overflow issues */
+    position: fixed !important;
     top: 0;
     left: 0;
-    z-index: 9999;
+    z-index: 9999; /* Highest context */
     background-color: var(--supp-site-bg);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
     width: 100%;
   }
 
-  /* * The !important flags below are crucial for Elementor. 
-   * They prevent the theme's default typography from bleeding into this widget.
-   */
   .supp-site-header-wrapper,
   .supp-site-header-wrapper *,
   .supp-site-header-wrapper a,
@@ -68,7 +66,30 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 90px; /* Slightly taller to match image proportions */
+    height: 90px;
+  }
+
+  /* ==========================================================================
+   Overlay (Now positioned inside header context to properly layer)
+   ========================================================================== */
+  .supp-site-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 10; /* Sits above Logo(5) but below Nav(20) */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: var(--supp-site-transition);
+  }
+
+  .supp-site-overlay.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   /* ==========================================================================
@@ -78,11 +99,12 @@
     display: flex;
     align-items: center;
     text-decoration: none;
-    z-index: 10001;
+    position: relative;
+    z-index: 5; /* Lower than overlay, so it dims appropriately when open */
   }
 
   .supp-site-logo img {
-    height: 130px; /* Adjusted to fit the proportions of the provided image */
+    height: 130px;
     width: auto;
     object-fit: contain;
   }
@@ -93,6 +115,8 @@
   .supp-site-nav {
     display: flex;
     align-items: center;
+    position: relative;
+    z-index: 20; /* Keep high */
   }
 
   .supp-site-menu {
@@ -100,7 +124,7 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    gap: 40px; /* Increased gap to match image */
+    gap: 40px;
   }
 
   .supp-site-menu-item {
@@ -126,14 +150,14 @@
 
   .supp-site-menu-link.active {
     color: var(--supp-site-primary) !important;
-    font-weight: 500; /* Slightly bolder for active state */
+    font-weight: 500;
   }
 
   /* Active Underline matching the image */
   .supp-site-menu-link.active::after {
     content: "";
     position: absolute;
-    bottom: -2px; /* Positioned slightly below the text */
+    bottom: -2px;
     left: 0;
     width: 100%;
     height: 2px;
@@ -148,7 +172,8 @@
     display: flex;
     align-items: center;
     gap: 30px;
-    z-index: 10001;
+    position: relative;
+    z-index: 20; /* Keep above overlay */
   }
 
   .supp-site-cart {
@@ -191,14 +216,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--supp-site-bg); /* Adds a cutout effect if overlapping the bag */
+    border: 2px solid var(--supp-site-bg);
   }
 
   .supp-site-btn-navbar {
     background: var(--supp-site-primary-grad);
     color: #ffffff !important;
     text-decoration: none !important;
-    padding: 12px 32px; /* Wider padding to match image */
+    padding: 12px 32px;
     border-radius: 50px;
     font-weight: 500;
     font-size: 16px;
@@ -224,11 +249,23 @@
     cursor: pointer;
     padding: 0;
     color: #111;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    transition: var(--supp-site-transition);
+  }
+
+  /* Match the dark red background and pink 'X' from your screenshot */
+  .supp-site-mobile-toggle.is-active {
+    background-color: #7a1835;
+    color: var(--supp-site-primary);
   }
 
   .supp-site-mobile-toggle svg {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     fill: currentColor;
   }
 
@@ -243,21 +280,22 @@
 
   @media screen and (max-width: 950px) {
     .supp-site-mobile-toggle {
-      display: block;
+      display: flex; /* Flex required for perfect centering */
     }
 
     .supp-site-nav {
       position: fixed;
       top: 0;
       right: -100%;
-      width: 300px;
+      width: 80%;
+      max-width: 320px;
       height: 100vh;
       background-color: #ffffff;
       box-shadow: -5px 0 15px rgba(0, 0, 0, 0.05);
       transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
       flex-direction: column;
-      padding-top: 100px;
-      z-index: 10000;
+      padding-top: 90px;
+      z-index: 20; /* Ensure high z-index over overlay */
     }
 
     .supp-site-nav.is-open {
@@ -276,35 +314,30 @@
     }
 
     .supp-site-menu-link {
-      padding: 20px 30px;
-      font-size: 18px;
+      padding: 18px 30px;
+      font-size: 16px;
+      color: #555 !important;
+      width: 100%;
     }
 
     .supp-site-menu-link.active::after {
-      display: none; /* Remove bottom border on mobile */
+      display: none;
+    }
+
+    /* Pink left-bar from your image */
+    .supp-site-menu-link.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background-color: var(--supp-site-primary);
     }
 
     .supp-site-menu-link.active {
-      background-color: rgba(246, 59, 132, 0.05);
-      border-left: 4px solid var(--supp-site-primary);
-    }
-
-    .supp-site-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.5);
-      z-index: 9999;
-      opacity: 0;
-      visibility: hidden;
-      transition: var(--supp-site-transition);
-    }
-
-    .supp-site-overlay.is-active {
-      opacity: 1;
-      visibility: visible;
+      background-color: transparent;
+      color: var(--supp-site-primary) !important;
     }
 
     .supp-site-btn-navbar {
@@ -313,10 +346,15 @@
   }
 </style>
 
+<!-- Spacer div prevents layout jumping when header is fixed out of flow -->
 <div class="supp-site-header-spacer"></div>
 
 <div class="supp-site-header-wrapper">
+  <!-- Overlay placed INSIDE the header context to correctly dim logo but sit behind menu -->
+  <div class="supp-site-overlay" id="suppSiteOverlay"></div>
+
   <div class="supp-site-container-navbar">
+    <!-- Logo -->
     <a href="/" class="supp-site-logo">
       <img
         src="https://burpi.co/wp-content/uploads/2026/04/Burpi-Brandbook_page-0007-1.png"
@@ -324,6 +362,7 @@
       />
     </a>
 
+    <!-- Navigation -->
     <nav class="supp-site-nav" id="suppSiteNav">
       <ul class="supp-site-menu">
         <li class="supp-site-menu-item">
@@ -350,8 +389,10 @@
       </ul>
     </nav>
 
+    <!-- Actions -->
     <div class="supp-site-actions-navbar">
       <a href="#" class="supp-site-cart" aria-label="Shopping Cart">
+        <!-- Shopping Bag SVG to match image -->
         <svg viewBox="0 0 24 24">
           <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -375,8 +416,6 @@
   </div>
 </div>
 
-<div class="supp-site-overlay" id="suppSiteOverlay"></div>
-
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     const mobileToggle = document.getElementById("suppSiteMobileToggle");
@@ -387,6 +426,10 @@
       navMenu.classList.toggle("is-open");
       overlay.classList.toggle("is-active");
 
+      // Toggle button styling state
+      mobileToggle.classList.toggle("is-active");
+
+      // Swap icons based on state
       if (navMenu.classList.contains("is-open")) {
         mobileToggle.innerHTML =
           '<svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
@@ -401,6 +444,7 @@
     }
 
     if (overlay) {
+      // Overlay click safely closes menu now because it sits behind the links
       overlay.addEventListener("click", toggleMenu);
     }
 
