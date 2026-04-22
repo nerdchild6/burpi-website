@@ -367,25 +367,27 @@
     <nav class="supp-site-nav" id="suppSiteNav">
       <ul class="supp-site-menu">
         <li class="supp-site-menu-item">
-          <a href="#" class="supp-site-menu-link active">หน้าหลัก</a>
+          <a href="/home" class="supp-site-menu-link active">หน้าหลัก</a>
         </li>
         <li class="supp-site-menu-item">
-          <a href="#" class="supp-site-menu-link">ผลิตภัณฑ์</a>
+          <a href="/product" class="supp-site-menu-link">ผลิตภัณฑ์</a>
         </li>
         <li class="supp-site-menu-item">
-          <a href="#" class="supp-site-menu-link">รีวิวจากลูกค้า</a>
+          <a href="/customer-review" class="supp-site-menu-link"
+            >รีวิวจากลูกค้า</a
+          >
         </li>
         <li class="supp-site-menu-item">
-          <a href="#" class="supp-site-menu-link">ครีเอทีน</a>
+          <a href="/creatine" class="supp-site-menu-link">ครีเอทีน</a>
         </li>
         <li class="supp-site-menu-item">
-          <a href="#" class="supp-site-menu-link">Burpine™</a>
+          <a href="/burpine" class="supp-site-menu-link">Burpine™</a>
         </li>
         <li class="supp-site-menu-item">
-          <a href="#" class="supp-site-menu-link">งานวิจัย</a>
+          <a href="/research" class="supp-site-menu-link">งานวิจัย</a>
         </li>
         <li class="supp-site-menu-item">
-          <a href="#" class="supp-site-menu-link">เกี่ยวกับเรา</a>
+          <a href="/about-us" class="supp-site-menu-link">เกี่ยวกับเรา</a>
         </li>
       </ul>
     </nav>
@@ -422,6 +424,38 @@
     const mobileToggle = document.getElementById("suppSiteMobileToggle");
     const navMenu = document.getElementById("suppSiteNav");
     const overlay = document.getElementById("suppSiteOverlay");
+
+    // --- Dynamic Active Link Logic ---
+    // Get current URL and remove trailing slashes or query parameters for clean comparison
+    const currentUrl = window.location.href.split("?")[0].replace(/\/$/, "");
+    const menuLinks = document.querySelectorAll(".supp-site-menu-link");
+    let activeFound = false;
+
+    menuLinks.forEach((link) => {
+      // Clear any hardcoded active classes first
+      link.classList.remove("active");
+
+      // Get absolute URL of the link
+      const linkUrl = link.href.split("?")[0].replace(/\/$/, "");
+
+      // Apply active class if URLs match
+      if (currentUrl === linkUrl) {
+        link.classList.add("active");
+        activeFound = true;
+      }
+    });
+
+    // Fallback: If on the root domain (e.g., yoursite.com/) but the link is '/home'
+    if (
+      !activeFound &&
+      (window.location.pathname === "/" || window.location.pathname === "")
+    ) {
+      const homeLink =
+        document.querySelector('.supp-site-menu-link[href="/home"]') ||
+        document.querySelector('.supp-site-menu-link[href="/"]');
+      if (homeLink) homeLink.classList.add("active");
+    }
+    // ---------------------------------
 
     function toggleMenu() {
       navMenu.classList.toggle("is-open");
