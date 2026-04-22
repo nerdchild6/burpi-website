@@ -137,7 +137,7 @@
     text-decoration: none !important;
     color: var(--supp-site-text) !important;
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 500; /* Increased from 400 for better readability */
     transition: var(--supp-site-transition);
     padding: 8px 0;
     position: relative;
@@ -150,7 +150,7 @@
 
   .supp-site-menu-link.active {
     color: var(--supp-site-primary) !important;
-    font-weight: 500;
+    font-weight: 600; /* Increased from 500 for active state */
   }
 
   /* Active Underline matching the image */
@@ -225,7 +225,7 @@
     text-decoration: none !important;
     padding: 12px 32px;
     border-radius: 50px;
-    font-weight: 500;
+    font-weight: 600; /* Increased from 500 */
     font-size: 16px;
     transition: var(--supp-site-transition);
     border: none;
@@ -318,6 +318,7 @@
       font-size: 16px;
       color: #555 !important;
       width: 100%;
+      /* Font weight inherited from desktop block (500) */
     }
 
     .supp-site-menu-link.active::after {
