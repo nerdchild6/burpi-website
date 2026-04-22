@@ -1,25 +1,32 @@
-<!-- Import Google Fonts for Thai Typography -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- ==========================================================================
+ Typography & Google Fonts (Loaded via Link for Elementor compatibility)
+ ========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+  rel="stylesheet"
+/>
 
 <style>
-  /* * CSS Prefix: brp-widget-
-   * Scoped styles to prevent conflicts with WordPress/Elementor themes 
-   */
+  /* ==========================================================================
+   IMPORTANT: @import is required here because Elementor often strips <link> 
+   tags from HTML widgets. This ensures the font actually loads.
+   ========================================================================== */
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap");
 
   .brp-widget-wrapper {
     /* Color Palette Extracted from Design */
-    --brp-color-primary: #F30067;       /* Bright Pink */
-    --brp-color-card-pos-bg: #FBEAF1;   /* Light Pink Card BG */
-    --brp-color-card-neg-bg: #F3F4F6;   /* Light Grey Card BG */
-    --brp-color-icon-neg-bg: #F8E3E6;   /* Soft Red/Pink for X Icon BG */
-    --brp-color-icon-neg: #D33B4D;      /* Red X Icon */
+    --brp-color-primary: #f30067; /* Bright Pink */
+    --brp-color-card-pos-bg: #fbeaf1; /* Light Pink Card BG */
+    --brp-color-card-neg-bg: #f3f4f6; /* Light Grey Card BG */
+    --brp-color-icon-neg-bg: #f8e3e6; /* Soft Red/Pink for X Icon BG */
+    --brp-color-icon-neg: #d33b4d; /* Red X Icon */
     --brp-color-text-main: #333333;
     --brp-color-text-muted: #666666;
-    
+
     /* Variables */
-    font-family: 'Prompt', sans-serif;
+    font-family: "Prompt", sans-serif;
     color: var(--brp-color-text-main);
     width: 100%;
     max-width: 1200px;
@@ -29,8 +36,8 @@
     line-height: 1.5;
   }
 
-  .brp-widget-wrapper *, 
-  .brp-widget-wrapper *::before, 
+  .brp-widget-wrapper *,
+  .brp-widget-wrapper *::before,
   .brp-widget-wrapper *::after {
     box-sizing: inherit;
   }
@@ -94,25 +101,23 @@
     animation: brp-pulse-subtle 4s infinite ease-in-out;
   }
 
-  .brp-widget-badge strong {
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: 4px;
-    letter-spacing: 0.3px;
-  }
-
-  .brp-widget-badge span {
-    font-size: 13px;
+  .brp-widget-badge {
+    font-size: 16px;
     font-weight: 300;
     line-height: 1.25;
     opacity: 0.95;
   }
 
   @keyframes brp-pulse-subtle {
-    0% { transform: scale(1) rotate(15deg); }
-    50% { transform: scale(1.03) rotate(15deg); }
-    100% { transform: scale(1) rotate(15deg); }
+    0% {
+      transform: scale(1) rotate(15deg);
+    }
+    50% {
+      transform: scale(1.03) rotate(15deg);
+    }
+    100% {
+      transform: scale(1) rotate(15deg);
+    }
   }
 
   /* --- RIGHT COLUMN: CONTENT & CARDS --- */
@@ -218,9 +223,11 @@
   .brp-animate-up {
     opacity: 0;
     transform: translateY(30px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  
+
   .brp-animate-up.brp-visible {
     opacity: 1;
     transform: translateY(0);
@@ -232,7 +239,7 @@
       grid-template-columns: 1fr;
       gap: 64px;
     }
-    
+
     .brp-widget-heading {
       font-size: 32px;
       text-align: center;
@@ -246,13 +253,6 @@
       top: -16px;
       right: -16px;
       padding: 16px;
-    }
-
-    .brp-widget-badge strong {
-      font-size: 15px;
-    }
-    
-    .brp-widget-badge span {
       font-size: 11px;
     }
   }
@@ -261,12 +261,12 @@
     .brp-widget-wrapper {
       padding: 50px 16px;
     }
-    
+
     .brp-widget-heading {
       font-size: 28px;
       text-align: left;
     }
-    
+
     .brp-widget-card {
       padding: 24px 20px;
       gap: 16px;
@@ -276,7 +276,7 @@
     .brp-widget-card-content h3 {
       font-size: 18px;
     }
-    
+
     .brp-widget-badge {
       width: 110px;
       height: 110px;
@@ -284,11 +284,7 @@
       right: -12px;
     }
 
-    .brp-widget-badge strong {
-      font-size: 13px;
-    }
-    
-    .brp-widget-badge span {
+    .brp-widget-badge {
       font-size: 10px;
       line-height: 1.1;
     }
@@ -297,36 +293,40 @@
 
 <div class="brp-widget-wrapper">
   <div class="brp-widget-grid">
-    
     <!-- Left Column: Image & Badge -->
     <div class="brp-widget-image-col brp-animate-up">
       <div class="brp-widget-image-container">
-        
         <!-- Callout Badge -->
         <div class="brp-widget-badge">
-          <strong>ผลลัพธ์ชัดเจน</strong>
-          <span>ไม่ต้องกังวล<br>เรื่องบวม</span>
+          ผลลัพธ์ชัดเจน<br />
+          ไม่ต้องกังวลเรื่องบวม
         </div>
-        
+
         <!-- Replace src with your WordPress Media Library URL -->
-        <img src="https://targacar.com/wp-content/uploads/whyUs.png" 
-             alt="Healthy woman stretching after taking Burpine supplements" 
-             class="brp-widget-main-img" 
-             loading="lazy">
+        <img
+          src="https://targacar.com/wp-content/uploads/whyUs.png"
+          alt="Healthy woman stretching after taking Burpine supplements"
+          class="brp-widget-main-img"
+          loading="lazy"
+        />
       </div>
     </div>
 
     <!-- Right Column: Content -->
     <div class="brp-widget-content-col">
-      <h2 class="brp-widget-heading brp-animate-up" style="transition-delay: 0.1s;">
-        ทำไมต้อง Burpine™<br>
-        ปัญหากับทางออกที่ชัดเจน
+      <h2
+        class="brp-widget-heading brp-animate-up"
+        style="transition-delay: 0.1s"
+      >
+        ทำไมต้อง Burpine™ ทางเลือกที่ออกแบบมาเพื่อผู้หญิงโดยเฉพาะ
       </h2>
 
       <div class="brp-widget-cards-wrapper">
-        
         <!-- Negative Card (General Creatine) -->
-        <div class="brp-widget-card brp-widget-card-negative brp-animate-up" style="transition-delay: 0.2s;">
+        <div
+          class="brp-widget-card brp-widget-card-negative brp-animate-up"
+          style="transition-delay: 0.2s"
+        >
           <div class="brp-widget-card-icon">
             <svg class="brp-widget-svg-icon" viewBox="0 0 24 24">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -335,12 +335,18 @@
           </div>
           <div class="brp-widget-card-content">
             <h3>Creatine ทั่วไป</h3>
-            <p>มักทำให้เกิดอาการ Water Retention หรือ "ตัวบวม" น้ำหนักขึ้นเร็ว หน้าอืด ทำให้ผู้หญิงหลายคนไม่กล้าทาน</p>
+            <p>
+              อาจทำให้เกิดการกักเก็บน้ำ (Water Retention)<br />
+              ส่งผลให้รู้สึกบวมในบางคน โดยเฉพาะผู้หญิง
+            </p>
           </div>
         </div>
 
         <!-- Positive Card (Burpine Solution) -->
-        <div class="brp-widget-card brp-widget-card-positive brp-animate-up" style="transition-delay: 0.3s;">
+        <div
+          class="brp-widget-card brp-widget-card-positive brp-animate-up"
+          style="transition-delay: 0.3s"
+        >
           <div class="brp-widget-card-icon">
             <svg class="brp-widget-svg-icon" viewBox="0 0 24 24">
               <polyline points="20 6 9 17 4 12"></polyline>
@@ -348,13 +354,14 @@
           </div>
           <div class="brp-widget-card-content">
             <h3>BURPI with Burpine™</h3>
-            <p>ออกแบบมาเพื่อดึงน้ำเข้า "เซลล์กล้ามเนื้อ" โดยตรง ไม่ได้กักเก็บที่ผิวหนัง ช่วยให้กล้ามเนื้อกระชับโดยไม่บวมหน้า</p>
+            <p>
+              ช่วยลดโอกาสการบวมน้ำ และเสริมความกระชับอย่างสมดุล<br />
+              เพิ่มความมั่นใจในทุกวัน
+            </p>
           </div>
         </div>
-
       </div>
     </div>
-
   </div>
 </div>
 
@@ -363,29 +370,29 @@
    * Vanilla JS Intersection Observer
    * Handles scroll-triggered fade-in animations
    */
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener("DOMContentLoaded", () => {
     const observerOptions = {
       root: null,
-      rootMargin: '0px 0px -50px 0px', // Triggers slightly before element enters view
-      threshold: 0.1
+      rootMargin: "0px 0px -50px 0px", // Triggers slightly before element enters view
+      threshold: 0.1,
     };
 
     const animateOnScroll = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('brp-visible');
+          entry.target.classList.add("brp-visible");
           observer.unobserve(entry.target); // Run animation only once
         }
       });
     }, observerOptions);
 
-    const elementsToAnimate = document.querySelectorAll('.brp-animate-up');
-    
+    const elementsToAnimate = document.querySelectorAll(".brp-animate-up");
+
     // Fallback if IntersectionObserver is not supported
-    if (!('IntersectionObserver' in window)) {
-      elementsToAnimate.forEach(el => el.classList.add('brp-visible'));
+    if (!("IntersectionObserver" in window)) {
+      elementsToAnimate.forEach((el) => el.classList.add("brp-visible"));
     } else {
-      elementsToAnimate.forEach(el => animateOnScroll.observe(el));
+      elementsToAnimate.forEach((el) => animateOnScroll.observe(el));
     }
   });
 </script>
