@@ -1,0 +1,382 @@
+<style>
+  /* ==========================================================================
+   Typography & Google Fonts
+   ========================================================================== */
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap");
+
+  /* ==========================================================================
+   Variables
+   ========================================================================== */
+  :root {
+    --supp-site-primary: #e52572; /* Brand Pink */
+    --supp-site-primary-grad: linear-gradient(90deg, #d41a66 0%, #f63b84 100%);
+    --supp-site-text: #4a4a4a;
+    --supp-site-text-hover: #111111;
+    --supp-site-bg: #f8f7f3; /* Light beige background */
+    --supp-site-font: "Poppins", "Inter", "Fredoka", sans-serif;
+    --supp-site-transition: all 0.3s ease;
+  }
+
+  /* ==========================================================================
+   Base Styles
+   ========================================================================== */
+  .supp-site-header-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background-color: var(--supp-site-bg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    font-family: var(--supp-site-font);
+    width: 100%;
+  }
+
+  .supp-site-container-navbar {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+  }
+
+  /* ==========================================================================
+   Logo
+   ========================================================================== */
+  .supp-site-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    z-index: 10001;
+  }
+
+  .supp-site-logo img {
+    height: 120px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* ==========================================================================
+   Navigation Menu (Desktop)
+   ========================================================================== */
+  .supp-site-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .supp-site-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 32px;
+  }
+
+  .supp-site-menu-item {
+    position: relative;
+  }
+
+  .supp-site-menu-link {
+    text-decoration: none;
+    color: var(--supp-site-text);
+    font-size: 16px;
+    font-weight: 500;
+    transition: var(--supp-site-transition);
+    padding: 8px 0;
+    display: block;
+  }
+
+  .supp-site-menu-link:hover {
+    color: var(--supp-site-primary);
+  }
+
+  .supp-site-menu-link.active {
+    color: var(--supp-site-primary);
+  }
+
+  .supp-site-menu-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--supp-site-primary);
+    border-radius: 2px;
+  }
+
+  /* ==========================================================================
+   Actions (Cart & Button)
+   ========================================================================== */
+  .supp-site-actions-navbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    z-index: 10001;
+  }
+
+  .supp-site-cart {
+    position: relative;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--supp-site-transition);
+  }
+
+  .supp-site-cart:hover {
+    color: var(--supp-site-primary);
+    transform: translateY(-2px);
+  }
+
+  .supp-site-cart svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .supp-site-cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: var(--supp-site-primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .supp-site-btn-navbar {
+    background: var(--supp-site-primary-grad);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 16px;
+    transition: var(--supp-site-transition);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(229, 37, 114, 0.2);
+  }
+
+  .supp-site-btn-navbar:hover {
+    box-shadow: 0 6px 20px rgba(229, 37, 114, 0.4);
+    transform: translateY(-2px);
+    color: #ffffff;
+  }
+
+  /* ==========================================================================
+   Mobile Toggle Button
+   ========================================================================== */
+  .supp-site-mobile-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #111;
+  }
+
+  .supp-site-mobile-toggle svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+  }
+
+  /* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+  @media screen and (max-width: 1024px) {
+    .supp-site-menu {
+      gap: 20px;
+    }
+    .supp-site-menu-link {
+      font-size: 15px;
+    }
+  }
+
+  @media screen and (max-width: 850px) {
+    .supp-site-mobile-toggle {
+      display: block;
+    }
+
+    .supp-site-nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      height: 100vh;
+      background-color: #ffffff;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.05);
+      transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+      flex-direction: column;
+      padding-top: 100px; /* Space for close button/header */
+      z-index: 10000;
+    }
+
+    .supp-site-nav.is-open {
+      right: 0;
+    }
+
+    .supp-site-menu {
+      flex-direction: column;
+      width: 100%;
+      gap: 0;
+    }
+
+    .supp-site-menu-item {
+      width: 100%;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .supp-site-menu-link {
+      padding: 20px 30px;
+      font-size: 18px;
+    }
+
+    .supp-site-menu-link.active::after {
+      display: none; /* Remove bottom border on mobile */
+    }
+
+    .supp-site-menu-link.active {
+      background-color: rgba(229, 37, 114, 0.05);
+      border-left: 4px solid var(--supp-site-primary);
+    }
+
+    .supp-site-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--supp-site-transition);
+    }
+
+    .supp-site-overlay.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Hide the button on very small screens to save space, keep cart */
+    .supp-site-btn-navbar {
+      display: none;
+    }
+  }
+</style>
+
+<div class="supp-site-header-wrapper">
+  <div class="supp-site-container-navbar">
+    <a href="/" class="supp-site-logo">
+      <img
+        src="https://burpi.co/wp-content/uploads/2026/04/Burpi-Brandbook_page-0007-1.png"
+        alt="Burpi Logo"
+      />
+    </a>
+
+    <nav class="supp-site-nav" id="suppSiteNav">
+      <ul class="supp-site-menu">
+        <li class="supp-site-menu-item">
+          <a href="#" class="supp-site-menu-link active">หน้าหลัก</a>
+        </li>
+        <li class="supp-site-menu-item">
+          <a href="#" class="supp-site-menu-link">ผลิตภัณฑ์</a>
+        </li>
+        <li class="supp-site-menu-item">
+          <a href="#" class="supp-site-menu-link">รีวิวจากลูกค้า</a>
+        </li>
+        <li class="supp-site-menu-item">
+          <a href="#" class="supp-site-menu-link">ครีเอทีน</a>
+        </li>
+        <li class="supp-site-menu-item">
+          <a href="#" class="supp-site-menu-link">Burpine™</a>
+        </li>
+        <li class="supp-site-menu-item">
+          <a href="#" class="supp-site-menu-link">งานวิจัย</a>
+        </li>
+        <li class="supp-site-menu-item">
+          <a href="#" class="supp-site-menu-link">เกี่ยวกับเรา</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="supp-site-actions-navbar">
+      <a href="#" class="supp-site-cart" aria-label="Shopping Cart">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="supp-site-cart-badge">0</span>
+      </a>
+
+      <a href="/shop" class="supp-site-btn-navbar">ซื้อสินค้า</a>
+
+      <button
+        class="supp-site-mobile-toggle"
+        id="suppSiteMobileToggle"
+        aria-label="Toggle Menu"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="supp-site-overlay" id="suppSiteOverlay"></div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const mobileToggle = document.getElementById("suppSiteMobileToggle");
+    const navMenu = document.getElementById("suppSiteNav");
+    const overlay = document.getElementById("suppSiteOverlay");
+
+    function toggleMenu() {
+      navMenu.classList.toggle("is-open");
+      overlay.classList.toggle("is-active");
+
+      // Morph hamburger to close icon (optional enhancement)
+      if (navMenu.classList.contains("is-open")) {
+        mobileToggle.innerHTML =
+          '<svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+      } else {
+        mobileToggle.innerHTML =
+          '<svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>';
+      }
+    }
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener("click", toggleMenu);
+    }
+
+    if (overlay) {
+      overlay.addEventListener("click", toggleMenu);
+    }
+
+    // Optional: Add sticky header class on scroll if you want background changes
+    window.addEventListener("scroll", function () {
+      const header = document.querySelector(".supp-site-header-wrapper");
+      if (window.scrollY > 50) {
+        header.style.boxShadow = "0 4px 15px rgba(0,0,0,0.05)";
+      } else {
+        header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.03)";
+      }
+    });
+  });
+</script>
