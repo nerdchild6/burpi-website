@@ -1,11 +1,25 @@
+<!-- ==========================================================================
+ Typography & Google Fonts (Loaded via Link for Elementor compatibility)
+ ========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+  rel="stylesheet"
+/>
+
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+  /* ==========================================================================
+   IMPORTANT: @import is required here because Elementor often strips <link> 
+   tags from HTML widgets. This ensures the font actually loads.
+   ========================================================================== */
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap");
 
   .supp-site-design-for-section {
-    background-color: #F1E3E5; /* Extracted light pink background */
+    background-color: #f1e3e5; /* Extracted light pink background */
     padding: 80px 20px;
-    font-family: 'Prompt', sans-serif;
-    color: #4A4A4A;
+    font-family: "Prompt", sans-serif;
+    color: #4a4a4a;
     display: flex;
     justify-content: center;
   }
@@ -25,10 +39,10 @@
     margin-bottom: 50px;
   }
 
-  .supp-site-title {
-    font-size: 36px;
+  .supp-site-title-designFor {
+    font-size: 37px;
     font-weight: 700;
-    color: #4A4A4A;
+    color: #4a4a4a;
     margin-bottom: 16px;
     line-height: 1.2;
   }
@@ -36,7 +50,7 @@
   .supp-site-subtitle {
     font-size: 18px;
     font-weight: 400;
-    color: #7A7A7A;
+    color: #7a7a7a;
     margin: 0;
     line-height: 1.6;
   }
@@ -48,12 +62,14 @@
   }
 
   .supp-site-card {
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     border-radius: 32px;
     padding: 50px 30px;
     text-align: center;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -81,21 +97,21 @@
   .supp-site-card-title {
     font-size: 22px;
     font-weight: 500;
-    color: #4A4A4A;
+    color: #4a4a4a;
     margin-bottom: 20px;
   }
 
   .supp-site-card-desc {
     font-size: 15px;
     font-weight: 300;
-    color: #7A7A7A;
+    color: #7a7a7a;
     line-height: 1.6;
     margin: 0;
   }
 
   /* Responsive Design - Tablet */
   @media (max-width: 992px) {
-    .supp-site-title {
+    .supp-site-title-designFor {
       font-size: 32px;
     }
     .supp-site-grid {
@@ -109,7 +125,7 @@
     .supp-site-design-for-section {
       padding: 60px 20px;
     }
-    .supp-site-title {
+    .supp-site-title-designFor {
       font-size: 28px;
     }
     .supp-site-subtitle {
@@ -127,8 +143,12 @@
 <section class="supp-site-design-for-section">
   <div class="supp-site-container">
     <div class="supp-site-header">
-      <h2 class="supp-site-title">BURPI ออกแบบมาเพื่อใคร?</h2>
-      <p class="supp-site-subtitle">ไม่ว่าไลฟ์สไตล์แบบไหน คุณก็ต้องการการซัพพอร์ตที่ดีที่สุด</p>
+      <h2 class="supp-site-title-designFor">
+        BURPI ออกแบบมาเพื่อผู้หญิงแบบคุณ
+      </h2>
+      <p class="supp-site-subtitle">
+        ไม่ว่าคุณจะมีไลฟ์สไตล์แบบไหน เราดูแลคุณได้อย่างตรงจุด
+      </p>
     </div>
 
     <div class="supp-site-grid">
@@ -136,49 +156,69 @@
       <div class="supp-site-card">
         <div class="supp-site-icon-wrapper">
           <!-- INSERT WORDPRESS MEDIA URL HERE FOR LAPTOP ICON -->
-          <img src="https://targacar.com/wp-content/uploads/officeWomen.png" alt="Office Women Icon" class="supp-site-icon" />
+          <img
+            src="https://targacar.com/wp-content/uploads/officeWomen.png"
+            alt="Office Women Icon"
+            class="supp-site-icon"
+          />
         </div>
         <h3 class="supp-site-card-title">Office Women</h3>
-        <p class="supp-site-card-desc">ช่วยลดอาการบวมน้ำจากการนั่งนาน และเพิ่มความสดชื่นระหว่างวัน</p>
+        <p class="supp-site-card-desc">
+          ช่วยลดอาการบวมน้ำจากการนั่งทำงานนาน ช่วยให้รู้สึกเบาสบายตัว
+          และมั่นใจมากขึ้นในทุกวัน
+        </p>
       </div>
 
       <!-- Card 2: Health Lovers -->
       <div class="supp-site-card">
         <div class="supp-site-icon-wrapper">
           <!-- INSERT WORDPRESS MEDIA URL HERE FOR HEART ICON -->
-          <img src="https://targacar.com/wp-content/uploads/healthLovers.png" alt="Health Lovers Icon" class="supp-site-icon" />
+          <img
+            src="https://targacar.com/wp-content/uploads/healthLovers.png"
+            alt="Health Lovers Icon"
+            class="supp-site-icon"
+          />
         </div>
         <h3 class="supp-site-card-title">Health Lovers</h3>
-        <p class="supp-site-card-desc">ผู้ที่รักสุขภาพ ต้องการบำรุงสมองและรักษามวลกล้ามเนื้อให้ยังคงอยู่</p>
+        <p class="supp-site-card-desc">
+          สำหรับผู้ที่ต้องการดูแลสุขภาพและรูปร่างอย่างสมดุลในระยะยาว
+        </p>
       </div>
 
       <!-- Card 3: Gym Goers -->
       <div class="supp-site-card">
         <div class="supp-site-icon-wrapper">
           <!-- INSERT WORDPRESS MEDIA URL HERE FOR DUMBBELL ICON -->
-          <img src="https://targacar.com/wp-content/uploads/gymGoers.png" alt="Gym Goers Icon" class="supp-site-icon" />
+          <img
+            src="https://targacar.com/wp-content/uploads/gymGoers.png"
+            alt="Gym Goers Icon"
+            class="supp-site-icon"
+          />
         </div>
         <h3 class="supp-site-card-title">Gym Goers</h3>
-        <p class="supp-site-card-desc">สายออกกำลังกายที่ต้องการเห็นผลลัพธ์หุ่นลีนกระชับแบบไม่ต้องกลัวตัวบวม</p>
+        <p class="supp-site-card-desc">
+          เพิ่มประสิทธิภาพในการออกกำลังกาย ช่วยให้เฟิร์มขึ้น
+          เห็นผลลัพธ์โดยไม่รู้สึกอึดอัดจากอาการบวม
+        </p>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    // Basic interaction setup as requested. Mostly handled by CSS hover, 
+  document.addEventListener("DOMContentLoaded", () => {
+    // Basic interaction setup as requested. Mostly handled by CSS hover,
     // but useful if further custom JS animations are required inside Elementor.
-    const productCards = document.querySelectorAll('.supp-site-card');
-    
-    productCards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
+    const productCards = document.querySelectorAll(".supp-site-card");
+
+    productCards.forEach((card) => {
+      card.addEventListener("mouseenter", () => {
         // Class can be toggled here for more complex JS-driven animations if needed
-        card.classList.add('supp-site-hover-active');
+        card.classList.add("supp-site-hover-active");
       });
-      
-      card.addEventListener('mouseleave', () => {
-        card.classList.remove('supp-site-hover-active');
+
+      card.addEventListener("mouseleave", () => {
+        card.classList.remove("supp-site-hover-active");
       });
     });
   });
