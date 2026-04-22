@@ -1,8 +1,23 @@
+<!-- ==========================================================================
+ Typography & Google Fonts (Loaded via Link for Elementor compatibility)
+ ========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+  rel="stylesheet"
+/>
+
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap");
+  /* ==========================================================================
+   IMPORTANT: @import is required here because Elementor often strips <link> 
+   tags from HTML widgets. This ensures the font actually loads.
+   ========================================================================== */
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap");
 
   .supp-site-wrapper {
-    font-family: "Kanit", "Leelawadee UI", "Tahoma", sans-serif !important;
+    font-family:
+      "Poppins", "Inter", "Fredoka", "Noto Sans Thai", sans-serif !important;
     background-color: #f8f7f3;
     color: #2b2b2b;
     padding: 5rem 2rem;
@@ -45,10 +60,10 @@
 
   .supp-site-title {
     /* Using fixed px fallback for browsers struggling with rem subpixel math */
-    font-size: clamp(32px, 4vw, 56px) !important;
+    font-size: clamp(32px, 10vw, 75px) !important;
     line-height: 1.4 !important;
     font-weight: 700 !important;
-    margin: 0 0 1.5rem 0 !important;
+    margin: 0 !important;
     color: #333333 !important;
     padding: 0 !important;
     letter-spacing: 0.5px !important;
@@ -58,6 +73,8 @@
     color: #ff006b !important;
     display: block !important;
     line-height: 1.4 !important;
+    font-size: clamp(32px, 4vw, 56px) !important;
+    margin-bottom: 1.1rem !important;
   }
 
   .supp-site-description {
@@ -268,13 +285,13 @@
     <div class="supp-site-content">
       <h1 class="supp-site-title supp-site-animate-in supp-site-delay-1">
         Creatine<br />
-        ที่เข้าใจผู้หญิง<br />
-        <span class="supp-site-title-pink">ไม่บวม ไม่กลัวอีกต่อไป</span>
       </h1>
 
+      <h1 class="supp-site-title-pink">ที่ออกแบบมาเพื่อผู้หญิง</span>
+
       <p class="supp-site-description supp-site-animate-in supp-site-delay-2">
-        ครั้งแรกกับ Creatine Lean-Muscle ที่ออกแบบมาเพื่อ สรีระผู้หญิงโดยเฉพาะ
-        ช่วยลดอาการบวมน้ำ เพิ่มความกระชับ และบูสต์พลังงานในทุกกิจกรรม
+        เสริมพลังจากภายใน ด้วยสูตร Creatine + Burpine™
+        ที่พัฒนาจากแนวคิดด้านโภชนาการสำหรับผู้หญิงโดยเฉพาะ
       </p>
 
       <div class="supp-site-animate-in supp-site-delay-3">
