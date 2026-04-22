@@ -1,291 +1,333 @@
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap');
+  @import url("https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap");
 
-.supp-site-wrapper {
-  font-family: 'Kanit', 'Leelawadee UI', 'Tahoma', sans-serif !important;
-  background: linear-gradient(135deg, #fcf3f3 0%, #f7e8ea 100%);
-  color: #2b2b2b;
-  padding: 5rem 2rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-sizing: border-box;
-  width: 100%;
-  text-rendering: optimizeLegibility !important;
-  -webkit-font-smoothing: antialiased !important;
-  -moz-osx-font-smoothing: grayscale !important;
-}
-
-div.supp-site-wrapper * {
-  box-sizing: inherit;
-  text-transform: none !important;
-  word-break: normal !important;
-  overflow-wrap: break-word !important;
-  font-variant-ligatures: normal !important;
-  font-feature-settings: "liga" 1, "kern" 1, "mark" 1, "mkmk" 1 !important;
-}
-
-.supp-site-container-heroSection {
-  max-width: 1140px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4rem;
-}
-
-.supp-site-content {
-  flex: 1 1 50%;
-  max-width: 580px;
-}
-
-.supp-site-title {
-  /* Using fixed px fallback for browsers struggling with rem subpixel math */
-  font-size: clamp(32px, 4vw, 56px) !important;
-  line-height: 1.4 !important; 
-  font-weight: 700 !important;
-  margin: 0 0 1.5rem 0 !important;
-  color: #333333 !important;
-  padding: 0 !important;
-  letter-spacing: 0.5px !important;
-}
-
-.supp-site-title-pink {
-  color: #ff006b !important;
-  display: block !important;
-  line-height: 1.4 !important;
-}
-
-.supp-site-description {
-  /* CRITICAL FIX: Explicit pixel size stops fractional rendering glitches */
-  font-size: 18px !important; 
-  color: #666666 !important;
-  margin: 0 0 2.5rem 0 !important;
-  line-height: 1.8 !important;
-  font-weight: 400 !important;
-  padding: 0 !important;
-  letter-spacing: 0.2px !important;
-  
-  /* GPU Acceleration hack to bypass Chrome/Windows CPU subpixel text rendering bugs */
-  transform: translateZ(0) !important;
-  backface-visibility: hidden !important;
-  -webkit-font-smoothing: subpixel-antialiased !important;
-}
-
-.supp-site-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 0.5rem !important;
-  background: linear-gradient(90deg, #d4145a 0%, #ff4b8b 100%) !important;
-  color: #ffffff !important;
-  padding: 1rem 2.25rem !important;
-  border-radius: 50px !important;
-  text-decoration: none !important;
-  font-weight: 500 !important;
-  font-size: 18px !important;
-  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
-  box-shadow: 0 10px 20px -5px rgba(255, 75, 139, 0.4) !important;
-  border: none !important;
-  cursor: pointer !important;
-}
-
-.supp-site-btn:hover {
-  transform: translateY(-3px) !important;
-  box-shadow: 0 15px 25px -5px rgba(255, 75, 139, 0.6) !important;
-  color: #ffffff !important;
-}
-
-.supp-site-image-container {
-  flex: 1 1 50%;
-  display: flex;
-  justify-content: flex-end;
-  position: relative;
-}
-
-.supp-site-image-inner {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  border-radius: 40px !important;
-  box-shadow: 0 10px 70px 10px rgba(240, 110, 150, 0.15) !important; 
-}
-
-.supp-site-main-img {
-  width: 100% !important;
-  height: auto !important;
-  border-radius: 40px !important; 
-  display: block !important;
-  object-fit: cover !important;
-  box-shadow: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.supp-site-badge {
-  position: absolute !important;
-  bottom: -24px !important;
-  right: -24px !important;
-  background: #ffffff !important;
-  padding: 1rem 1.6rem !important;
-  border-radius: 20px !important;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.08) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 1.25rem !important;
-  z-index: 2 !important;
-  white-space: nowrap !important;
-  margin: 0 !important;
-}
-
-.supp-site-badge-icon {
-  width: 48px !important;
-  height: 48px !important;
-  background-color: #fcf1f5 !important;
-  border-radius: 50% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.supp-site-badge-text {
-  display: flex !important;
-  flex-direction: column !important;
-  text-align: left !important;
-}
-
-.supp-site-badge-title {
-  font-weight: 600 !important;
-  color: #333333 !important;
-  font-size: 18px !important;
-  line-height: 1.2 !important;
-  margin: 0 !important;
-}
-
-.supp-site-badge-subtitle {
-  color: #888888 !important;
-  font-size: 15px !important;
-  line-height: 1.2 !important;
-  margin-top: 0.2rem !important;
-}
-
-/* Base animations */
-@keyframes suppSiteFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.supp-site-animate-in {
-  animation: suppSiteFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  opacity: 0;
-}
-
-.supp-site-delay-1 { animation-delay: 0.1s; }
-.supp-site-delay-2 { animation-delay: 0.3s; }
-.supp-site-delay-3 { animation-delay: 0.5s; }
-.supp-site-delay-4 { animation-delay: 0.7s; }
-
-/* Responsive adjustments */
-@media (max-width: 991px) {
   .supp-site-wrapper {
-    padding: 4rem 1.5rem !important;
+    font-family: "Kanit", "Leelawadee UI", "Tahoma", sans-serif !important;
+    background-color: #f8f7f3;
+    color: #2b2b2b;
+    padding: 5rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
   }
-  
+
+  div.supp-site-wrapper * {
+    box-sizing: inherit;
+    text-transform: none !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    font-variant-ligatures: normal !important;
+    font-feature-settings:
+      "liga" 1,
+      "kern" 1,
+      "mark" 1,
+      "mkmk" 1 !important;
+  }
+
   .supp-site-container-heroSection {
-    flex-direction: column !important;
-    text-align: center !important;
-    gap: 3.5rem !important;
+    max-width: 1140px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
   }
-  
+
   .supp-site-content {
-    max-width: 100% !important;
+    flex: 1 1 50%;
+    max-width: 580px;
+  }
+
+  .supp-site-title {
+    /* Using fixed px fallback for browsers struggling with rem subpixel math */
+    font-size: clamp(32px, 4vw, 56px) !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    margin: 0 0 1.5rem 0 !important;
+    color: #333333 !important;
+    padding: 0 !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .supp-site-title-pink {
+    color: #ff006b !important;
+    display: block !important;
+    line-height: 1.4 !important;
+  }
+
+  .supp-site-description {
+    /* CRITICAL FIX: Explicit pixel size stops fractional rendering glitches */
+    font-size: 18px !important;
+    color: #666666 !important;
+    margin: 0 0 2.5rem 0 !important;
+    line-height: 1.8 !important;
+    font-weight: 400 !important;
+    padding: 0 !important;
+    letter-spacing: 0.2px !important;
+
+    /* GPU Acceleration hack to bypass Chrome/Windows CPU subpixel text rendering bugs */
+    transform: translateZ(0) !important;
+    backface-visibility: hidden !important;
+    -webkit-font-smoothing: subpixel-antialiased !important;
+  }
+
+  .supp-site-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    background: linear-gradient(90deg, #d4145a 0%, #ff4b8b 100%) !important;
+    color: #ffffff !important;
+    padding: 1rem 2.25rem !important;
+    border-radius: 50px !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 18px !important;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease !important;
+    box-shadow: 0 10px 20px -5px rgba(255, 75, 139, 0.4) !important;
+    border: none !important;
+    cursor: pointer !important;
+  }
+
+  .supp-site-btn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 25px -5px rgba(255, 75, 139, 0.6) !important;
+    color: #ffffff !important;
+  }
+
+  .supp-site-image-container {
+    flex: 1 1 50%;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+  }
+
+  .supp-site-image-inner {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 40px !important;
+    box-shadow: 0 10px 70px 10px rgba(240, 110, 150, 0.15) !important;
+  }
+
+  .supp-site-main-img {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 40px !important;
+    display: block !important;
+    object-fit: cover !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .supp-site-badge {
+    position: absolute !important;
+    bottom: -24px !important;
+    right: -24px !important;
+    background: #ffffff !important;
+    padding: 1rem 1.6rem !important;
+    border-radius: 20px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+    z-index: 2 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+
+  .supp-site-badge-icon {
+    width: 48px !important;
+    height: 48px !important;
+    background-color: #fcf1f5 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .supp-site-badge-text {
     display: flex !important;
     flex-direction: column !important;
-    align-items: center !important;
+    text-align: left !important;
   }
-  
-  .supp-site-image-container {
-    width: 100% !important;
-    justify-content: center !important;
-  }
-  
-  .supp-site-image-inner {
-    max-width: 100% !important;
-  }
-  
-  .supp-site-badge {
-    right: 50% !important;
-    transform: translateX(50%) !important;
-    bottom: -32px !important;
-  }
-}
 
-@media (max-width: 480px) {
-  .supp-site-badge {
-    padding: 0.8rem 1.2rem !important;
-    gap: 1rem !important;
-    width: 90% !important;
-    justify-content: center !important;
-  }
-  
-  .supp-site-badge-icon {
-    width: 40px !important;
-    height: 40px !important;
-  }
-  
   .supp-site-badge-title {
-    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #333333 !important;
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
   }
-  
+
   .supp-site-badge-subtitle {
-    font-size: 14px !important;
+    color: #888888 !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    margin-top: 0.2rem !important;
   }
-}
+
+  /* Base animations */
+  @keyframes suppSiteFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .supp-site-animate-in {
+    animation: suppSiteFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
+  .supp-site-delay-1 {
+    animation-delay: 0.1s;
+  }
+  .supp-site-delay-2 {
+    animation-delay: 0.3s;
+  }
+  .supp-site-delay-3 {
+    animation-delay: 0.5s;
+  }
+  .supp-site-delay-4 {
+    animation-delay: 0.7s;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 991px) {
+    .supp-site-wrapper {
+      padding: 4rem 1.5rem !important;
+    }
+
+    .supp-site-container-heroSection {
+      flex-direction: column !important;
+      text-align: center !important;
+      gap: 3.5rem !important;
+    }
+
+    .supp-site-content {
+      max-width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+
+    .supp-site-image-container {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+
+    .supp-site-image-inner {
+      max-width: 100% !important;
+    }
+
+    .supp-site-badge {
+      right: 50% !important;
+      transform: translateX(50%) !important;
+      bottom: -32px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .supp-site-badge {
+      padding: 0.8rem 1.2rem !important;
+      gap: 1rem !important;
+      width: 90% !important;
+      justify-content: center !important;
+    }
+
+    .supp-site-badge-icon {
+      width: 40px !important;
+      height: 40px !important;
+    }
+
+    .supp-site-badge-title {
+      font-size: 16px !important;
+    }
+
+    .supp-site-badge-subtitle {
+      font-size: 14px !important;
+    }
+  }
 </style>
 
 <div class="supp-site-wrapper">
   <div class="supp-site-container-heroSection">
-    
     <!-- Left Content -->
     <div class="supp-site-content">
       <h1 class="supp-site-title supp-site-animate-in supp-site-delay-1">
-        Creatine<br>
-        ที่เข้าใจผู้หญิง<br>
+        Creatine<br />
+        ที่เข้าใจผู้หญิง<br />
         <span class="supp-site-title-pink">ไม่บวม ไม่กลัวอีกต่อไป</span>
       </h1>
-      
+
       <p class="supp-site-description supp-site-animate-in supp-site-delay-2">
-        ครั้งแรกกับ Creatine Lean-Muscle ที่ออกแบบมาเพื่อ สรีระผู้หญิงโดยเฉพาะ ช่วยลดอาการบวมน้ำ เพิ่มความกระชับ และบูสต์พลังงานในทุกกิจกรรม
+        ครั้งแรกกับ Creatine Lean-Muscle ที่ออกแบบมาเพื่อ สรีระผู้หญิงโดยเฉพาะ
+        ช่วยลดอาการบวมน้ำ เพิ่มความกระชับ และบูสต์พลังงานในทุกกิจกรรม
       </p>
-      
+
       <div class="supp-site-animate-in supp-site-delay-3">
         <!-- REPLACE '#' WITH ACTUAL PRODUCT/CART LINK -->
         <a href="#" class="supp-site-btn">
           ดูสินค้า
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <path d="M5 12h14"></path>
             <path d="m12 5 7 7-7 7"></path>
           </svg>
         </a>
       </div>
     </div>
-    
+
     <!-- Right Image -->
-    <div class="supp-site-image-container supp-site-animate-in supp-site-delay-4">
+    <div
+      class="supp-site-image-container supp-site-animate-in supp-site-delay-4"
+    >
       <div class="supp-site-image-inner">
         <!-- REPLACE SRC BELOW WITH THE ACTUAL WORDPRESS MEDIA LIBRARY LINK -->
-        <img src="https://targacar.com/wp-content/uploads/994c286af16992e9d8f843843be129fad7eafdc1.png" alt="Creatine for Women" class="supp-site-main-img">
-        
+        <img
+          src="https://targacar.com/wp-content/uploads/994c286af16992e9d8f843843be129fad7eafdc1.png"
+          alt="Creatine for Women"
+          class="supp-site-main-img"
+        />
+
         <div class="supp-site-badge">
           <div class="supp-site-badge-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4145a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
-              <path d="m9 12 2 2 4-4"/>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#d4145a"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+              />
+              <path d="m9 12 2 2 4-4" />
             </svg>
           </div>
           <div class="supp-site-badge-text">
@@ -295,6 +337,5 @@ div.supp-site-wrapper * {
         </div>
       </div>
     </div>
-
   </div>
 </div>
