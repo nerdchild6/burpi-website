@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap"
   rel="stylesheet"
 />
 
@@ -13,81 +13,101 @@
    IMPORTANT: @import is required here because Elementor often strips <link> 
    tags from HTML widgets. This ensures the font actually loads.
    ========================================================================== */
-  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap");
 
-  .brp-widget-wrapper {
+  /* Namespace and Core Variables */
+  .burpi-section-whyUs {
     /* Color Palette Extracted from Design */
-    --brp-color-primary: #f30067; /* Bright Pink */
-    --brp-color-card-pos-bg: #fbeaf1; /* Light Pink Card BG */
-    --brp-color-card-neg-bg: #f3f4f6; /* Light Grey Card BG */
-    --brp-color-icon-neg-bg: #f8e3e6; /* Soft Red/Pink for X Icon BG */
-    --brp-color-icon-neg: #d33b4d; /* Red X Icon */
-    --brp-color-text-main: #333333;
-    --brp-color-text-muted: #666666;
+    --burpi-color-primary: #f30067;
+    --burpi-color-card-pos-bg: #fbeaf1;
+    --burpi-color-card-neg-bg: #f3f4f6;
+    --burpi-color-icon-neg-bg: #f8e3e6;
+    --burpi-color-icon-neg: #d33b4d;
+    --burpi-color-text-main: #333333;
+    --burpi-color-text-muted: #666666;
+    --burpi-color-white: #ffffff;
 
-    /* Variables */
-    font-family: "Prompt", sans-serif;
-    color: var(--brp-color-text-main);
+    /* Typography */
+    --burpi-font-primary: "Inter", "Noto Sans Thai", sans-serif;
+
+    font-family: var(--burpi-font-primary);
+    color: var(--burpi-color-text-main);
     width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 80px 24px;
+    /* Fluid padding: scales between mobile and desktop */
+    padding: clamp(3.125rem, 6vw, 5rem) clamp(1rem, 4vw, 1.5rem);
     box-sizing: border-box;
     line-height: 1.5;
+    overflow: hidden;
   }
 
-  .brp-widget-wrapper *,
-  .brp-widget-wrapper *::before,
-  .brp-widget-wrapper *::after {
+  .burpi-section-whyUs *,
+  .burpi-section-whyUs *::before,
+  .burpi-section-whyUs *::after {
     box-sizing: inherit;
   }
 
-  /* Main Layout Grid */
-  .brp-widget-grid {
+  .burpi-container-whyUs {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Main Layout Grid - Fluid structural scaling */
+  .burpi-grid-whyUs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 6vw, 4rem);
     align-items: center;
   }
 
+  @media (min-width: 992px) {
+    .burpi-grid-whyUs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
   /* --- LEFT COLUMN: IMAGE & BADGE --- */
-  .brp-widget-image-col {
+  .burpi-image-wrapper {
     position: relative;
     max-width: 540px;
     margin: 0 auto;
     width: 100%;
+    border-radius: clamp(1.25rem, 3vw, 2rem);
   }
 
-  .brp-widget-image-container {
+  /* Asset Image Container */
+  .burpi-image-container {
     position: relative;
-    border-radius: 32px; /* Large rounded corners from design */
-    overflow: visible; /* Important for badge overlap */
+    border-radius: clamp(1.25rem, 3vw, 2rem);
+    overflow: visible;
   }
 
-  .brp-widget-main-img {
+  .burpi-main-img-whyUs {
     width: 100%;
     height: auto;
     display: block;
     object-fit: cover;
-    border-radius: 32px !important;
-    aspect-ratio: 4 / 4.8; /* Adjusted for portrait proportion */
+    border-radius: clamp(1.25rem, 3vw, 2rem) !important;
+    aspect-ratio: 4 / 4.8;
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
-    transition: transform 0.4s ease;
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s ease;
   }
 
-  .brp-widget-image-container:hover .brp-widget-main-img {
+  .burpi-image-container:hover .burpi-main-img-whyUs {
     transform: translateY(-8px);
+    box-shadow: 0 32px 56px rgba(0, 0, 0, 0.12);
   }
 
-  /* Overlapping Pink Badge */
-  .brp-widget-badge {
+  /* Overlapping Pink Badge - Fluid sizing */
+  .burpi-badge-whyUs {
     position: absolute;
-    top: -24px;
-    right: -24px;
-    background-color: var(--brp-color-primary);
-    color: #ffffff;
-    width: 156px;
-    height: 156px;
+    top: clamp(-1rem, -2vw, -1.5rem);
+    right: clamp(-1rem, -2vw, -1.5rem);
+    background-color: var(--burpi-color-primary);
+    color: var(--burpi-color-white);
+    width: clamp(110px, 15vw, 156px);
+    height: clamp(110px, 15vw, 156px);
     border-radius: 50%;
     display: flex;
     flex-direction: column;
@@ -96,24 +116,24 @@
     text-align: center;
     box-shadow: 0 16px 32px rgba(243, 0, 103, 0.3);
     z-index: 10;
-    padding: 20px;
+    padding: clamp(0.75rem, 1.5vw, 1.25rem);
     transform: rotate(15deg);
-    animation: brp-pulse-subtle 4s infinite ease-in-out;
-  }
+    animation: burpi-pulse-subtle 4s infinite ease-in-out;
 
-  .brp-widget-badge {
-    font-size: 16px;
-    font-weight: 300;
+    /* Fluid typography for badge */
+    font-size: clamp(0.625rem, 1.2vw, 1rem);
+    font-weight: 400;
     line-height: 1.25;
     opacity: 0.95;
+    pointer-events: none;
   }
 
-  @keyframes brp-pulse-subtle {
+  @keyframes burpi-pulse-subtle {
     0% {
       transform: scale(1) rotate(15deg);
     }
     50% {
-      transform: scale(1.03) rotate(15deg);
+      transform: scale(1.05) rotate(15deg);
     }
     100% {
       transform: scale(1) rotate(15deg);
@@ -121,46 +141,61 @@
   }
 
   /* --- RIGHT COLUMN: CONTENT & CARDS --- */
-  .brp-widget-content-col {
+  .burpi-content-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
   }
 
-  .brp-widget-heading {
+  /* Fluid Main Heading */
+  .burpi-heading {
     margin: 0;
-    font-size: 38px;
+    font-size: clamp(1.75rem, 3.5vw, 2.375rem);
     font-weight: 600;
-    color: var(--brp-color-text-main);
+    color: var(--burpi-color-text-main);
     line-height: 1.3;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.02em;
   }
 
-  .brp-widget-cards-wrapper {
+  @media (max-width: 991px) {
+    .burpi-heading {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .burpi-heading {
+      text-align: left;
+    }
+  }
+
+  .burpi-cards-container {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: clamp(1rem, 2vw, 1.5rem);
   }
 
-  /* Reusable Card Base */
-  .brp-widget-card {
+  /* Reusable Semantic Card Base */
+  .burpi-card-whyUs {
     display: flex;
     align-items: flex-start;
-    padding: 32px;
-    border-radius: 24px;
-    gap: 24px;
-    transition: all 0.3s ease;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: clamp(1.25rem, 2vw, 1.5rem);
+    gap: clamp(1rem, 2vw, 1.5rem);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
-  .brp-widget-card:hover {
+  .burpi-card-whyUs:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
   }
 
-  .brp-widget-card-icon {
+  .burpi-card-icon {
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    width: clamp(2rem, 3.5vw, 2.25rem);
+    height: clamp(2rem, 3.5vw, 2.25rem);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -168,50 +203,55 @@
     margin-top: 2px;
   }
 
-  .brp-widget-card-content h3 {
-    margin: 0 0 10px 0;
-    font-size: 20px;
-    font-weight: 500;
+  .burpi-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .burpi-card-text h3 {
+    margin: 0;
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    font-weight: 600;
     line-height: 1.3;
   }
 
-  .brp-widget-card-content p {
+  .burpi-card-text p {
     margin: 0;
-    font-size: 15px;
-    color: var(--brp-color-text-muted);
-    font-weight: 300;
+    font-size: clamp(0.9375rem, 1.2vw, 0.9375rem);
+    color: var(--burpi-color-text-muted);
+    font-weight: 400;
     line-height: 1.6;
   }
 
   /* Negative Variant (Creatine) */
-  .brp-widget-card-negative {
-    background-color: var(--brp-color-card-neg-bg);
+  .burpi-card-negative {
+    background-color: var(--burpi-color-card-neg-bg);
   }
 
-  .brp-widget-card-negative .brp-widget-card-icon {
-    background-color: var(--brp-color-icon-neg-bg);
-    color: var(--brp-color-icon-neg);
+  .burpi-card-negative .burpi-card-icon {
+    background-color: var(--burpi-color-icon-neg-bg);
+    color: var(--burpi-color-icon-neg);
   }
 
   /* Positive Variant (Burpine) */
-  .brp-widget-card-positive {
-    background-color: var(--brp-color-card-pos-bg);
+  .burpi-card-positive {
+    background-color: var(--burpi-color-card-pos-bg);
   }
 
-  .brp-widget-card-positive .brp-widget-card-icon {
-    background-color: var(--brp-color-primary);
-    color: #ffffff;
+  .burpi-card-positive .burpi-card-icon {
+    background-color: var(--burpi-color-primary);
+    color: var(--burpi-color-white);
   }
 
-  .brp-widget-card-positive h3 {
-    color: var(--brp-color-primary);
-    font-weight: 600;
+  .burpi-card-positive h3 {
+    color: var(--burpi-color-primary);
   }
 
   /* SVG Icon Styles */
-  .brp-widget-svg-icon {
-    width: 16px;
-    height: 16px;
+  .burpi-svg-icon {
+    width: 1rem;
+    height: 1rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 2.5;
@@ -219,156 +259,116 @@
     stroke-linejoin: round;
   }
 
-  /* Animation Utilities */
-  .brp-animate-up {
+  /* Smooth Entrance Animations */
+  .burpi-animate-up {
     opacity: 0;
     transform: translateY(30px);
     transition:
       opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
   }
 
-  .brp-animate-up.brp-visible {
+  .burpi-animate-up.burpi-visible {
     opacity: 1;
     transform: translateY(0);
   }
-
-  /* --- RESPONSIVE MEDIA QUERIES --- */
-  @media (max-width: 992px) {
-    .brp-widget-grid {
-      grid-template-columns: 1fr;
-      gap: 64px;
-    }
-
-    .brp-widget-heading {
-      font-size: 32px;
-      text-align: center;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .brp-widget-badge {
-      width: 130px;
-      height: 130px;
-      top: -16px;
-      right: -16px;
-      padding: 16px;
-      font-size: 11px;
-    }
-  }
-
-  @media (max-width: 576px) {
-    .brp-widget-wrapper {
-      padding: 50px 16px;
-    }
-
-    .brp-widget-heading {
-      font-size: 28px;
-      text-align: left;
-    }
-
-    .brp-widget-card {
-      padding: 24px 20px;
-      gap: 16px;
-      border-radius: 20px;
-    }
-
-    .brp-widget-card-content h3 {
-      font-size: 18px;
-    }
-
-    .brp-widget-badge {
-      width: 110px;
-      height: 110px;
-      top: -12px;
-      right: -12px;
-    }
-
-    .brp-widget-badge {
-      font-size: 10px;
-      line-height: 1.1;
-    }
-  }
 </style>
 
-<div class="brp-widget-wrapper">
-  <div class="brp-widget-grid">
-    <!-- Left Column: Image & Badge -->
-    <div class="brp-widget-image-col brp-animate-up">
-      <div class="brp-widget-image-container">
-        <!-- Callout Badge -->
-        <div class="brp-widget-badge">
-          ผลลัพธ์ชัดเจน<br />
-          ไม่ต้องกังวลเรื่องบวม
-        </div>
+<!-- Semantic Section Wrapper -->
+<section class="burpi-section-whyUs" aria-labelledby="burpi-main-heading">
+  <div class="burpi-container-whyUs">
+    <div class="burpi-grid-whyUs">
+      <!-- Left Column: Image & Badge -->
+      <div class="burpi-image-wrapper burpi-animate-up">
+        <div class="burpi-image-container">
+          <!-- Callout Badge (aria-hidden because text is decorative/supplementary to the visual) -->
+          <div class="burpi-badge-whyUs" aria-hidden="true">
+            <span>ผลลัพธ์ชัดเจน</span>
+            <span>ไม่ต้องกังวลเรื่องบวม</span>
+          </div>
 
-        <!-- Replace src with your WordPress Media Library URL -->
-        <img
-          src="https://targacar.com/wp-content/uploads/whyUs.png"
-          alt="Healthy woman stretching after taking Burpine supplements"
-          class="brp-widget-main-img"
-          loading="lazy"
-        />
+          <!-- [ASSET: Replace src below with your WordPress Media Library URL] -->
+          <img
+            src="https://targacar.com/wp-content/uploads/whyUs.png"
+            alt="Healthy woman stretching happily after taking Burpine supplements"
+            class="burpi-main-img-whyUs"
+            loading="lazy"
+            width="540"
+            height="648"
+          />
+        </div>
       </div>
-    </div>
 
-    <!-- Right Column: Content -->
-    <div class="brp-widget-content-col">
-      <h2
-        class="brp-widget-heading brp-animate-up"
-        style="transition-delay: 0.1s"
-      >
-        ทำไมต้อง Burpine™ ทางเลือกที่ออกแบบมาเพื่อผู้หญิงโดยเฉพาะ
-      </h2>
+      <!-- Right Column: Content -->
+      <div class="burpi-content-wrapper">
+        <header>
+          <h2
+            id="burpi-main-heading"
+            class="burpi-heading burpi-animate-up"
+            style="transition-delay: 0.1s"
+          >
+            ทำไมต้อง Burpine™ ทางเลือกที่ออกแบบมาเพื่อผู้หญิงโดยเฉพาะ
+          </h2>
+        </header>
 
-      <div class="brp-widget-cards-wrapper">
-        <!-- Negative Card (General Creatine) -->
-        <div
-          class="brp-widget-card brp-widget-card-negative brp-animate-up"
-          style="transition-delay: 0.2s"
-        >
-          <div class="brp-widget-card-icon">
-            <svg class="brp-widget-svg-icon" viewBox="0 0 24 24">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </div>
-          <div class="brp-widget-card-content">
-            <h3>Creatine ทั่วไป</h3>
-            <p>
-              อาจทำให้เกิดการกักเก็บน้ำ (Water Retention)<br />
-              ส่งผลให้รู้สึกบวมในบางคน โดยเฉพาะผู้หญิง
-            </p>
-          </div>
-        </div>
+        <div class="burpi-cards-container">
+          <!-- Negative Card (General Creatine) -->
+          <article
+            class="burpi-card-whyUs burpi-card-negative burpi-animate-up"
+            style="transition-delay: 0.2s"
+          >
+            <div class="burpi-card-icon" aria-hidden="true">
+              <svg
+                class="burpi-svg-icon"
+                viewBox="0 0 24 24"
+                aria-label="Cross Icon"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </div>
+            <div class="burpi-card-text">
+              <h3>Creatine ทั่วไป</h3>
+              <p>
+                อาจทำให้เกิดการกักเก็บน้ำ (Water Retention)<br />
+                ส่งผลให้รู้สึกบวมในบางคน โดยเฉพาะผู้หญิง
+              </p>
+            </div>
+          </article>
 
-        <!-- Positive Card (Burpine Solution) -->
-        <div
-          class="brp-widget-card brp-widget-card-positive brp-animate-up"
-          style="transition-delay: 0.3s"
-        >
-          <div class="brp-widget-card-icon">
-            <svg class="brp-widget-svg-icon" viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-          <div class="brp-widget-card-content">
-            <h3>BURPI with Burpine™</h3>
-            <p>
-              ช่วยลดโอกาสการบวมน้ำ และเสริมความกระชับอย่างสมดุล<br />
-              เพิ่มความมั่นใจในทุกวัน
-            </p>
-          </div>
+          <!-- Positive Card (Burpine Solution) -->
+          <article
+            class="burpi-card-whyUs burpi-card-positive burpi-animate-up"
+            style="transition-delay: 0.3s"
+          >
+            <div class="burpi-card-icon" aria-hidden="true">
+              <svg
+                class="burpi-svg-icon"
+                viewBox="0 0 24 24"
+                aria-label="Checkmark Icon"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="burpi-card-text">
+              <h3>BURPI with Burpine™</h3>
+              <p>
+                ช่วยลดโอกาสการบวมน้ำ และเสริมความกระชับอย่างสมดุล<br />
+                เพิ่มความมั่นใจในทุกวัน
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <script>
   /**
    * Vanilla JS Intersection Observer
-   * Handles scroll-triggered fade-in animations
+   * Handles performant scroll-triggered fade-in animations for the Burpi component
    */
   document.addEventListener("DOMContentLoaded", () => {
     const observerOptions = {
@@ -380,17 +380,17 @@
     const animateOnScroll = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("brp-visible");
-          observer.unobserve(entry.target); // Run animation only once
+          entry.target.classList.add("burpi-visible");
+          observer.unobserve(entry.target); // Run animation only once per element
         }
       });
     }, observerOptions);
 
-    const elementsToAnimate = document.querySelectorAll(".brp-animate-up");
+    const elementsToAnimate = document.querySelectorAll(".burpi-animate-up");
 
-    // Fallback if IntersectionObserver is not supported
+    // Fallback if IntersectionObserver is not supported (older browsers)
     if (!("IntersectionObserver" in window)) {
-      elementsToAnimate.forEach((el) => el.classList.add("brp-visible"));
+      elementsToAnimate.forEach((el) => el.classList.add("burpi-visible"));
     } else {
       elementsToAnimate.forEach((el) => animateOnScroll.observe(el));
     }
