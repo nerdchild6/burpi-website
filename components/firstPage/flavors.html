@@ -1,99 +1,142 @@
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
 
-  .supp-site-flavors-namespace {
-    --brand-pink: #FE007B;
-    --brand-pink-hover: #D00064;
-    --text-primary: #333333;
-    --text-secondary: #6B7280;
-    --bg-section: #F4F0EB;
-    
-    font-family: 'Prompt', sans-serif;
-    background-color: var(--bg-section);
-    padding: 80px 20px;
+  .burpi-flavors-section {
+    --burpi-brand-pink: #fe007b;
+    --burpi-brand-pink-hover: #d00064;
+    --burpi-text-primary: #333333;
+    --burpi-text-secondary: #6b7280;
+    --burpi-bg-section: #f4f0eb;
+
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
+    background-color: var(--burpi-bg-section);
+    padding: clamp(60px, 8vw, 100px) 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .supp-site-flavors-namespace *,
-  .supp-site-flavors-namespace *::before,
-  .supp-site-flavors-namespace *::after {
+  .burpi-flavors-section *,
+  .burpi-flavors-section *::before,
+  .burpi-flavors-section *::after {
     box-sizing: border-box;
   }
 
-  .supp-site-flavors-header {
+  .burpi-flavors-header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: clamp(32px, 5vw, 48px);
+    max-width: 800px;
   }
 
-  .supp-site-flavors-title {
-    color: var(--text-primary);
-    font-size: 32px;
+  .burpi-flavors-title {
+    color: var(--burpi-text-primary);
+    font-size: clamp(28px, 5vw, 40px);
     font-weight: 700;
-    margin: 0 0 12px 0;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
-  .supp-site-flavors-subtitle {
-    color: var(--text-secondary);
-    font-size: 16px;
+  .burpi-flavors-subtitle {
+    color: var(--burpi-text-secondary);
+    font-size: clamp(15px, 2.5vw, 18px);
     font-weight: 400;
     margin: 0;
+    line-height: 1.5;
   }
 
-  .supp-site-flavors-carousel-container {
+  .burpi-flavors-carousel {
     width: 100%;
     max-width: 1200px;
     position: relative;
   }
 
-  .supp-site-flavors-track {
+  .burpi-flavors-track {
     display: flex;
-    gap: 24px;
+    gap: clamp(16px, 3vw, 24px);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding: 10px 0 30px 0; /* Bottom padding for hover shadows */
+    padding: 10px 4px 40px 4px; /* Padding bottom for hover elevation */
     align-items: stretch;
     scroll-behavior: smooth;
   }
 
-  .supp-site-flavors-track::-webkit-scrollbar {
+  .burpi-flavors-track::-webkit-scrollbar {
     display: none;
   }
 
-  .supp-site-flavors-card {
+  .burpi-flavors-card {
     flex: 0 0 calc(33.333% - 16px);
-    background: #FFFFFF;
+    background: #ffffff;
     border-radius: 24px;
     overflow: hidden;
-    scroll-snap-align: start; /* Adjusted for standard desktop carousel UX */
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     text-align: left;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .supp-site-flavors-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  .burpi-flavors-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Refactoring Rule 1: Text color changes to pink on card hover */
+  .burpi-flavors-card:hover .burpi-flavors-name {
+    color: var(--burpi-brand-pink);
+  }
+
+  /* Extra Polish: Image slight zoom on card hover */
+  .burpi-flavors-card:hover .burpi-flavors-img {
+    transform: scale(1.05);
+  }
+
+  /* SEO-Safe Animation Setup */
+  .burpi-animate-target {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .burpi-animate-target.burpi-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.8s ease-out,
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .burpi-animate-target {
+      opacity: 1;
+      transform: translateY(0);
+      transition: none;
+    }
   }
 
   @media (max-width: 900px) {
-    .supp-site-flavors-card {
-      flex: 0 0 calc(50% - 12px);
+    .burpi-flavors-card {
+      flex: 0 0 42%; /* Show a peek of the 3rd card on tablet */
+    }
+    /* Make the track bleed to the edges on tablet */
+    .burpi-flavors-track {
+      padding-left: 20px;
+      padding-right: 20px;
     }
   }
 
   @media (max-width: 600px) {
-    .supp-site-flavors-card {
+    .burpi-flavors-card {
       flex: 0 0 85%;
-      scroll-snap-align: center; /* Center-snap is better for mobile */
+      scroll-snap-align: center;
     }
-    .supp-site-flavors-track {
-      gap: 16px;
+    /* Track padding is inherited from 900px media query */
+    .burpi-flavors-track {
       padding-left: 20px;
       padding-right: 20px;
       margin-left: -20px;
@@ -102,20 +145,19 @@
     }
   }
 
-  /* Aggressive overrides for Elementor/WP image containers */
-  .supp-site-flavors-namespace .supp-site-flavors-image-wrapper {
+  .burpi-flavors-img-wrap {
     width: 100% !important;
     height: 0 !important;
-    padding-bottom: 75% !important; /* 4:3 ratio */
-    padding-top: 0 !important;
+    padding-bottom: 75% !important; /* 4:3 Aspect Ratio */
     position: relative !important;
     overflow: hidden !important;
     flex-shrink: 0 !important;
     display: block !important;
-    background-color: #FAFAFA; 
+    background-color: #fafafa;
+    margin: 0;
   }
 
-  .supp-site-flavors-namespace .supp-site-flavors-image {
+  .burpi-flavors-img {
     position: absolute !important;
     top: 0 !important;
     left: 0 !important;
@@ -127,51 +169,65 @@
     margin: 0 !important;
     max-width: none !important;
     max-height: none !important;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .supp-site-flavors-content {
-    padding: 24px;
+  .burpi-flavors-content {
+    padding: clamp(20px, 4vw, 32px);
     display: flex;
     flex-direction: column;
     flex-grow: 1;
   }
 
-  .supp-site-flavors-badge {
+  .burpi-flavors-badge {
     display: inline-block;
-    padding: 4px 12px;
+    padding: 6px 14px;
     border-radius: 20px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.05em;
-    margin-bottom: 20px;
+    margin-bottom: clamp(16px, 3vw, 24px);
     width: max-content;
     text-transform: uppercase;
   }
 
-  .badge-grey { background-color: #F1F5F9; color: #475569; }
-  .badge-blue { background-color: #E0EFFF; color: #2563EB; }
-  .badge-pink { background-color: #FDF2F8; color: var(--brand-pink); }
-  .badge-green { background-color: #DCFCE7; color: #16A34A; }
+  .burpi-badge-grey {
+    background-color: #f1f5f9;
+    color: #475569;
+  }
 
-  .supp-site-flavors-name {
-    font-size: 22px;
-    font-weight: 600;
+  .burpi-badge-blue {
+    background-color: #e0efff;
+    color: #2563eb;
+  }
+
+  .burpi-badge-pink {
+    background-color: #fdf2f8;
+    color: var(--burpi-brand-pink);
+  }
+
+  .burpi-flavors-name {
+    color: var(--burpi-text-primary);
+    font-size: clamp(20px, 3vw, 24px);
+    font-weight: 700;
     margin: 0 0 12px 0;
+    transition: color 0.3s ease;
   }
 
-  .supp-site-flavors-desc {
-    font-size: 14px;
-    color: var(--text-secondary);
+  .burpi-flavors-desc {
+    font-size: clamp(14px, 2vw, 15px);
+    color: var(--burpi-text-secondary);
     line-height: 1.6;
-    margin: 0 0 24px 0;
+    margin: 0 0 28px 0;
+    flex-grow: 1;
   }
 
-  .supp-site-flavors-btn {
+  .burpi-btn-outline {
     margin-top: auto;
     width: 100%;
-    padding: 12px 24px;
+    padding: 14px 24px;
     border-radius: 9999px;
-    font-family: 'Prompt', sans-serif;
+    font-family: inherit;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
@@ -179,187 +235,146 @@
     text-align: center;
     text-decoration: none;
     display: inline-block;
-  }
-
-  /* Specific Button Styles as Requested */
-  .btn-outline {
     background-color: transparent;
-    border: 2px solid var(--brand-pink);
-    color: var(--brand-pink) !important;
+    border: 2px solid var(--burpi-brand-pink);
+    color: var(--burpi-brand-pink);
   }
 
-  .btn-outline:hover {
-    background-color: var(--brand-pink-hover);
-    border-color: var(--brand-pink-hover);
-    color: #FFFFFF !important;
-  }
-
-  .btn-solid {
-    background-color: var(--brand-pink-hover);
-    border: 2px solid var(--brand-pink-hover);
-    color: #FFFFFF !important;
-  }
-
-  .btn-solid:hover {
-    background-color: var(--brand-pink);
-    border-color: var(--brand-pink);
-    box-shadow: 0 6px 16px rgba(254, 0, 123, 0.35); /* Beautiful theme hover */
-    transform: translateY(-2px);
-  }
-
-  .supp-site-flavors-pagination {
-    display: flex;
-    gap: 8px;
-    margin-top: 16px;
-  }
-
-  .supp-site-flavors-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 2px solid var(--brand-pink);
-    background-color: transparent;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    padding: 0;
-  }
-
-  .supp-site-flavors-dot:hover {
-    transform: scale(1.2);
-  }
-
-  .supp-site-flavors-dot.active {
-    background-color: var(--brand-pink);
+  .burpi-btn-outline:hover,
+  .burpi-btn-outline:focus-visible {
+    background-color: var(--burpi-brand-pink-hover);
+    border-color: var(--burpi-brand-pink-hover);
+    color: #ffffff;
+    outline: none;
   }
 </style>
 
-<div class="supp-site-flavors-namespace">
-  <div class="supp-site-flavors-header">
-    <h2 class="supp-site-flavors-title">รสชาติที่คุณจะหลงรัก</h2>
-    <p class="supp-site-flavors-subtitle">ดื่มง่าย อร่อยสดชื่น ปราศจากน้ำตาล 0 แคลอรี่</p>
-  </div>
+<section class="burpi-flavors-section" aria-labelledby="burpi-flavors-heading">
+  <header class="burpi-flavors-header burpi-animate-target">
+    <h2 id="burpi-flavors-heading" class="burpi-flavors-title">
+      รสชาติที่คุณจะหลงรัก
+    </h2>
+    <p class="burpi-flavors-subtitle">
+      ดื่มง่าย อร่อยสดชื่น ออกแบบมาเพื่อผู้หญิงโดยเฉพาะ
+    </p>
+  </header>
 
-  <div class="supp-site-flavors-carousel-container">
-    <div class="supp-site-flavors-track" id="supp-site-flavors-track">
+  <div
+    class="burpi-flavors-carousel burpi-animate-target"
+    style="transition-delay: 0.15s"
+  >
+    <!-- Added a11y attributes for the horizontally scrolling region -->
+    <div
+      class="burpi-flavors-track"
+      role="region"
+      aria-label="Product flavors carousel"
+      tabindex="0"
+    >
       <!-- Card 1 -->
-      <div class="supp-site-flavors-card">
-        <div class="supp-site-flavors-image-wrapper">
-          <img class="supp-site-flavors-image" src="https://targacar.com/wp-content/uploads/unflavor.png" alt="Unflavored Creatine">
+      <article class="burpi-flavors-card">
+        <figure class="burpi-flavors-img-wrap">
+          <!-- [ASSET SWAP: Unflavored Creatine Image] -->
+          <img
+            class="burpi-flavors-img"
+            src="https://targacar.com/wp-content/uploads/unflavor.png"
+            alt="Unflavored Creatine package front view"
+            loading="lazy"
+          />
+        </figure>
+        <div class="burpi-flavors-content">
+          <span class="burpi-flavors-badge burpi-badge-grey"
+            >BEST FOR MIXING</span
+          >
+          <h3 class="burpi-flavors-name">Unflavored</h3>
+          <p class="burpi-flavors-desc">
+            รสธรรมชาติ ผสมกับเครื่องดื่มที่คุณชอบได้ทุกวัน
+          </p>
+          <!-- [LINK SWAP: Unflavored Product URL] -->
+          <a
+            href="/product"
+            class="burpi-btn-outline"
+            aria-label="เลือกขนาด Unflavored"
+            >เลือกซื้อ</a
+          >
         </div>
-        <div class="supp-site-flavors-content">
-          <span class="supp-site-flavors-badge badge-grey">BEST FOR MIXING</span>
-          <h3 class="supp-site-flavors-name" style="color: var(--text-primary);">Unflavored</h3>
-          <p class="supp-site-flavors-desc">รสธรรมชาติ ผสมกับเครื่องดื่มโปรดของคุณได้ทุกชนิด โดยไม่เสียรสชาติ</p>
-          <!-- Replace '#' with your actual checkout/product link -->
-          <a href="#" class="supp-site-flavors-btn btn-outline">เลือกขนาด</a>
-        </div>
-      </div>
+      </article>
 
-      <!-- Card 2 (Center Item) -->
-      <div class="supp-site-flavors-card">
-        <div class="supp-site-flavors-image-wrapper">
-          <img class="supp-site-flavors-image" src="https://targacar.com/wp-content/uploads/blueBlurry.png" alt="Blueberry Yogurt Creatine">
+      <!-- Card 2 -->
+      <article class="burpi-flavors-card">
+        <figure class="burpi-flavors-img-wrap">
+          <!-- [ASSET SWAP: Blueberry Yogurt Image] -->
+          <img
+            class="burpi-flavors-img"
+            src="https://targacar.com/wp-content/uploads/blueBlurry.png"
+            alt="Blueberry Yogurt Creatine package front view"
+            loading="lazy"
+          />
+        </figure>
+        <div class="burpi-flavors-content">
+          <span class="burpi-flavors-badge burpi-badge-blue">BEST SELLER</span>
+          <h3 class="burpi-flavors-name">Blueberry Yogurt</h3>
+          <p class="burpi-flavors-desc">
+            รสโยเกิร์ตบลูเบอร์รี่ หวานอมเปรี้ยวอย่างลงตัว
+            เหมาะสำหรับการดื่มเป็นประจำ
+          </p>
+          <!-- [LINK SWAP: Blueberry Yogurt Product URL] -->
+          <a
+            href="/product"
+            class="burpi-btn-outline"
+            aria-label="เลือกขนาด Blueberry Yogurt"
+            >เลือกซื้อ</a
+          >
         </div>
-        <div class="supp-site-flavors-content">
-          <span class="supp-site-flavors-badge badge-blue">BEST SELLER</span>
-          <!-- Brand color applied to center item name -->
-          <h3 class="supp-site-flavors-name" style="color: var(--brand-pink);">Blueberry Yogurt</h3>
-          <p class="supp-site-flavors-desc">รสบลูเบอร์รี่โยเกิร์ต หอมหวานอมเปรี้ยว นุ่มละมุน ดื่มได้ทุกวัน</p>
-          <a href="#" class="supp-site-flavors-btn btn-solid">เลือกขนาด</a>
-        </div>
-      </div>
+      </article>
 
       <!-- Card 3 -->
-      <div class="supp-site-flavors-card">
-        <div class="supp-site-flavors-image-wrapper">
-          <img class="supp-site-flavors-image" src="https://targacar.com/wp-content/uploads/pinkLemonade.png" alt="Pink Lemonade Creatine">
+      <article class="burpi-flavors-card">
+        <figure class="burpi-flavors-img-wrap">
+          <!-- [ASSET SWAP: Pink Lemonade Image] -->
+          <img
+            class="burpi-flavors-img"
+            src="https://targacar.com/wp-content/uploads/pinkLemonade.png"
+            alt="Pink Lemonade Creatine package front view"
+            loading="lazy"
+          />
+        </figure>
+        <div class="burpi-flavors-content">
+          <span class="burpi-flavors-badge burpi-badge-pink">REFRESHING</span>
+          <h3 class="burpi-flavors-name">Pink Lemonade</h3>
+          <p class="burpi-flavors-desc">
+            รสเปรี้ยวหวาน ดื่มง่าย เหมาะสำหรับช่วงก่อนหรือหลังออกกำลังกาย
+          </p>
+          <!-- [LINK SWAP: Pink Lemonade Product URL] -->
+          <a
+            href="/product"
+            class="burpi-btn-outline"
+            aria-label="เลือกขนาด Pink Lemonade"
+            >เลือกซื้อ</a
+          >
         </div>
-        <div class="supp-site-flavors-content">
-          <span class="supp-site-flavors-badge badge-pink">REFRESHING</span>
-          <h3 class="supp-site-flavors-name" style="color: var(--text-primary);">Pink Lemonade</h3>
-          <p class="supp-site-flavors-desc">รสพิงค์เลมอนเนด สดชื่นสะใจ เหมาะสำหรับดื่มก่อนออกกำลังกาย</p>
-          <a href="#" class="supp-site-flavors-btn btn-outline">เลือกขนาด</a>
-        </div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="supp-site-flavors-card">
-        <div class="supp-site-flavors-image-wrapper">
-          <!-- Update this placeholder with your 4th product image -->
-          <img class="supp-site-flavors-image" src="https://via.placeholder.com/600x450/dcfce7/16A34A?text=Matcha+Green+Tea" alt="Matcha Green Tea Creatine">
-        </div>
-        <div class="supp-site-flavors-content">
-          <span class="supp-site-flavors-badge badge-green">NEW ARRIVAL</span>
-          <h3 class="supp-site-flavors-name" style="color: var(--text-primary);">Matcha Green Tea</h3>
-          <p class="supp-site-flavors-desc">รสมัทฉะชาเขียว หอมกลิ่นชาแท้ๆ ปลุกความสดชื่นยามเช้าของคุณ</p>
-          <a href="#" class="supp-site-flavors-btn btn-outline">เลือกขนาด</a>
-        </div>
-      </div>
+      </article>
     </div>
   </div>
 
-  <!-- Carousel Pagination -->
-  <div class="supp-site-flavors-pagination" id="supp-site-flavors-dots">
-    <button class="supp-site-flavors-dot active" aria-label="Go to slide 1"></button>
-    <button class="supp-site-flavors-dot" aria-label="Go to slide 2"></button>
-    <button class="supp-site-flavors-dot" aria-label="Go to slide 3"></button>
-    <button class="supp-site-flavors-dot" aria-label="Go to slide 4"></button>
-  </div>
-</div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.15,
+      };
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const track = document.getElementById('supp-site-flavors-track');
-    const dots = document.querySelectorAll('#supp-site-flavors-dots .supp-site-flavors-dot');
-    const cards = document.querySelectorAll('.supp-site-flavors-card');
-    
-    if(!track || dots.length === 0 || cards.length === 0) return;
-
-    // A much more accurate way to determine the active dot based on scroll positioning
-    const updateActiveDot = () => {
-      let activeIndex = 0;
-      let minDiff = Infinity;
-      const trackRect = track.getBoundingClientRect();
-      
-      // On desktop, we anchor to the left edge. On mobile, we anchor to the center.
-      const isMobile = window.innerWidth <= 600;
-      const anchorX = isMobile ? (trackRect.left + trackRect.width / 2) : trackRect.left;
-
-      cards.forEach((card, index) => {
-        const cardRect = card.getBoundingClientRect();
-        const cardAnchor = isMobile ? (cardRect.left + cardRect.width / 2) : cardRect.left;
-        
-        const diff = Math.abs(cardAnchor - anchorX);
-
-        if (diff < minDiff) {
-          minDiff = diff;
-          activeIndex = index;
-        }
-      });
-
-      dots.forEach(d => d.classList.remove('active'));
-      if (dots[activeIndex]) {
-        dots[activeIndex].classList.add('active');
-      }
-    };
-
-    // Listen to scroll to update dots dynamically
-    track.addEventListener('scroll', updateActiveDot);
-    window.addEventListener('resize', updateActiveDot);
-
-    // Run once on load
-    updateActiveDot();
-
-    // Smooth scroll on dot click
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        const isMobile = window.innerWidth <= 600;
-        cards[index].scrollIntoView({
-          behavior: 'smooth',
-          block: 'nearest',
-          inline: isMobile ? 'center' : 'start'
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("burpi-visible");
+            observer.unobserve(entry.target);
+          }
         });
-      });
+      }, observerOptions);
+
+      const targets = document.querySelectorAll(".burpi-animate-target");
+      targets.forEach((target) => observer.observe(target));
     });
-  });
-</script>
+  </script>
+</section>
