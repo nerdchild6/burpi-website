@@ -1,179 +1,184 @@
 <!-- ==========================================================================
- Typography & Google Fonts (Loaded via Link for Elementor compatibility)
+ Typography & Google Fonts (Loaded via @import for Elementor compatibility)
  ========================================================================== -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
-  rel="stylesheet"
-/>
-
 <style>
+  /* * Preload and import typography.
+   * Inter (Primary), Fredoka (Secondary), Noto Sans Thai (Fallback for Thai script)
+   */
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap");
+
   /* ==========================================================================
-   IMPORTANT: @import is required here because Elementor often strips <link> 
-   tags from HTML widgets. This ensures the font actually loads.
-   ========================================================================== */
-  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap");
-  /* Base Container */
-  .supp-site-properties-bar {
+     Burpi Namespace Styles (Mobile-First)
+     ========================================================================== */
+
+  .burpi-features-section {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 2px solid #fdf6f5;
+    /* Fluid padding: scales between 16px and 24px */
+    padding: clamp(16px, 3vw, 24px) 16px;
+    box-sizing: border-box;
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 40px;
-    padding: 24px;
-    background-color: #ffffff;
-    border-top: 2px solid #fdf6f5; /* Subtle top border based on the image's top edge */
-    font-family:
-      "Poppins", "Inter", "Fredoka", "Noto Sans Thai", sans-serif !important;
-    color: #4a4a4a;
-    box-sizing: border-box;
-    width: 100%;
   }
 
-  /* Individual Property Item */
-  .supp-site-property-item {
+  .burpi-features-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .burpi-feature-item {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 12px;
-    font-size: 16px;
-    font-weight: 400;
+    /* Cascading Font Stack */
+    font-family: "Inter", "Fredoka", "Noto Sans Thai", sans-serif !important;
+    /* Fluid Typography: scales smoothly between mobile (14px) and desktop (16px) */
+    font-size: clamp(14px, 1.2vw + 10px, 16px);
+    font-weight: 500;
     line-height: 1.5;
-    transition:
-      transform 0.2s ease,
-      color 0.2s ease;
+    color: #4a4a4a;
+    transition: all 0.3s ease;
+    cursor: default;
   }
 
-  /* Hover effect for interactivity requirement */
-  .supp-site-property-item:hover {
+  /* Interactive Hover States */
+  .burpi-feature-item:hover {
     transform: translateY(-2px);
     color: #b21655;
   }
 
-  /* Icon Wrapper */
-  .supp-site-property-icon {
+  .burpi-feature-icon {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 24px;
-    height: 24px;
+    /* Fluid icon sizing */
+    width: clamp(20px, 1.5vw + 14px, 24px);
+    height: clamp(20px, 1.5vw + 14px, 24px);
     flex-shrink: 0;
+    transition: transform 0.3s ease;
   }
 
-  /* SVG Styling */
-  .supp-site-property-icon svg {
+  .burpi-feature-item:hover .burpi-feature-icon {
+    transform: scale(1.1);
+  }
+
+  .burpi-feature-icon svg {
     width: 100%;
     height: 100%;
+    stroke: #b21655;
   }
 
-  /* Responsive Design */
-  @media (max-width: 1024px) {
-    .supp-site-properties-bar {
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-  }
+  /* ==========================================================================
+     Responsive Breakpoints
+     ========================================================================== */
 
-  @media (max-width: 768px) {
-    .supp-site-properties-bar {
-      display: grid;
+  /* Tablet / Phablet View */
+  @media (min-width: 480px) {
+    .burpi-features-list {
       grid-template-columns: repeat(2, auto);
       justify-content: center;
       column-gap: 32px;
       row-gap: 20px;
-      padding: 24px 16px;
-    }
-    .supp-site-property-item {
-      font-size: 15px;
     }
   }
 
-  @media (max-width: 480px) {
-    .supp-site-properties-bar {
-      grid-template-columns: 1fr;
-      justify-content: flex-start;
-      row-gap: 16px;
-    }
-    .supp-site-property-item {
-      font-size: 14px;
-      justify-content: flex-start;
+  /* Desktop View */
+  @media (min-width: 1024px) {
+    .burpi-features-list {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      /* Fluid gap for desktop spacing */
+      gap: clamp(24px, 4vw, 40px);
     }
   }
 </style>
 
-<div class="supp-site-properties-bar">
-  <!-- Property 1 -->
-  <div class="supp-site-property-item">
-    <div class="supp-site-property-icon">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#B21655"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M8 12l3 3 5-6"></path>
-      </svg>
-    </div>
-    <span>Creatine 3g (Purest Form)</span>
-  </div>
+<!-- ==========================================================================
+     Burpi Features HTML (Semantic & Accessible)
+     ========================================================================== -->
+<section class="burpi-features-section" aria-label="Product Benefits">
+  <ul class="burpi-features-list" role="list">
+    <!-- Feature 1 -->
+    <li class="burpi-feature-item">
+      <div class="burpi-feature-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l3 3 5-6"></path>
+        </svg>
+      </div>
+      <span class="burpi-feature-text">Creatine 3g (Purest Form)</span>
+    </li>
 
-  <!-- Property 2 -->
-  <div class="supp-site-property-item">
-    <div class="supp-site-property-icon">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#B21655"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M8 12l3 3 5-6"></path>
-      </svg>
-    </div>
-    <span>มี Burpine™ เทคโนโลยีลดบวม</span>
-  </div>
+    <!-- Feature 2 -->
+    <li class="burpi-feature-item">
+      <div class="burpi-feature-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l3 3 5-6"></path>
+        </svg>
+      </div>
+      <span class="burpi-feature-text">มี Burpine™ เทคโนโลยีลดบวม</span>
+    </li>
 
-  <!-- Property 3 -->
-  <div class="supp-site-property-item">
-    <div class="supp-site-property-icon">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#B21655"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M8 12l3 3 5-6"></path>
-      </svg>
-    </div>
-    <span>ช่วยเร่งการเผาผลาญ</span>
-  </div>
+    <!-- Feature 3 -->
+    <li class="burpi-feature-item">
+      <div class="burpi-feature-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l3 3 5-6"></path>
+        </svg>
+      </div>
+      <span class="burpi-feature-text">ช่วยเร่งการเผาผลาญ</span>
+    </li>
 
-  <!-- Property 4 -->
-  <div class="supp-site-property-item">
-    <div class="supp-site-property-icon">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#B21655"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M8 12l3 3 5-6"></path>
-      </svg>
-    </div>
-    <span>30 Servings</span>
-  </div>
-</div>
+    <!-- Feature 4 -->
+    <li class="burpi-feature-item">
+      <div class="burpi-feature-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l3 3 5-6"></path>
+        </svg>
+      </div>
+      <span class="burpi-feature-text">30 Servings</span>
+    </li>
+  </ul>
+</section>
