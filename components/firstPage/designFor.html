@@ -1,225 +1,271 @@
 <!-- ==========================================================================
- Typography & Google Fonts (Loaded via Link for Elementor compatibility)
+ Typography & Google Fonts (Preconnects + Elementor-safe Import)
  ========================================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
   rel="stylesheet"
 />
 
 <style>
   /* ==========================================================================
-   IMPORTANT: @import is required here because Elementor often strips <link> 
-   tags from HTML widgets. This ensures the font actually loads.
+   CSS Custom Properties & Elementor Widget Override Reset
    ========================================================================== */
-  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap");
 
-  .supp-site-design-for-section {
-    background-color: #f1e3e5; /* Extracted light pink background */
-    padding: 80px 20px;
-    font-family: "Prompt", sans-serif;
-    color: #4a4a4a;
-    display: flex;
-    justify-content: center;
+  /* Mobile-first approach with fluid typography */
+  :root {
+    --burpi-bg: #f1e3e5;
+    --burpi-text-dark: #4a4a4a;
+    --burpi-text-muted: #7a7a7a;
+    --burpi-card-bg: #ffffff;
+    --burpi-font-stack: "Inter", "Fredoka", "Noto Sans Thai", sans-serif;
   }
 
-  .supp-site-container {
+  .burpi-section {
+    background-color: var(--burpi-bg);
+    padding: clamp(3.75rem, 8vw, 5rem) clamp(1.25rem, 4vw, 1.875rem);
+    font-family: var(--burpi-font-stack);
+    color: var(--burpi-text-dark);
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .burpi-section *,
+  .burpi-section *::before,
+  .burpi-section *::after {
+    box-sizing: inherit;
+  }
+
+  .burpi-container {
     max-width: 1140px;
     width: 100%;
     margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
   }
 
-  .supp-site-header {
+  /* Header & Typography */
+  .burpi-header {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: clamp(2.5rem, 6vw, 3.125rem);
   }
 
-  .supp-site-title-designFor {
-    font-size: 37px;
+  .burpi-title {
+    font-size: clamp(1.75rem, 4vw + 1rem, 2.3125rem);
     font-weight: 700;
-    color: #4a4a4a;
-    margin-bottom: 16px;
+    color: var(--burpi-text-dark);
+    margin: 0 0 1rem 0;
     line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
-  .supp-site-subtitle {
-    font-size: 18px;
+  .burpi-subtitle {
+    font-size: clamp(1rem, 2vw + 0.5rem, 1.125rem);
     font-weight: 400;
-    color: #7a7a7a;
+    color: var(--burpi-text-muted);
     margin: 0;
     line-height: 1.6;
   }
 
-  .supp-site-grid {
+  /* Grid Layout (Mobile First) */
+  .burpi-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
-  .supp-site-card {
-    background-color: #ffffff;
-    border-radius: 32px;
-    padding: 50px 30px;
+  @media (min-width: 768px) {
+    .burpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .burpi-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  /* Card UI & Interactivity */
+  .burpi-card {
+    background-color: var(--burpi-card-bg);
+    border-radius: 2rem; /* 32px */
+    padding: clamp(2rem, 5vw, 3.125rem) clamp(1.25rem, 4vw, 1.875rem);
     text-align: center;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
-    transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
+    height: 100%;
+    /* Hardware acceleration & smooth transitions */
+    will-change: transform, opacity, box-shadow;
+    transition:
+      transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+      box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+      opacity 0.6s ease-out;
+    opacity: 0;
+    transform: translateY(30px);
   }
 
-  .supp-site-card:hover {
+  /* JS hooked class for smooth fade-in */
+  .burpi-card.burpi-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .burpi-card:hover,
+  .burpi-card:focus-within {
     transform: translateY(-8px);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
   }
 
-  .supp-site-icon-wrapper {
-    margin-bottom: 30px;
-    height: 64px;
+  /* Assets & A11y */
+  .burpi-icon-wrapper {
+    margin-bottom: 1.875rem;
+    height: 4rem; /* 64px */
+    width: 4rem;
     display: flex;
     justify-content: center;
     align-items: center;
   }
 
-  .supp-site-icon {
-    width: 64px;
-    height: 64px;
+  .burpi-icon {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    aspect-ratio: 1 / 1;
   }
 
-  .supp-site-card-title {
-    font-size: 22px;
-    font-weight: 500;
-    color: #4a4a4a;
-    margin-bottom: 20px;
+  .burpi-card-title {
+    font-size: clamp(1.25rem, 2.5vw + 0.5rem, 1.375rem);
+    font-weight: 600;
+    color: var(--burpi-text-dark);
+    margin: 0 0 1.25rem 0;
+    line-height: 1.3;
   }
 
-  .supp-site-card-desc {
-    font-size: 15px;
-    font-weight: 300;
-    color: #7a7a7a;
+  .burpi-card-desc {
+    font-size: clamp(0.875rem, 1.5vw + 0.5rem, 0.9375rem);
+    font-weight: 400;
+    color: var(--burpi-text-muted);
     line-height: 1.6;
     margin: 0;
   }
-
-  /* Responsive Design - Tablet */
-  @media (max-width: 992px) {
-    .supp-site-title-designFor {
-      font-size: 32px;
-    }
-    .supp-site-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-  }
-
-  /* Responsive Design - Mobile */
-  @media (max-width: 768px) {
-    .supp-site-design-for-section {
-      padding: 60px 20px;
-    }
-    .supp-site-title-designFor {
-      font-size: 28px;
-    }
-    .supp-site-subtitle {
-      font-size: 16px;
-    }
-    .supp-site-grid {
-      grid-template-columns: 1fr;
-    }
-    .supp-site-card {
-      padding: 40px 20px;
-    }
-  }
 </style>
 
-<section class="supp-site-design-for-section">
-  <div class="supp-site-container">
-    <div class="supp-site-header">
-      <h2 class="supp-site-title-designFor">
+<!-- Semantic HTML5 Structure -->
+<section class="burpi-section" aria-labelledby="burpi-section-title">
+  <div class="burpi-container">
+    <header class="burpi-header">
+      <h2 id="burpi-section-title" class="burpi-title">
         BURPI ออกแบบมาเพื่อผู้หญิงแบบคุณ
       </h2>
-      <p class="supp-site-subtitle">
+      <p class="burpi-subtitle">
         ไม่ว่าคุณจะมีไลฟ์สไตล์แบบไหน เราดูแลคุณได้อย่างตรงจุด
       </p>
-    </div>
+    </header>
 
-    <div class="supp-site-grid">
+    <div class="burpi-grid">
       <!-- Card 1: Office Women -->
-      <div class="supp-site-card">
-        <div class="supp-site-icon-wrapper">
-          <!-- INSERT WORDPRESS MEDIA URL HERE FOR LAPTOP ICON -->
+      <article class="burpi-card">
+        <div class="burpi-icon-wrapper">
+          <!-- [ REPLACE SRC WITH MEDIA LIBRARY URL ] -->
           <img
             src="https://targacar.com/wp-content/uploads/officeWomen.png"
-            alt="Office Women Icon"
-            class="supp-site-icon"
+            alt="Office Women lifestyle"
+            class="burpi-icon"
+            width="64"
+            height="64"
+            loading="lazy"
           />
         </div>
-        <h3 class="supp-site-card-title">Office Women</h3>
-        <p class="supp-site-card-desc">
+        <h3 class="burpi-card-title">Office Women</h3>
+        <p class="burpi-card-desc">
           ช่วยลดอาการบวมน้ำจากการนั่งทำงานนาน ช่วยให้รู้สึกเบาสบายตัว
           และมั่นใจมากขึ้นในทุกวัน
         </p>
-      </div>
+      </article>
 
       <!-- Card 2: Health Lovers -->
-      <div class="supp-site-card">
-        <div class="supp-site-icon-wrapper">
-          <!-- INSERT WORDPRESS MEDIA URL HERE FOR HEART ICON -->
+      <article class="burpi-card">
+        <div class="burpi-icon-wrapper">
+          <!-- [ REPLACE SRC WITH MEDIA LIBRARY URL ] -->
           <img
             src="https://targacar.com/wp-content/uploads/healthLovers.png"
-            alt="Health Lovers Icon"
-            class="supp-site-icon"
+            alt="Health Lovers lifestyle"
+            class="burpi-icon"
+            width="64"
+            height="64"
+            loading="lazy"
           />
         </div>
-        <h3 class="supp-site-card-title">Health Lovers</h3>
-        <p class="supp-site-card-desc">
+        <h3 class="burpi-card-title">Health Lovers</h3>
+        <p class="burpi-card-desc">
           สำหรับผู้ที่ต้องการดูแลสุขภาพและรูปร่างอย่างสมดุลในระยะยาว
         </p>
-      </div>
+      </article>
 
       <!-- Card 3: Gym Goers -->
-      <div class="supp-site-card">
-        <div class="supp-site-icon-wrapper">
-          <!-- INSERT WORDPRESS MEDIA URL HERE FOR DUMBBELL ICON -->
+      <article class="burpi-card">
+        <div class="burpi-icon-wrapper">
+          <!-- [ REPLACE SRC WITH MEDIA LIBRARY URL ] -->
           <img
             src="https://targacar.com/wp-content/uploads/gymGoers.png"
-            alt="Gym Goers Icon"
-            class="supp-site-icon"
+            alt="Gym Goers lifestyle"
+            class="burpi-icon"
+            width="64"
+            height="64"
+            loading="lazy"
           />
         </div>
-        <h3 class="supp-site-card-title">Gym Goers</h3>
-        <p class="supp-site-card-desc">
+        <h3 class="burpi-card-title">Gym Goers</h3>
+        <p class="burpi-card-desc">
           เพิ่มประสิทธิภาพในการออกกำลังกาย ช่วยให้เฟิร์มขึ้น
           เห็นผลลัพธ์โดยไม่รู้สึกอึดอัดจากอาการบวม
         </p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
+<!-- Vanilla JS for High-Performance UI Polish (Intersection Observer) -->
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    // Basic interaction setup as requested. Mostly handled by CSS hover,
-    // but useful if further custom JS animations are required inside Elementor.
-    const productCards = document.querySelectorAll(".supp-site-card");
+    const cards = document.querySelectorAll(".burpi-card");
 
-    productCards.forEach((card) => {
-      card.addEventListener("mouseenter", () => {
-        // Class can be toggled here for more complex JS-driven animations if needed
-        card.classList.add("supp-site-hover-active");
-      });
+    // Check for reduced motion preference for accessibility
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-      card.addEventListener("mouseleave", () => {
-        card.classList.remove("supp-site-hover-active");
+    if (prefersReducedMotion) {
+      cards.forEach((card) => card.classList.add("burpi-visible"));
+      return;
+    }
+
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px 0px -50px 0px",
+      threshold: 0.1,
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          // Staggered animation effect
+          setTimeout(() => {
+            entry.target.classList.add("burpi-visible");
+          }, index * 150);
+          // Stop observing once animated to save resources
+          observer.unobserve(entry.target);
+        }
       });
-    });
+    }, observerOptions);
+
+    cards.forEach((card) => observer.observe(card));
   });
 </script>
