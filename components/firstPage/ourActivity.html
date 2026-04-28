@@ -1,196 +1,203 @@
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap');
+  @import url("https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap");
 
-.supp-site-mission-wrapper {
-    font-family: 'Prompt', sans-serif;
-    background-color: #F4F3EE;
+  .supp-site-mission-wrapper {
+    font-family: "Prompt", sans-serif;
+    background-color: #f4f3ee;
     padding: 80px 20px;
     box-sizing: border-box;
-}
+  }
 
-.supp-site-mission-container {
+  .supp-site-mission-container {
     max-width: 1140px;
     margin: 0 auto;
     display: flex;
     align-items: flex-start;
     gap: 8%;
-}
+  }
 
-.supp-site-mission-image-wrap {
+  .supp-site-mission-image-wrap {
     flex: 1;
     max-width: 46%;
     border-radius: 32px;
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
 
-.supp-site-mission-image-wrap:hover {
+  .supp-site-mission-image-wrap:hover {
     transform: translateY(-5px) !important;
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
-}
+  }
 
-.supp-site-mission-img {
+  .supp-site-mission-img {
     width: 100%;
     height: auto;
     display: block;
     object-fit: cover;
     aspect-ratio: 1 / 1;
-}
+  }
 
-.supp-site-mission-content {
+  .supp-site-mission-content {
     flex: 1;
     max-width: 54%;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     padding-top: 40px;
-}
+  }
 
-.supp-site-mission-title {
+  .supp-site-mission-title {
     font-size: 36px;
     font-weight: 700;
     color: #333333;
     margin: 0 0 24px 0;
     line-height: 1.3;
     letter-spacing: -0.5px;
-}
+  }
 
-.supp-site-mission-text {
+  .supp-site-mission-text {
     font-size: 16px;
     font-weight: 400;
     color: #666666;
     line-height: 1.8;
     margin: 0 0 24px 0;
-}
+  }
 
-.supp-site-mission-text:last-of-type {
+  .supp-site-mission-text:last-of-type {
     margin-bottom: 0;
-}
+  }
 
-.supp-site-mission-brand {
+  .supp-site-mission-brand {
     font-size: 28px;
     font-weight: 700;
-    color: #FF1493; /* Bright pink from design */
+    color: #ff1493; /* Bright pink from design */
     text-align: right;
     margin-top: 48px;
     transition: opacity 0.3s ease;
     cursor: default;
     user-select: none;
-}
+  }
 
-.supp-site-mission-brand:hover {
+  .supp-site-mission-brand:hover {
     opacity: 0.8;
-}
+  }
 
-/* Responsive adjustments */
-@media (max-width: 991px) {
+  /* Responsive adjustments */
+  @media (max-width: 991px) {
     .supp-site-mission-container {
-        flex-direction: column;
-        align-items: center;
-        gap: 40px;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
     }
-    
+
     .supp-site-mission-image-wrap,
     .supp-site-mission-content {
-        max-width: 100%;
-        width: 100%;
+      max-width: 100%;
+      width: 100%;
     }
 
     .supp-site-mission-image-wrap {
-        max-width: 600px;
+      max-width: 600px;
     }
-    
+
     .supp-site-mission-content {
-        padding-top: 0;
+      padding-top: 0;
     }
 
     .supp-site-mission-title {
-        font-size: 30px;
-        text-align: center;
+      font-size: 30px;
+      text-align: center;
     }
-    
-    .supp-site-mission-text {
-        text-align: center;
-    }
-    
-    .supp-site-mission-brand {
-        text-align: center;
-        margin-top: 32px;
-    }
-}
 
-@media (max-width: 767px) {
+    .supp-site-mission-text {
+      text-align: center;
+    }
+
+    .supp-site-mission-brand {
+      text-align: center;
+      margin-top: 32px;
+    }
+  }
+
+  @media (max-width: 767px) {
     .supp-site-mission-wrapper {
-        padding: 50px 15px;
+      padding: 50px 15px;
     }
 
     .supp-site-mission-image-wrap {
-        border-radius: 24px;
+      border-radius: 24px;
     }
 
     .supp-site-mission-title {
-        font-size: 24px;
-        margin-bottom: 20px;
+      font-size: 24px;
+      margin-bottom: 20px;
     }
 
     .supp-site-mission-text {
-        font-size: 15px;
+      font-size: 15px;
     }
 
     .supp-site-mission-brand {
-        font-size: 22px;
+      font-size: 22px;
     }
-}
+  }
 </style>
 
 <div class="supp-site-mission-wrapper">
-    <div class="supp-site-mission-container">
-        
-        <div class="supp-site-mission-image-wrap">
-            <img class="supp-site-mission-img" src="https://targacar.com/wp-content/uploads/ourActivity.png" alt="Woman performing pilates exercise">
-        </div>
-        
-        <div class="supp-site-mission-content">
-            <h2 class="supp-site-mission-title">ภารกิจของเรา : พลังที่สวยงาม</h2>
-            <p class="supp-site-mission-text">
-                BURPI เกิดจากความตั้งใจที่อยากให้ผู้หญิงเข้าถึงประสิทธิภาพของอาหารเสริมที่ดีที่สุด โดยไม่มีความกังวลแฝงอยู่ เราเชื่อว่าความแข็งแรงและรูปร่างที่สวยงามควรเดินหน้าไปพร้อมกัน
-            </p>
-            <p class="supp-site-mission-text">
-                ทุกส่วนผสมใน BURPI ผ่านการวิจัยและคัดสรรมาเพื่อสรีระของผู้หญิงโดยเฉพาะ เพื่อให้คุณก้าวข้ามขีดจำกัดเดิมๆ และเปล่งประกายในแบบที่เป็นคุณ
-            </p>
-            <div class="supp-site-mission-brand">burpi thailand</div>
-        </div>
-
+  <div class="supp-site-mission-container">
+    <div class="supp-site-mission-image-wrap">
+      <img
+        class="supp-site-mission-img"
+        src="https://burpi.co/wp-content/uploads/2026/04/Overlay.png"
+        alt="Woman performing pilates exercise"
+      />
     </div>
+
+    <div class="supp-site-mission-content">
+      <h2 class="supp-site-mission-title">ภารกิจของเรา : พลังที่สวยงาม</h2>
+      <p class="supp-site-mission-text">
+        BURPI เชื่อว่าความมั่นใจของผู้หญิง เริ่มต้นจากการดูแลตัวเองจากภายใน
+        เราออกแบบผลิตภัณฑ์โดยคำนึงถึงความต้องการเฉพาะของผู้หญิง
+        เพื่อให้คุณรู้สึกดีขึ้นในทุกวัน ทั้งรูปร่างและพลังงาน ทุกส่วนผสมใน BURPI
+        ถูกคัดสรรและพัฒนาอย่างตั้งใจ เพื่อสนับสนุนการดูแลตัวเองอย่างสมดุล
+        โดยไม่ต้องกังวล กับข้อจำกัดเดิมๆ
+      </p>
+      <div class="supp-site-mission-brand">burpi thailand</div>
+    </div>
+  </div>
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        // Intersection Observer to add a smooth fade-in reveal effect on scroll
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
+  document.addEventListener("DOMContentLoaded", function () {
+    // Intersection Observer to add a smooth fade-in reveal effect on scroll
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.15,
+    };
 
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
 
-        const contentElements = document.querySelectorAll('.supp-site-mission-image-wrap, .supp-site-mission-content');
-        
-        contentElements.forEach((el, index) => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            // Add a slight delay between the image and text column animations
-            el.style.transition = `opacity 0.8s ease ${index * 0.2}s, transform 0.8s ease ${index * 0.2}s`;
-            observer.observe(el);
-        });
+    const contentElements = document.querySelectorAll(
+      ".supp-site-mission-image-wrap, .supp-site-mission-content",
+    );
+
+    contentElements.forEach((el, index) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(30px)";
+      // Add a slight delay between the image and text column animations
+      el.style.transition = `opacity 0.8s ease ${index * 0.2}s, transform 0.8s ease ${index * 0.2}s`;
+      observer.observe(el);
     });
+  });
 </script>
