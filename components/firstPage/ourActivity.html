@@ -1,37 +1,57 @@
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap");
 
-  .supp-site-mission-wrapper {
-    font-family: "Prompt", sans-serif;
+  /* --- Global & Namespace --- */
+  .burpi-mission-section {
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
     background-color: #f4f3ee;
-    padding: 80px 20px;
+    padding: clamp(3.125rem, 8vw, 5rem) clamp(1rem, 5vw, 1.25rem);
     box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
   }
 
-  .supp-site-mission-container {
+  .burpi-mission-section *,
+  .burpi-mission-section *::before,
+  .burpi-mission-section *::after {
+    box-sizing: inherit;
+  }
+
+  /* --- Layout (Mobile First) --- */
+  .burpi-container {
     max-width: 1140px;
     margin: 0 auto;
-    display: flex;
-    align-items: flex-start;
-    gap: 8%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    align-items: center;
   }
 
-  .supp-site-mission-image-wrap {
-    flex: 1;
-    max-width: 46%;
-    border-radius: 32px;
+  /* --- Image & Figure --- */
+  .burpi-figure-wrapper {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .burpi-mission-figure {
+    margin: 0;
+    padding: 0;
+    border-radius: clamp(1.5rem, 4vw, 2rem);
     overflow: hidden;
     transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
+      transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+      box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    will-change: transform;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
   }
 
-  .supp-site-mission-image-wrap:hover {
-    transform: translateY(-5px) !important;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+  .burpi-mission-figure:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
   }
 
-  .supp-site-mission-img {
+  .burpi-mission-image {
     width: 100%;
     height: auto;
     display: block;
@@ -39,165 +59,165 @@
     aspect-ratio: 1 / 1;
   }
 
-  .supp-site-mission-content {
-    flex: 1;
-    max-width: 54%;
+  /* --- Content & Typography --- */
+  .burpi-mission-article {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    padding-top: 40px;
+    text-align: center;
   }
 
-  .supp-site-mission-title {
-    font-size: 36px;
+  .burpi-mission-title {
+    font-size: clamp(1.5rem, 4vw + 0.5rem, 2.25rem);
     font-weight: 700;
     color: #333333;
-    margin: 0 0 24px 0;
+    margin: 0 0 clamp(1.25rem, 3vw, 1.5rem) 0;
     line-height: 1.3;
     letter-spacing: -0.5px;
   }
 
-  .supp-site-mission-text {
-    font-size: 16px;
+  .burpi-mission-text {
+    font-size: clamp(0.9375rem, 1.5vw + 0.5rem, 1rem);
     font-weight: 400;
     color: #666666;
     line-height: 1.8;
-    margin: 0 0 24px 0;
+    margin: 0 0 clamp(1.25rem, 3vw, 1.5rem) 0;
   }
 
-  .supp-site-mission-text:last-of-type {
-    margin-bottom: 0;
+  .burpi-keepInMind-text {
+    font-size: clamp(0.9375rem, 1.5vw + 0.5rem, 1.3rem);
+    font-weight: 800;
+    color: #ff007b;
+    line-height: 1.8;
+    margin: 0 0 clamp(1.25rem, 3vw, 1.5rem) 0;
+    text-align: center;
   }
 
-  .supp-site-mission-brand {
-    font-size: 28px;
+  .burpi-mission-brand {
+    font-size: clamp(1.375rem, 3vw + 0.5rem, 1.75rem);
     font-weight: 700;
-    color: #ff1493; /* Bright pink from design */
-    text-align: right;
-    margin-top: 48px;
+    color: #ff1493;
+    margin-top: clamp(2rem, 5vw, 3rem);
     transition: opacity 0.3s ease;
     cursor: default;
     user-select: none;
+    text-transform: lowercase;
   }
 
-  .supp-site-mission-brand:hover {
-    opacity: 0.8;
+  .burpi-mission-brand:hover {
+    opacity: 0.7;
   }
 
-  /* Responsive adjustments */
-  @media (max-width: 991px) {
-    .supp-site-mission-container {
-      flex-direction: column;
-      align-items: center;
-      gap: 40px;
+  /* --- Scroll Animations --- */
+  .burpi-reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+      transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: opacity, transform;
+  }
+
+  .burpi-reveal-up.burpi-is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- Responsive Breakpoints (Tablet & Desktop) --- */
+  @media (min-width: 992px) {
+    .burpi-container {
+      grid-template-columns: 46fr 54fr;
+      gap: 8%;
+      align-items: start;
     }
 
-    .supp-site-mission-image-wrap,
-    .supp-site-mission-content {
+    .burpi-figure-wrapper {
+      margin: 0;
       max-width: 100%;
-      width: 100%;
     }
 
-    .supp-site-mission-image-wrap {
-      max-width: 600px;
+    .burpi-mission-article {
+      text-align: left;
+      padding-top: clamp(1.5rem, 3vw, 2.5rem);
     }
 
-    .supp-site-mission-content {
-      padding-top: 0;
-    }
-
-    .supp-site-mission-title {
-      font-size: 30px;
-      text-align: center;
-    }
-
-    .supp-site-mission-text {
-      text-align: center;
-    }
-
-    .supp-site-mission-brand {
-      text-align: center;
-      margin-top: 32px;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .supp-site-mission-wrapper {
-      padding: 50px 15px;
-    }
-
-    .supp-site-mission-image-wrap {
-      border-radius: 24px;
-    }
-
-    .supp-site-mission-title {
-      font-size: 24px;
-      margin-bottom: 20px;
-    }
-
-    .supp-site-mission-text {
-      font-size: 15px;
-    }
-
-    .supp-site-mission-brand {
-      font-size: 22px;
+    .burpi-mission-brand {
+      text-align: right;
     }
   }
 </style>
 
-<div class="supp-site-mission-wrapper">
-  <div class="supp-site-mission-container">
-    <div class="supp-site-mission-image-wrap">
-      <img
-        class="supp-site-mission-img"
-        src="https://burpi.co/wp-content/uploads/2026/04/Overlay.png"
-        alt="Woman performing pilates exercise"
-      />
+<section class="burpi-mission-section" aria-labelledby="burpi-mission-heading">
+  <div class="burpi-container">
+    <!-- Image Column -->
+    <div class="burpi-figure-wrapper burpi-reveal-up">
+      <figure class="burpi-mission-figure">
+        <!-- [ASSET REPLACEMENT] Swap the src below with your high-res image URL from WordPress Media Library -->
+        <img
+          class="burpi-mission-image"
+          src="https://burpi.co/wp-content/uploads/2026/04/Overlay.png"
+          alt=""
+          loading="lazy"
+          width="600"
+          height="600"
+        />
+      </figure>
     </div>
 
-    <div class="supp-site-mission-content">
-      <h2 class="supp-site-mission-title">ภารกิจของเรา : พลังที่สวยงาม</h2>
-      <p class="supp-site-mission-text">
+    <!-- Content Column -->
+    <article class="burpi-mission-article burpi-reveal-up">
+      <h2 id="burpi-mission-heading" class="burpi-mission-title">
+        ภารกิจของเรา : พลังที่สวยงาม
+      </h2>
+      <p class="burpi-mission-text">
         BURPI เชื่อว่าความมั่นใจของผู้หญิง เริ่มต้นจากการดูแลตัวเองจากภายใน
         เราออกแบบผลิตภัณฑ์โดยคำนึงถึงความต้องการเฉพาะของผู้หญิง
         เพื่อให้คุณรู้สึกดีขึ้นในทุกวัน ทั้งรูปร่างและพลังงาน ทุกส่วนผสมใน BURPI
         ถูกคัดสรรและพัฒนาอย่างตั้งใจ เพื่อสนับสนุนการดูแลตัวเองอย่างสมดุล
         โดยไม่ต้องกังวล กับข้อจำกัดเดิมๆ
       </p>
-      <div class="supp-site-mission-brand">burpi thailand</div>
-    </div>
+
+      <p class="burpi-keepInMind-text">
+        "เพราะความแข็งแรง และความสวยงาน ควรไปด้วยกันเสมอ"
+      </p>
+      <div class="burpi-mission-brand" aria-label="Burpi Thailand brand text">
+        burpi thailand
+      </div>
+    </article>
   </div>
-</div>
+</section>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // Intersection Observer to add a smooth fade-in reveal effect on scroll
+  document.addEventListener("DOMContentLoaded", () => {
+    // Check for IntersectionObserver support for graceful degradation
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".burpi-reveal-up").forEach((el) => {
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0)";
+      });
+      return;
+    }
+
     const observerOptions = {
       root: null,
-      rootMargin: "0px",
-      threshold: 0.15,
+      rootMargin: "0px 0px -10% 0px",
+      threshold: 0.1,
     };
 
-    const observer = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "translateY(0)";
+          entry.target.classList.add("burpi-is-visible");
           observer.unobserve(entry.target);
         }
       });
     }, observerOptions);
 
-    const contentElements = document.querySelectorAll(
-      ".supp-site-mission-image-wrap, .supp-site-mission-content",
-    );
+    const revealElements = document.querySelectorAll(".burpi-reveal-up");
 
-    contentElements.forEach((el, index) => {
-      el.style.opacity = "0";
-      el.style.transform = "translateY(30px)";
-      // Add a slight delay between the image and text column animations
-      el.style.transition = `opacity 0.8s ease ${index * 0.2}s, transform 0.8s ease ${index * 0.2}s`;
-      observer.observe(el);
+    revealElements.forEach((el, index) => {
+      // Stagger the animation timing based on index for a cascading effect
+      el.style.transitionDelay = `${index * 0.15}s`;
+      revealObserver.observe(el);
     });
   });
 </script>
