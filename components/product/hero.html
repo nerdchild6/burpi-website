@@ -29,6 +29,27 @@
     --burpi-transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  /* --- DOM Load Animations --- */
+  @keyframes burpiFadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes burpiFadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   /* Force Full Width & Remove Grey Borders/Padding */
   body,
   html {
@@ -69,6 +90,8 @@
     justify-content: flex-end;
     align-items: center;
     padding: 2rem 4rem;
+    opacity: 0;
+    animation: burpiFadeIn 1s ease-out 0.1s forwards; /* Added Animation */
   }
 
   /* Product Selectors (Top Right) */
@@ -78,6 +101,8 @@
     gap: 32px;
     z-index: 10;
     width: 260px;
+    opacity: 0;
+    animation: burpiFadeInUp 0.8s ease-out 0.3s forwards; /* Added Animation */
   }
 
   .burpi-selector-btn {
@@ -158,6 +183,8 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    opacity: 0;
+    animation: burpiFadeInUp 0.8s ease-out 0.4s forwards; /* Added Animation */
   }
 
   .burpi-main-image-wrap {
@@ -207,6 +234,8 @@
   .burpi-info {
     display: flex;
     flex-direction: column;
+    opacity: 0;
+    animation: burpiFadeInUp 0.8s ease-out 0.5s forwards; /* Added Animation */
   }
 
   .burpi-category {
