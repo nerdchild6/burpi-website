@@ -8,8 +8,7 @@
 />
 
 <style>
-  /* 
-   * Burpi Interactive Product Component Styles 
+  /* * Burpi Interactive Product Component Styles 
    */
 
   :root {
@@ -30,14 +29,23 @@
     --burpi-transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  /* Force Full Width & Remove Grey Borders/Padding */
+  body,
+  html {
+    margin: 0;
+    padding: 0;
+  }
+
   .burpi-product-widget {
     font-family: var(--burpi-font-primary);
     color: var(--burpi-color-text-dark);
-    background: var(--burpi-color-white);
+    background: var(--burpi-color-white) !important;
     line-height: 1.6;
     margin: 0 auto;
-    max-width: 1440px;
+    width: 100%;
+    max-width: 100%; /* Changed from 1440px to ensure it fills the Elementor container completely */
     box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   .burpi-product-widget *,
@@ -67,7 +75,7 @@
   .burpi-selectors {
     display: flex;
     flex-direction: column;
-    gap: 28px; /* Increased gap to accommodate oversized images */
+    gap: 32px;
     z-index: 10;
     width: 260px;
   }
@@ -76,11 +84,11 @@
     position: relative;
     display: flex;
     align-items: center;
-    background: #f3f4f6; /* Default inactive background */
+    background: #f3f4f6;
     border: none;
     border-radius: var(--burpi-radius-md);
-    height: 72px; /* Fixed height for the button */
-    padding-left: 90px; /* Space for the absolute positioned image */
+    height: 72px;
+    padding-left: 80px; /* Space for normal inactive image */
     padding-right: 16px;
     cursor: pointer;
     transition: var(--burpi-transition-smooth);
@@ -90,10 +98,10 @@
 
   .burpi-selector-btn img {
     position: absolute;
-    left: -15px; /* Pull out to the left */
+    left: -15px;
     top: 50%;
     transform: translateY(-50%);
-    height: 110px; /* Oversized height, exceeds button */
+    height: 80px; /* Base size for inactive */
     width: auto;
     object-fit: contain;
     transition: var(--burpi-transition-smooth);
@@ -107,13 +115,21 @@
     font-size: 1.05rem;
     color: var(--burpi-color-text-dark);
     line-height: 1.2;
+    transition: var(--burpi-transition-smooth);
   }
 
   /* Active State for Selector */
   .burpi-selector-btn.burpi-active {
     background: var(--burpi-color-magenta);
     box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
-    transform: scale(1.02); /* Slight pop effect */
+    padding-left: 95px; /* Adjust padding dynamically for the larger image */
+  }
+
+  /* Make the checked/active image much larger */
+  .burpi-selector-btn.burpi-active img {
+    height: 130px; /* Oversized height */
+    left: -25px; /* Pulled out further to the left */
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.25));
   }
 
   .burpi-selector-btn.burpi-active span {
@@ -147,17 +163,17 @@
   .burpi-main-image-wrap {
     background: var(--burpi-color-bg-light);
     border-radius: var(--burpi-radius-lg);
-    padding: 2rem;
     display: flex;
     justify-content: center;
     align-items: center;
     aspect-ratio: 1 / 1;
+    overflow: hidden; /* Ensures child image respects the border-radius */
   }
 
   .burpi-main-image-wrap img {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Changed to cover so swapped images fill the whole wrapper */
     filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
     transition: opacity var(--burpi-transition-fast);
   }
@@ -171,12 +187,14 @@
   .burpi-thumb {
     width: calc(25% - 0.75rem);
     aspect-ratio: 1 / 1;
-    border-radius: var(--burpi-radius-md);
+    border-radius: var(
+      --burpi-radius-md
+    ) !important; /* Enforce border radius strictly */
     cursor: pointer;
-    background-color: transparent !important; /* Removed grey background */
-    border: 2px solid transparent !important; /* Removed grey border */
-    padding: 0 !important; /* Removed padding */
-    margin: 0 !important; /* Removed margin */
+    background-color: transparent !important;
+    border: 2px solid transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
     transition: var(--burpi-transition-fast);
     object-fit: cover;
   }
@@ -281,7 +299,6 @@
   }
 
   .burpi-btn-add {
-    /* Added !important to bypass Elementor global overrides */
     background: linear-gradient(90deg, #e91e63 0%, #f06292 100%) !important;
     color: var(--burpi-color-white) !important;
     border: none !important;
@@ -301,6 +318,51 @@
   .burpi-btn-add:hover {
     transform: translateY(-2px) !important;
     box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4) !important;
+  }
+
+  /* Features Box (Shipping & Guarantee) */
+  .burpi-features-box {
+    background: #fce4ec; /* Light Pink */
+    border: 1px solid #f48fb1; /* Pink Border */
+    border-radius: 24px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .burpi-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .burpi-feature-icon {
+    color: #c2185b; /* Deep Magenta Icon */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .burpi-feature-text {
+    font-size: 0.95rem;
+    color: var(--burpi-color-text-dark);
+    line-height: 1.4;
+  }
+
+  .burpi-feature-text strong {
+    display: block;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .blueberry-btn img {
+    left: 0px;
+  }
+
+  .blueberry-btn.burpi-active img {
+    left: 0px;
   }
 </style>
 
@@ -343,7 +405,7 @@
       >
         <img
           src="https://targacar.com/wp-content/uploads/NaturalUnflavorsBTN.png"
-          alt=""
+          alt="burpi unflavored image button"
           aria-hidden="true"
         />
         <span>Natural<br />Unflavored</span>
@@ -351,14 +413,14 @@
 
       <!-- SELECTOR: Blueberry -->
       <button
-        class="burpi-selector-btn"
+        class="burpi-selector-btn blueberry-btn"
         data-product="blueberry"
         role="radio"
         aria-checked="false"
       >
         <img
           src="https://targacar.com/wp-content/uploads/BlurberryYogurtBTN.png"
-          alt=""
+          alt="burpi blueberry yogurt image button"
           aria-hidden="true"
         />
         <span>Blueberry<br />Yogurt</span>
@@ -373,7 +435,7 @@
       >
         <img
           src="https://targacar.com/wp-content/uploads/PinkLemonadeBTN.png"
-          alt=""
+          alt="burpi pink lemonade image button"
           aria-hidden="true"
         />
         <span>Pink<br />Lemonade</span>
@@ -441,7 +503,6 @@
 
         <!-- 4.5 Stars Implementation using SVG -->
         <div class="burpi-rating" aria-label="4.5 out of 5 stars">
-          <!-- 4 Full Stars -->
           <svg
             viewBox="0 0 24 24"
             fill="#E91E63"
@@ -478,8 +539,7 @@
               d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
             />
           </svg>
-
-          <!-- 1 Half Star (Gradient Fill) -->
+          <!-- 1 Half Star -->
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -499,7 +559,6 @@
               stroke-linejoin="round"
             />
           </svg>
-
           <span class="burpi-rating-text">(124 รีวิว)</span>
         </div>
       </div>
@@ -520,6 +579,54 @@
       <button class="burpi-btn-add" aria-label="Add to cart">
         สั่งซื้อเลย
       </button>
+
+      <!-- Features Box Added Back -->
+      <div class="burpi-features-box">
+        <div class="burpi-feature-item">
+          <div class="burpi-feature-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div class="burpi-feature-text">
+            <strong>จัดส่งฟรีทั่วประเทศ</strong>
+            เมื่อมียอดสั่งซื้อครบ ฿1,000 ขึ้นไป
+          </div>
+        </div>
+        <div class="burpi-feature-item">
+          <div class="burpi-feature-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <div class="burpi-feature-text">
+            <strong>รับประกันของแท้ 100%</strong>
+            ส่งตรงจากห้องแล็บ burpi
+          </div>
+        </div>
+      </div>
     </article>
   </main>
 </div>
@@ -573,6 +680,20 @@
     const descEl = document.getElementById("burpi-desc");
     const thumbEls = document.querySelectorAll(".burpi-thumb");
 
+    // Thumbnails Click Event - Swap images logic
+    thumbEls.forEach((thumb) => {
+      thumb.addEventListener("click", function () {
+        // Swap src between clicked thumbnail and main image
+        const currentMainSrc = mainImg.src;
+        mainImg.src = this.src;
+        this.src = currentMainSrc;
+
+        // Manage active states visually
+        thumbEls.forEach((t) => t.classList.remove("burpi-active"));
+        this.classList.add("burpi-active");
+      });
+    });
+
     // Function to reorder buttons so the active one is always in the middle (order: 1)
     const reorderButtons = (activeIndex) => {
       let topAssigned = false;
@@ -593,7 +714,7 @@
     // Initialize Order (Set Unflavored to middle default)
     reorderButtons(0);
 
-    // Handle Clicks
+    // Handle Top Right Flavor Button Clicks
     selectors.forEach((btn, index) => {
       btn.addEventListener("click", function () {
         const productId = this.getAttribute("data-product");
@@ -627,8 +748,12 @@
           data.thumbs.forEach((thumbSrc, i) => {
             if (thumbEls[i]) {
               thumbEls[i].src = thumbSrc;
+              // Reset active state visually to the first thumbnail
+              thumbEls[i].classList.remove("burpi-active");
             }
           });
+
+          if (thumbEls[0]) thumbEls[0].classList.add("burpi-active");
 
           // Fade In
           mainImg.style.opacity = "1";
