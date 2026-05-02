@@ -1,49 +1,58 @@
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap");
+  /* Import Inter and Noto Sans Thai securely */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
 
-  .supp-site-reviews-section {
-    font-family: "Prompt", sans-serif;
+  /* Base Component Styling with Namespace */
+  .burpi-reviews-section {
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
     background-color: #ebd4db;
-    padding: 60px 20px;
+    padding: clamp(40px, 6vw, 60px) clamp(16px, 4vw, 20px);
     box-sizing: border-box;
     width: 100%;
+    overflow: hidden; /* Prevents animation overflow */
   }
 
-  .supp-site-reviews-container {
+  .burpi-reviews-container {
     max-width: 1140px;
     margin: 0 auto;
   }
 
-  .supp-site-reviews-header {
+  /* Header Layout */
+  .burpi-reviews-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 40px;
+    margin-bottom: clamp(24px, 5vw, 40px);
+    flex-wrap: wrap;
+    gap: 16px;
   }
 
-  .supp-site-reviews-title-wrapper {
+  .burpi-reviews-title-wrapper {
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  .supp-site-reviews-title {
-    font-size: 32px;
+  /* Fluid Typography for Headings */
+  .burpi-reviews-title {
+    font-size: clamp(26px, 4vw, 32px);
     font-weight: 800;
     color: #1d1d1f;
     margin: 0;
     line-height: 1.1;
     letter-spacing: -0.02em;
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
   }
 
-  .supp-site-reviews-subtitle {
-    font-size: 16px;
+  .burpi-reviews-subtitle {
+    font-size: clamp(14px, 2vw, 16px);
     color: #6e6e73;
     font-weight: 400;
     margin: 0;
   }
 
-  .supp-site-reviews-view-all {
+  /* Interactive Elements */
+  .burpi-reviews-view-all {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -52,36 +61,41 @@
     text-decoration: none;
     font-size: 16px;
     transition:
-      opacity 0.2s ease,
-      transform 0.2s ease;
+      opacity 0.3s ease,
+      transform 0.3s ease;
   }
 
-  .supp-site-reviews-view-all svg {
+  .burpi-reviews-view-all svg {
     width: 16px;
     height: 16px;
     fill: currentColor;
-    transition: transform 0.2s ease;
+    transition: transform 0.3s ease;
   }
 
-  .supp-site-reviews-view-all:hover {
+  .burpi-reviews-view-all:hover,
+  .burpi-reviews-view-all:focus-visible {
     opacity: 0.8;
+    outline: none;
   }
 
-  .supp-site-reviews-view-all:hover svg {
+  .burpi-reviews-view-all:hover svg,
+  .burpi-reviews-view-all:focus-visible svg {
     transform: translateX(4px);
   }
 
-  .supp-site-reviews-grid {
+  /* CSS Grid Layout */
+  .burpi-reviews-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: clamp(16px, 3vw, 24px);
     align-items: stretch;
   }
 
-  .supp-site-reviews-card {
+  /* Card Styling */
+  .burpi-reviews-card {
     background-color: #ffffff;
-    border-radius: 28px;
-    padding: 32px;
+    border-radius: clamp(20px, 3vw, 28px);
+    padding: clamp(24px, 4vw, 32px);
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -91,24 +105,24 @@
       box-shadow 0.3s ease;
   }
 
-  .supp-site-reviews-card:hover {
+  .burpi-reviews-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 50px rgba(0, 0, 0, 0.06);
   }
 
-  .supp-site-reviews-stars {
+  .burpi-reviews-stars {
     display: flex;
     gap: 2px;
     color: #b31b54;
   }
 
-  .supp-site-reviews-stars svg {
+  .burpi-reviews-stars svg {
     width: 18px;
     height: 18px;
     fill: currentColor;
   }
 
-  .supp-site-reviews-quote {
+  .burpi-reviews-quote {
     font-size: 15px;
     color: #4a4a4a;
     line-height: 1.6;
@@ -117,15 +131,15 @@
     flex-grow: 1;
   }
 
-  .supp-site-reviews-user {
+  .burpi-reviews-user {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 8px;
   }
 
-  /* --- BULLETPROOF CIRCLE FIX --- */
-  .supp-site-reviews-avatar {
+  /* Bulletproof Circle Fix */
+  .burpi-reviews-avatar {
     width: 48px !important;
     height: 48px !important;
     min-width: 48px !important;
@@ -143,71 +157,92 @@
     border: none !important;
   }
 
-  .supp-site-reviews-user-info {
+  .burpi-reviews-user-info {
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
 
-  .supp-site-reviews-user-name {
+  .burpi-reviews-user-name {
     font-weight: 700;
     font-size: 15px;
     color: #1d1d1f;
     line-height: 1.2;
   }
 
-  .supp-site-reviews-user-status {
+  .burpi-reviews-user-status {
     font-size: 13px;
     color: #86868b;
     font-weight: 400;
   }
 
+  /* DOM Load Animation Classes */
+  .burpi-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .burpi-animate.burpi-is-loaded {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .burpi-delay-1 {
+    transition-delay: 0.1s;
+  }
+  .burpi-delay-2 {
+    transition-delay: 0.2s;
+  }
+  .burpi-delay-3 {
+    transition-delay: 0.3s;
+  }
+  .burpi-delay-4 {
+    transition-delay: 0.4s;
+  }
+
+  /* Responsive Breakpoints */
   @media (max-width: 991px) {
-    .supp-site-reviews-grid {
+    .burpi-reviews-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 767px) {
-    .supp-site-reviews-section {
-      padding: 40px 16px;
-    }
-
-    .supp-site-reviews-grid {
+    .burpi-reviews-grid {
       grid-template-columns: 1fr;
-      gap: 16px;
     }
-
-    .supp-site-reviews-header {
+    .burpi-reviews-header {
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .supp-site-reviews-title {
-      font-size: 26px;
-    }
-
-    .supp-site-reviews-card {
-      padding: 24px;
-      border-radius: 20px;
     }
   }
 </style>
 
-<section class="supp-site-reviews-section">
-  <div class="supp-site-reviews-container">
-    <div class="supp-site-reviews-header">
-      <div class="supp-site-reviews-title-wrapper">
-        <h2 class="supp-site-reviews-title">รีวิวจากผู้ใช้จริง</h2>
-        <p class="supp-site-reviews-subtitle">
+<section class="burpi-reviews-section" aria-labelledby="burpi-reviews-heading">
+  <div class="burpi-reviews-container">
+    <header class="burpi-reviews-header burpi-animate">
+      <div class="burpi-reviews-title-wrapper">
+        <h2 id="burpi-reviews-heading" class="burpi-reviews-title">
+          รีวิวจากผู้ใช้จริง
+        </h2>
+        <p class="burpi-reviews-subtitle">
           กว่า 10,000+ ผู้หญิงที่เปลี่ยนตัวเองไปกับ burpi
         </p>
       </div>
-      <a href="/customer-review/" class="supp-site-reviews-view-all">
+      <a
+        href="/customer-review/"
+        class="burpi-reviews-view-all"
+        aria-label="ดูรีวิวลูกค้าทั้งหมด"
+      >
         ดูทั้งหมด
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <svg
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
           <path
             d="M5 12h14M12 5l7 7-7 7"
             stroke="currentColor"
@@ -218,143 +253,187 @@
           />
         </svg>
       </a>
-    </div>
+    </header>
 
-    <div class="supp-site-reviews-grid">
-      <div class="supp-site-reviews-card">
-        <div class="supp-site-reviews-stars">
-          <svg viewBox="0 0 24 24">
+    <div class="burpi-reviews-grid">
+      <!-- Review Card 1 -->
+      <article class="burpi-reviews-card burpi-animate burpi-delay-1">
+        <div class="burpi-reviews-stars" aria-label="คะแนน 5 จาก 5 ดาว">
+          <!-- Decorative Stars -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
         </div>
-        <p class="supp-site-reviews-quote">
+        <p class="burpi-reviews-quote">
           "ดื่มมา 2 สัปดาห์ รู้สึกเบาสบายตัวขึ้นมากค่ะ รสชาติอร่อยมาก
           เหมือนน้ำผลไม้ปกติเลย ไม่เหม็นยา ชอบมากค่ะ"
         </p>
-        <div class="supp-site-reviews-user">
+        <div class="burpi-reviews-user">
+          <!-- Replace with Product/Customer Image 1 -->
           <img
             src="https://targacar.com/wp-content/uploads/cusOne.jpg"
-            alt="คุณแพรวา"
-            class="supp-site-reviews-avatar"
+            alt="ภาพถ่ายผู้ใช้งาน คุณแพรวา"
+            class="burpi-reviews-avatar"
+            loading="lazy"
           />
-          <div class="supp-site-reviews-user-info">
-            <span class="supp-site-reviews-user-name">คุณแพรวา</span>
-            <span class="supp-site-reviews-user-status">Verified Buyer</span>
+          <div class="burpi-reviews-user-info">
+            <span class="burpi-reviews-user-name">คุณแพรวา</span>
+            <span class="burpi-reviews-user-status">Verified Buyer</span>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="supp-site-reviews-card">
-        <div class="supp-site-reviews-stars">
-          <svg viewBox="0 0 24 24">
+      <!-- Review Card 2 -->
+      <article class="burpi-reviews-card burpi-animate burpi-delay-2">
+        <div class="burpi-reviews-stars" aria-label="คะแนน 5 จาก 5 ดาว">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
         </div>
-        <p class="supp-site-reviews-quote">
+        <p class="burpi-reviews-quote">
           "เป็นคนระบบเผาผลาญไม่ดี พอเริ่มดื่มตัวนี้คู่กับการเดินเร็ว
           รู้สึกเหงื่อออกดีมาก และสัดส่วนลดลงเห็นได้ชัดเจน"
         </p>
-        <div class="supp-site-reviews-user">
+        <div class="burpi-reviews-user">
+          <!-- Replace with Product/Customer Image 2 -->
           <img
             src="https://targacar.com/wp-content/uploads/cusTwo.jpg"
-            alt="คุณจอย"
-            class="supp-site-reviews-avatar"
+            alt="ภาพถ่ายผู้ใช้งาน คุณจอย"
+            class="burpi-reviews-avatar"
+            loading="lazy"
           />
-          <div class="supp-site-reviews-user-info">
-            <span class="supp-site-reviews-user-name">คุณจอย</span>
-            <span class="supp-site-reviews-user-status">Verified Buyer</span>
+          <div class="burpi-reviews-user-info">
+            <span class="burpi-reviews-user-name">คุณจอย</span>
+            <span class="burpi-reviews-user-status">Verified Buyer</span>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="supp-site-reviews-card">
-        <div class="supp-site-reviews-stars">
-          <svg viewBox="0 0 24 24">
+      <!-- Review Card 3 -->
+      <article class="burpi-reviews-card burpi-animate burpi-delay-3">
+        <div class="burpi-reviews-stars" aria-label="คะแนน 5 จาก 5 ดาว">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
             />
           </svg>
         </div>
-        <p class="supp-site-reviews-quote">
+        <p class="burpi-reviews-quote">
           "ช่วยเรื่องบวมน้ำได้ดีจริงๆ ค่ะ ดื่มตอนเช้าแล้วรู้สึกสดชื่น
           มีพลังทำงานทั้งวัน ไม่เพลียเหมือนยาลดน้ำหนักที่เคยทาน"
         </p>
-        <div class="supp-site-reviews-user">
+        <div class="burpi-reviews-user">
+          <!-- Replace with Product/Customer Image 3 -->
           <img
             src="https://targacar.com/wp-content/uploads/cusThree.jpg"
-            alt="คุณฟ้า"
-            class="supp-site-reviews-avatar"
+            alt="ภาพถ่ายผู้ใช้งาน คุณฟ้า"
+            class="burpi-reviews-avatar"
+            loading="lazy"
           />
-          <div class="supp-site-reviews-user-info">
-            <span class="supp-site-reviews-user-name">คุณฟ้า</span>
-            <span class="supp-site-reviews-user-status">Verified Buyer</span>
+          <div class="burpi-reviews-user-info">
+            <span class="burpi-reviews-user-name">คุณฟ้า</span>
+            <span class="burpi-reviews-user-status">Verified Buyer</span>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
+
+<script>
+  /**
+   * Vanilla JS: Highly performant IntersectionObserver for DOM Load Animations
+   * Ensures animations trigger only when the user scrolls the Elementor widget into view.
+   */
+  document.addEventListener("DOMContentLoaded", () => {
+    const animatedElements = document.querySelectorAll(".burpi-animate");
+
+    // Check if IntersectionObserver is supported
+    if ("IntersectionObserver" in window) {
+      const animationObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("burpi-is-loaded");
+              observer.unobserve(entry.target); // Unobserve after animating once
+            }
+          });
+        },
+        {
+          root: null,
+          threshold: 0.1, // Triggers when 10% of the element is visible
+          rootMargin: "0px 0px -50px 0px",
+        },
+      );
+
+      animatedElements.forEach((el) => animationObserver.observe(el));
+    } else {
+      // Fallback for older browsers
+      animatedElements.forEach((el) => el.classList.add("burpi-is-loaded"));
+    }
+  });
+</script>
