@@ -1,0 +1,307 @@
+<style>
+  /* burpi-component.html
+  Namespaced CSS to prevent conflict with Elementor/WordPress themes.
+*/
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
+
+  :root {
+    /* Brand Colors extracted from design */
+    --burpi-color-primary: #ff2079; /* Vibrant Pink from logo/tags */
+    --burpi-color-tag-bg: rgba(
+      255,
+      32,
+      121,
+      0.06
+    ); /* Very faint pink for tag background */
+    --burpi-color-text-dark: #2b2b2b; /* Dark gray for headings */
+    --burpi-color-text-light: #737373; /* Medium gray for descriptions */
+    --burpi-color-bg-section: #ffffff; /* Updated to white section background */
+    --burpi-color-card-bg: #ffffff;
+
+    /* Typography */
+    --burpi-font-stack: "Inter", "Noto Sans Thai", sans-serif;
+
+    /* Layout & UI */
+    --burpi-border-radius-card: 24px;
+    --burpi-border-radius-tag: 100px;
+    --burpi-shadow-card: 0 12px 36px rgba(0, 0, 0, 0.04);
+    --burpi-shadow-card-hover: 0 20px 48px rgba(0, 0, 0, 0.08);
+    /* Adjusted transition to handle both hover states and the load animation smoothly */
+    --burpi-transition:
+      opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+      transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+  }
+
+  /* Scoped Reset to bypass Elementor defaults */
+  .burpi-promo-section {
+    font-family: var(--burpi-font-stack);
+    background-color: var(--burpi-color-bg-section);
+    /* Fluid padding: scales between mobile and desktop */
+    padding: clamp(3rem, 6vw, 5rem) 1.5rem;
+    color: var(--burpi-color-text-dark);
+    line-height: 1.5;
+  }
+
+  .burpi-promo-section *,
+  .burpi-promo-section *::before,
+  .burpi-promo-section *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .burpi-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Typography */
+  .burpi-section-title {
+    text-align: center;
+    /* Fluid typography for heading */
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--burpi-color-text-dark);
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: -0.02em;
+    font-family: var(
+      --burpi-font-stack
+    ); /* Uses Inter for English, Noto Sans for Thai */
+  }
+
+  /* Grid Layout */
+  .burpi-promo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Tablet Layout */
+  @media (min-width: 768px) {
+    .burpi-promo-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Desktop Layout */
+  @media (min-width: 1024px) {
+    .burpi-promo-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+
+  /* Card UI - With Initial Load Animation States */
+  .burpi-promo-card {
+    background-color: var(--burpi-color-card-bg);
+    border-radius: var(--burpi-border-radius-card);
+    overflow: hidden;
+    box-shadow: var(--burpi-shadow-card);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    cursor: pointer;
+
+    /* Initial DOM load hidden state */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--burpi-transition);
+  }
+
+  /* Loaded State */
+  .burpi-promo-card.burpi-loaded {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hover State - Only applies after loaded */
+  .burpi-promo-card.burpi-loaded:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--burpi-shadow-card-hover);
+  }
+
+  /* Image Area */
+  .burpi-card-img-wrapper {
+    width: 100%;
+    /* Restored a taller aspect ratio to prevent height clipping */
+    aspect-ratio: 4 / 3;
+    background-color: transparent;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .burpi-card-img {
+    width: 100%;
+    height: 100%;
+    /* Contain ensures the image never gets cut off at the top or bottom */
+    object-fit: contain;
+    transition: transform 0.5s ease;
+  }
+
+  .burpi-promo-card.burpi-loaded:hover .burpi-card-img {
+    transform: scale(1.05); /* Subtle zoom on hover */
+  }
+
+  /* Content Area */
+  .burpi-card-content {
+    padding: 24px 28px 32px; /* Added 24px padding-top */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .burpi-card-tag {
+    align-self: flex-start;
+    background-color: var(--burpi-color-tag-bg);
+    color: var(--burpi-color-primary);
+    padding: 6px 14px;
+    border-radius: var(--burpi-border-radius-tag);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  .burpi-card-title {
+    font-family: var(
+      --burpi-font-stack
+    ); /* Handles mixed languages seamlessly */
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--burpi-color-text-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .burpi-card-desc {
+    font-family: var(
+      --burpi-font-stack
+    ); /* Handles mixed languages seamlessly */
+    font-size: 0.9375rem;
+    color: var(--burpi-color-text-light);
+    font-weight: 400;
+  }
+
+  /* Accessibility: Focus state for keyboard navigation */
+  .burpi-promo-card:focus-visible {
+    outline: 3px solid var(--burpi-color-primary);
+    outline-offset: 4px;
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+</style>
+
+<section class="burpi-promo-section" aria-labelledby="burpi-promo-heading">
+  <div class="burpi-container">
+    <h2 id="burpi-promo-heading" class="burpi-section-title">โปรโมชั่นแนะนำ</h2>
+
+    <div class="burpi-promo-grid">
+      <!-- Card 1 -->
+      <article
+        class="burpi-promo-card"
+        tabindex="0"
+        aria-label="View promotional bundle: Pink Lemonade & Unflavored"
+      >
+        <div class="burpi-card-img-wrapper">
+          <img
+            src="https://targacar.com/wp-content/uploads/lemonAndUnflavor.png"
+            alt="Burpi Dietary Supplement: Pink Lemonade and Unflavored bundle packaging"
+            class="burpi-card-img"
+            loading="lazy"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <span class="burpi-card-tag">2 Bundle</span>
+          <h3 class="burpi-card-title">Pink Lemonade & Unflavored</h3>
+          <p class="burpi-card-desc">แพ็คเกจสำหรับ 2 เดือน คละรส</p>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article
+        class="burpi-promo-card"
+        tabindex="0"
+        aria-label="View promotional bundle: Pink Lemonade 2 jars"
+      >
+        <div class="burpi-card-img-wrapper">
+          <img
+            src="https://targacar.com/wp-content/uploads/lemonadeTwo.png"
+            alt="Burpi Dietary Supplement: Two Pink Lemonade jars with shaker bottle"
+            class="burpi-card-img"
+            loading="lazy"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <span class="burpi-card-tag">2 Bundle</span>
+          <h3 class="burpi-card-title">Pink Lemonade 2 กระปุก</h3>
+          <p class="burpi-card-desc">แพ็คเกจสำหรับ 2 เดือน</p>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article
+        class="burpi-promo-card"
+        tabindex="0"
+        aria-label="View promotional bundle: Pink Lemonade 3 jars"
+      >
+        <div class="burpi-card-img-wrapper">
+          <img
+            src="https://targacar.com/wp-content/uploads/lemonadeThree.png"
+            alt="Burpi Dietary Supplement: Three Pink Lemonade jars bundle packaging"
+            class="burpi-card-img"
+            loading="lazy"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <span class="burpi-card-tag">3 Bundle</span>
+          <h3 class="burpi-card-title">Pink Lemonade 3 กระปุก</h3>
+          <p class="burpi-card-desc">แพ็คเกจสำหรับ 3 เดือน</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* burpi-component.js */
+  document.addEventListener("DOMContentLoaded", () => {
+    const promoCards = document.querySelectorAll(".burpi-promo-card");
+
+    // Initialize IntersectionObserver for staggered DOM load animation
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px 0px -50px 0px", // Triggers slightly before element enters viewport
+      threshold: 0.1,
+    };
+
+    const cardObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          // Calculate stagger delay based on the card's DOM index to create a wave effect
+          const index = Array.from(promoCards).indexOf(entry.target);
+
+          setTimeout(() => {
+            entry.target.classList.add("burpi-loaded");
+          }, index * 150); // 150ms delay between each card
+
+          // Stop observing once animated
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Attach observers and accessibility events
+    promoCards.forEach((card) => {
+      cardObserver.observe(card);
+
+      // Keyboard interaction (Enter/Space to 'click') for A11y
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          // Simulate click or navigation action here
+        }
+      });
+    });
+  });
+</script>
