@@ -118,7 +118,7 @@
   .burpi-avatar-img {
     width: 46px;
     height: 46px;
-    border-radius: 50%;
+    border-radius: 50% !important;
     object-fit: cover;
     border: 2px solid #ffffff;
     margin-left: -16px;
@@ -440,9 +440,9 @@
   }
 
   .burpi-reviewer-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
     object-fit: cover;
     display: flex;
     align-items: center;
@@ -616,8 +616,10 @@
       text-align: center;
     }
     .burpi-review-img-wrap {
-      width: 100%;
+      width: 240px;
       height: 240px;
+      max-width: 100%;
+      margin: 0 auto;
     }
     .burpi-reviewer-meta {
       justify-content: center;
