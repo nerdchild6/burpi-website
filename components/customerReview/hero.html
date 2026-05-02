@@ -37,7 +37,7 @@
     top: 0;
     z-index: 1;
     background-color: var(--burpi-bg-light);
-    padding: clamp(80px, 10vw, 120px) 20px clamp(120px, 15vw, 180px) 20px;
+    padding: clamp(40px, 8vw, 120px) 20px clamp(80px, 12vw, 180px) 20px;
     /* Keep the background solid to avoid showing page background on shrink */
   }
 
@@ -66,7 +66,7 @@
   }
 
   .burpi-title-dark {
-    font-size: clamp(2.2rem, 4vw + 1rem, 3.5rem);
+    font-size: clamp(1.8rem, 4vw + 1rem, 3.5rem);
     font-weight: 500;
     color: var(--burpi-text-dark);
     display: block;
@@ -74,7 +74,7 @@
   }
 
   .burpi-title-pink {
-    font-size: clamp(2.6rem, 5vw + 1rem, 4.2rem);
+    font-size: clamp(2.2rem, 5vw + 1rem, 4.2rem);
     font-weight: 700;
     color: var(--burpi-primary-pink);
     display: block;
@@ -83,11 +83,11 @@
   }
 
   .burpi-hero-subtitle {
-    font-size: clamp(1rem, 1.5vw + 0.5rem, 1.15rem);
+    font-size: clamp(0.95rem, 1.5vw + 0.5rem, 1.15rem);
     color: var(--burpi-text-gray);
     line-height: 1.6;
     font-weight: 400;
-    margin-bottom: clamp(30px, 5vw, 40px);
+    margin-bottom: clamp(20px, 5vw, 40px);
     max-width: 480px;
   }
 
@@ -118,7 +118,7 @@
   .burpi-avatar-img {
     width: 46px;
     height: 46px;
-    border-radius: 50% !important;
+    border-radius: 50%;
     object-fit: cover;
     border: 2px solid #ffffff;
     margin-left: -16px;
@@ -440,9 +440,9 @@
   }
 
   .burpi-reviewer-avatar {
-    width: 48px !important;
-    height: 48px !important;
-    border-radius: 50% !important;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     object-fit: cover;
     display: flex;
     align-items: center;
@@ -579,7 +579,7 @@
     .burpi-hero-container {
       flex-direction: column;
       text-align: center;
-      gap: 60px;
+      gap: 30px;
     }
     .burpi-hero-text-col {
       display: flex;
@@ -592,7 +592,7 @@
     }
     .burpi-hero-img-col {
       width: 100%;
-      max-width: 480px;
+      max-width: 380px;
     }
     .burpi-quote-card {
       left: 50%;
@@ -608,6 +608,9 @@
   }
 
   @media (max-width: 768px) {
+    .burpi-hero-section {
+      padding: 30px 15px 90px 15px; /* Increased bottom padding to prevent collision */
+    }
     .burpi-review-featured {
       flex-direction: column;
       text-align: center;
@@ -622,6 +625,36 @@
     }
     .burpi-filters-wrap {
       justify-content: center;
+    }
+    .burpi-reviews-section {
+      margin-top: -20px; /* Reduces the overlap so the quote card is visible */
+    }
+  }
+
+  @media (max-width: 480px) {
+    .burpi-hero-container {
+      gap: 20px;
+    }
+    .burpi-hero-img-col {
+      max-width: 280px;
+    }
+    .burpi-quote-card {
+      padding: 12px 20px;
+      bottom: -25px;
+    }
+    .burpi-ratings-widget {
+      padding: 8px 16px 8px 10px;
+      gap: 10px;
+    }
+    .burpi-avatar-img {
+      width: 36px;
+      height: 36px;
+    }
+    .burpi-rating-value {
+      font-size: 0.85rem;
+    }
+    .burpi-rating-label {
+      font-size: 0.75rem;
     }
   }
 </style>
@@ -1019,10 +1052,12 @@
       const burpiReviews = document.querySelector(".burpi-reviews-section");
 
       if (burpiHero && burpiHeroInner && burpiReviews) {
-        // Match the negative margin from CSS (-60px) so the blur doesn't start early
-        const initialOverlap = 60;
-
         const updateParallax = () => {
+          // Dynamically get the current margin-top from CSS (e.g. 60 on desktop, 20 on mobile)
+          const reviewsStyle = window.getComputedStyle(burpiReviews);
+          const initialOverlap =
+            Math.abs(parseInt(reviewsStyle.marginTop, 10)) || 0;
+
           const heroRect = burpiHero.getBoundingClientRect();
           const reviewsRect = burpiReviews.getBoundingClientRect();
 
