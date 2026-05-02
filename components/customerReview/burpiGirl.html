@@ -1,0 +1,798 @@
+<style>
+  /* * Burpi Component CSS
+     * Namespaced with .burpi- to prevent Elementor theme conflicts
+     * Dual-font stack: Inter (Latin) fallback to Noto Sans Thai (Thai)
+     */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
+
+  .burpi-girls-section {
+    /* Design Tokens */
+    --burpi-pink: #fa0079; /* Exact brand pink extracted from design */
+    --burpi-bg-light: #fff0f5;
+    --burpi-text-dark: #333333;
+    --burpi-font-main: "Inter", "Noto Sans Thai", sans-serif;
+
+    font-family: var(--burpi-font-main);
+    background-color: #ffffff; /* Added white background */
+    margin: 0 auto;
+    padding: 60px 150px 100px 150px; /* Increased bottom padding for dot navigation */
+    box-sizing: border-box;
+    overflow: hidden; /* Contains the slider width securely */
+  }
+
+  /* SEO-Friendly DOM Load Animation */
+  .burpi-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .burpi-fade-up.burpi-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Fallback for environments without JS to ensure content is visible */
+  noscript .burpi-fade-up {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .burpi-title {
+    color: var(--burpi-pink);
+    /* Fluid typography: scales smoothly between mobile and desktop */
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 700;
+    margin: 0 0 32px 0;
+    line-height: 1.2;
+  }
+
+  /* Slider Track (Scroll Snap Implementation for high performance) */
+  .burpi-slider-container {
+    position: relative;
+    width: 100%;
+    /* Adding slight delay to container animation for staggered effect */
+    transition-delay: 0.15s;
+  }
+
+  .burpi-slider-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 16px; /* Space for focus rings/shadows */
+
+    /* Hide scrollbars for clean UI */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+
+  .burpi-slider-track::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  /* Individual Card Styling */
+  .burpi-card {
+    scroll-snap-align: start;
+    background-color: var(--burpi-bg-light);
+    border-radius: 24px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    /* Desktop: 3 cards visible */
+    flex: 0 0 calc(33.333% - 16px);
+  }
+
+  /* Hover State */
+  @media (hover: hover) {
+    .burpi-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(250, 0, 121, 0.08);
+    }
+  }
+
+  /* Image Wrapper maintaining strict aspect ratio */
+  .burpi-card-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Updated to square ratio */
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #f5e6ec; /* Skeleton load color */
+  }
+
+  .burpi-card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .burpi-card:hover .burpi-card-image {
+    transform: scale(1.03); /* Subtle zoom on card hover */
+  }
+
+  /* Content Area */
+  .burpi-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 4px 8px 4px;
+  }
+
+  .burpi-stars {
+    display: flex;
+    gap: 4px;
+    color: var(--burpi-pink);
+  }
+
+  .burpi-star-icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .burpi-card-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--burpi-text-dark);
+    margin: 0;
+    text-transform: lowercase; /* Matching the design styling */
+  }
+
+  /* Dot Navigation */
+  .burpi-slider-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px; /* Adjusted spacing */
+  }
+
+  .burpi-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid var(--burpi-pink);
+    background-color: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+  }
+
+  .burpi-dot:focus-visible {
+    outline: 2px solid var(--burpi-text-dark);
+    outline-offset: 4px;
+  }
+
+  .burpi-dot.burpi-dot-active {
+    background-color: var(--burpi-pink);
+  }
+
+  /* Responsive Breakpoints */
+  @media screen and (max-width: 991px) {
+    .burpi-card {
+      /* Tablet: 2 cards visible */
+      flex: 0 0 calc(50% - 12px);
+    }
+    .burpi-girls-section {
+      padding: 60px 20px 100px 20px;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .burpi-girls-section {
+      padding: 40px 16px 80px 16px;
+    }
+    .burpi-slider-track {
+      gap: 16px;
+    }
+    .burpi-card {
+      /* Mobile: 1 card visible (with slight peek of next card for UX) */
+      flex: 0 0 calc(90%);
+    }
+  }
+</style>
+
+<section class="burpi-girls-section" aria-labelledby="burpi-girls-title">
+  <noscript>
+    <style>
+      /* Ensure visibility if JS is disabled */
+      .burpi-fade-up {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+    </style>
+  </noscript>
+
+  <h2 id="burpi-girls-title" class="burpi-title burpi-fade-up">Burpi Girls</h2>
+
+  <div class="burpi-slider-container burpi-fade-up">
+    <!-- Slider Track -->
+    <div
+      class="burpi-slider-track"
+      id="burpi-slider-track"
+      role="region"
+      aria-label="Burpi Girls Gallery"
+      tabindex="0"
+    >
+      <!-- Card 1 -->
+      <article class="burpi-card">
+        <div class="burpi-card-image-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="khunkhun presenting Burpi dietary supplement in the gym"
+            class="burpi-card-image"
+            loading="lazy"
+            width="600"
+            height="600"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <div class="burpi-stars" aria-label="5 out of 5 stars">
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+          </div>
+          <h3 class="burpi-card-name">khunkhun</h3>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="burpi-card">
+        <div class="burpi-card-image-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="june smiling and holding Burpi Pink Lemonade creatine"
+            class="burpi-card-image"
+            loading="lazy"
+            width="600"
+            height="600"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <div class="burpi-stars" aria-label="5 out of 5 stars">
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+          </div>
+          <h3 class="burpi-card-name">june</h3>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="burpi-card">
+        <div class="burpi-card-image-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="maifah posing with Burpi shaker bottle on a tennis court"
+            class="burpi-card-image"
+            loading="lazy"
+            width="600"
+            height="600"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <div class="burpi-stars" aria-label="5 out of 5 stars">
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+          </div>
+          <h3 class="burpi-card-name">maifah</h3>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="burpi-card">
+        <div class="burpi-card-image-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="ploy demonstrating healthy lifestyle with Burpi"
+            class="burpi-card-image"
+            loading="lazy"
+            width="600"
+            height="600"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <div class="burpi-stars" aria-label="5 out of 5 stars">
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+          </div>
+          <h3 class="burpi-card-name">ploy</h3>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="burpi-card">
+        <div class="burpi-card-image-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1549476464-37392f717541?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="mint after a workout session with Burpi supplement"
+            class="burpi-card-image"
+            loading="lazy"
+            width="600"
+            height="600"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <div class="burpi-stars" aria-label="5 out of 5 stars">
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+          </div>
+          <h3 class="burpi-card-name">mint</h3>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="burpi-card">
+        <div class="burpi-card-image-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1594381898411-846e7d193883?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="fah smiling in workout gear alongside Burpi products"
+            class="burpi-card-image"
+            loading="lazy"
+            width="600"
+            height="600"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <div class="burpi-stars" aria-label="5 out of 5 stars">
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+            <svg
+              class="burpi-star-icon"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              />
+            </svg>
+          </div>
+          <h3 class="burpi-card-name">fah</h3>
+        </div>
+      </article>
+    </div>
+
+    <!-- Auto-generated Navigation Dots Container -->
+    <div
+      class="burpi-slider-dots"
+      id="burpi-slider-dots"
+      role="tablist"
+      aria-label="Slider navigation"
+    ></div>
+  </div>
+</section>
+
+<script>
+  /* Vanilla JavaScript for high performance, a11y slider without external libraries */
+  (function () {
+    // Feature 1: Slider Logic
+    function initBurpiSlider() {
+      const track = document.getElementById("burpi-slider-track");
+      const dotsContainer = document.getElementById("burpi-slider-dots");
+      const items = track ? track.querySelectorAll(".burpi-card") : [];
+
+      if (!track || !dotsContainer || items.length === 0) return;
+
+      const updateSliderLogic = () => {
+        const itemWidth = items[0].offsetWidth;
+        const trackWidth = track.clientWidth;
+
+        // Prevent calculations if element is hidden/0 width
+        if (itemWidth === 0) return;
+
+        // Calculate visible items and necessary scroll stops
+        const itemsPerView = Math.round(trackWidth / itemWidth);
+        const totalStops = items.length - itemsPerView + 1;
+
+        // Render Dots dynamically based on screen width/items
+        if (dotsContainer.children.length !== totalStops) {
+          dotsContainer.innerHTML = ""; // Clear existing
+
+          if (totalStops > 1) {
+            for (let i = 0; i < totalStops; i++) {
+              const dot = document.createElement("button");
+              dot.classList.add("burpi-dot");
+              dot.setAttribute("aria-label", `Go to slide group ${i + 1}`);
+              dot.setAttribute("role", "tab");
+              dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
+
+              // Click listener to scroll cleanly to specific item
+              dot.addEventListener("click", () => {
+                // Calculate exact offset to account for gaps
+                const scrollTarget = items[i].offsetLeft - track.offsetLeft;
+                track.scrollTo({
+                  left: scrollTarget,
+                  behavior: "smooth",
+                });
+              });
+              dotsContainer.appendChild(dot);
+            }
+            dotsContainer.style.display = "flex";
+          } else {
+            // Hide dots if all items fit on screen
+            dotsContainer.style.display = "none";
+          }
+        }
+
+        // Sync Dot states with active scroll position
+        const updateActiveDot = () => {
+          const scrollLeft = track.scrollLeft;
+          // Calculate closest stop index based on scroll position
+          let activeIndex = Math.round(scrollLeft / itemWidth);
+
+          // Clamp to prevent out-of-bounds selection
+          if (activeIndex < 0) activeIndex = 0;
+          if (activeIndex >= totalStops) activeIndex = totalStops - 1;
+
+          const dots = dotsContainer.querySelectorAll(".burpi-dot");
+          dots.forEach((dot, index) => {
+            if (index === activeIndex) {
+              dot.classList.add("burpi-dot-active");
+              dot.setAttribute("aria-selected", "true");
+            } else {
+              dot.classList.remove("burpi-dot-active");
+              dot.setAttribute("aria-selected", "false");
+            }
+          });
+        };
+
+        // Run initially to set correct active state
+        updateActiveDot();
+
+        // Listen to native scroll to sync dots (high performance via RequestAnimationFrame)
+        let isScrolling;
+        track.addEventListener(
+          "scroll",
+          () => {
+            window.cancelAnimationFrame(isScrolling);
+            isScrolling = window.requestAnimationFrame(updateActiveDot);
+          },
+          { passive: true },
+        );
+      };
+
+      // Initialize logic
+      updateSliderLogic();
+
+      // Re-calculate dots and widths on window resize (debounced)
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(updateSliderLogic, 150);
+      });
+    }
+
+    // Feature 2: SEO-friendly DOM Load Animations via Intersection Observer
+    function initBurpiAnimations() {
+      if (!("IntersectionObserver" in window)) {
+        // Fallback for very old browsers: just show the content
+        document
+          .querySelectorAll(".burpi-fade-up")
+          .forEach((el) => el.classList.add("burpi-visible"));
+        return;
+      }
+
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px 0px -50px 0px",
+        threshold: 0.15,
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("burpi-visible");
+            observer.unobserve(entry.target); // Stop observing once animated
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".burpi-fade-up")
+        .forEach((el) => observer.observe(el));
+    }
+
+    // Ensure safe execution inside Elementor frontend and backend
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => {
+        initBurpiSlider();
+        initBurpiAnimations();
+      });
+    } else {
+      initBurpiSlider();
+      initBurpiAnimations();
+    }
+  })();
+</script>
