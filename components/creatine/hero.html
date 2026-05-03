@@ -1,33 +1,96 @@
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap");
+  /* Import Dual-Language Font Stack */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap");
 
-  .supp-site-hero-compare {
+  /* Base Mobile-First Layout & Variables */
+  .burpi-hero-section {
     position: relative;
     width: 100%;
-    min-height: 600px;
+    min-height: 400px;
     display: flex;
-    align-items: center;
-    font-family: "Kanit", sans-serif;
-    overflow: hidden;
+    align-items: flex-end; /* Bottom alignment for mobile to show background subject */
+    padding: 60px 20px 40px;
     box-sizing: border-box;
+    overflow: hidden;
+    /* Cascading Font Stack: Inter handles Latin/English, Noto Sans Thai handles Thai characters */
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
   }
 
-  /* Explicit Image Tag Styling */
-  .supp-site-hero-bg {
+  /* Decorative Background & Assets */
+  .burpi-hero-bg {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center right;
+    object-position: 70% center;
     z-index: 0;
-    /* Add subtle zoom animation */
-    animation: suppBgZoom 15s ease-out forwards;
+    will-change: transform;
+    animation: burpiBgZoom 15s ease-out forwards;
   }
 
-  /* --- Keyframes for Animations --- */
-  @keyframes suppBgZoom {
+  /* Gradient Overlay - Bottom up on mobile */
+  .burpi-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.85) 60%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transition: background 0.3s ease;
+  }
+
+  /* Structural Wrappers */
+  .burpi-hero-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .burpi-hero-content {
+    text-align: center;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Fluid Typography & Semantic Styles */
+  .burpi-hero-title {
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    /* Fluid typography scales smoothly without rigid breakpoints */
+    font-size: clamp(2.2rem, 5vw + 1rem, 4rem);
+    font-weight: 600;
+    color: #2d2d2d;
+    opacity: 0;
+    animation: burpiFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 0.1s;
+  }
+
+  .burpi-hero-desc {
+    margin-top: 1.25rem;
+    font-size: clamp(0.95rem, 1.5vw + 0.6rem, 1.15rem);
+    color: #555555;
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: burpiFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 0.4s;
+  }
+
+  /* Hardware-Accelerated Animations */
+  @keyframes burpiBgZoom {
     0% {
       transform: scale(1);
     }
@@ -36,7 +99,7 @@
     }
   }
 
-  @keyframes suppFadeInUp {
+  @keyframes burpiFadeInUp {
     0% {
       opacity: 0;
       transform: translateY(30px);
@@ -46,168 +109,81 @@
       transform: translateY(0);
     }
   }
-  /* -------------------------------- */
 
-  /* Fade gradient overlay to ensure text readability on desktop */
-  .supp-site-hero-compare::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 1) 0%,
-      rgba(255, 255, 255, 0.9) 25%,
-      rgba(255, 255, 255, 0.5) 50%,
-      rgba(255, 255, 255, 0) 75%
-    );
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .supp-site-hero-compare-wrapper {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 40px;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .supp-site-hero-compare-content {
-    max-width: 650px;
-  }
-
-  .supp-site-hero-compare-title {
-    margin: 0;
-    line-height: 1.1;
-    letter-spacing: -0.5px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .supp-site-hero-compare-dark {
-    font-size: 4rem;
-    font-weight: 500;
-    color: #2d2d2d;
-    display: block;
-    margin-bottom: 0.2rem;
-    /* Animation */
-    opacity: 0;
-    animation: suppFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    animation-delay: 0.2s;
-  }
-
-  .supp-site-hero-compare-desc {
-    margin-top: 1.5rem;
-    font-size: 1.15rem;
-    color: #7a7a7a;
-    font-weight: 300;
-    line-height: 1.6;
-    max-width: 500px;
-    /* Animation */
-    opacity: 0;
-    animation: suppFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    animation-delay: 0.6s;
-  }
-
-  /* Responsive Design - Tablet */
-  @media (max-width: 1024px) {
-    .supp-site-hero-compare {
+  /* Tablet Breakpoint */
+  @media (min-width: 768px) {
+    .burpi-hero-section {
       min-height: 500px;
-    }
-    .supp-site-hero-bg {
-      object-position: 70% center;
-    }
-    .supp-site-hero-compare-wrapper {
-      padding: 0 30px;
-    }
-    .supp-site-hero-compare-dark {
-      font-size: 3.2rem;
-    }
-  }
-
-  /* Responsive Design - Mobile */
-  @media (max-width: 768px) {
-    .supp-site-hero-compare {
-      min-height: 450px;
-      align-items: flex-end; /* Push text down to keep subject visible */
-      padding-bottom: 60px;
-      padding-top: 60px;
+      align-items: center; /* Center alignment for wider screens */
+      padding: 60px 40px;
     }
 
-    /* Change gradient direction for mobile portrait to a bottom-up fade */
-    .supp-site-hero-compare::before {
-      width: 100%;
+    .burpi-hero-overlay {
+      /* Shift gradient to Left-to-Right for landscape readability */
       background: linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.95) 0%,
-        rgba(255, 255, 255, 0.85) 60%,
+        90deg,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 255, 0.9) 35%,
+        rgba(255, 255, 255, 0.5) 60%,
         rgba(255, 255, 255, 0) 100%
       );
     }
 
-    .supp-site-hero-compare-content {
-      text-align: center;
-      max-width: 100%;
-      margin: 0 auto;
+    .burpi-hero-content {
+      text-align: left;
+      margin: 0;
+      max-width: 600px;
     }
 
-    .supp-site-hero-compare-title {
-      align-items: center;
-    }
-
-    .supp-site-hero-compare-dark {
-      font-size: 2.8rem;
-    }
-
-    .supp-site-hero-compare-desc {
-      margin: 1.2rem auto 0;
-      font-size: 1rem;
+    .burpi-hero-desc {
+      margin-left: 0;
+      margin-right: 0;
     }
   }
 
-  /* Responsive Design - Small Mobile */
-  @media (max-width: 480px) {
-    .supp-site-hero-compare {
-      min-height: 400px;
-      padding-bottom: 40px;
+  /* Desktop Breakpoint */
+  @media (min-width: 1024px) {
+    .burpi-hero-section {
+      min-height: 600px;
     }
 
-    .supp-site-hero-compare-wrapper {
-      padding: 0 20px;
+    .burpi-hero-bg {
+      object-position: center right;
     }
 
-    .supp-site-hero-compare-dark {
-      font-size: 2.2rem;
-    }
-
-    .supp-site-hero-compare-desc {
-      font-size: 0.95rem;
+    .burpi-hero-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 255, 0.9) 25%,
+        rgba(255, 255, 255, 0.5) 50%,
+        rgba(255, 255, 255, 0) 75%
+      );
     }
   }
 </style>
 
-<section class="supp-site-hero-compare">
-  <!-- [INSERT YOUR WORDPRESS MEDIA LIBRARY IMAGE URL IN THE SRC ATTRIBUTE BELOW] -->
+<!-- Semantic HTML5 Architecture with ARIA integration -->
+<section class="burpi-hero-section" aria-labelledby="burpi-hero-heading">
+  <!-- BACKGROUND IMAGE: Replace the src URL with your WordPress Media Library URL -->
+  <!-- Using descriptive alt text as this image establishes context for the supplement -->
   <img
-    class="supp-site-hero-bg"
+    class="burpi-hero-bg"
     src="https://burpi.co/wp-content/uploads/2026/05/hero.png"
-    alt="Hero Background"
+    alt="Burpi Dietary Supplement Product - Formulated for Women"
+    loading="eager"
   />
 
-  <div class="supp-site-hero-compare-wrapper">
-    <div class="supp-site-hero-compare-content">
-      <h1 class="supp-site-hero-compare-title">
-        <span class="supp-site-hero-compare-dark"
-          >ครีเอทีนทั่วไป<br />อาจไม่ตอบโจทย์ผู้หญิง</span
-        >
+  <!-- Decorative overlay purely for text contrast, hidden from screen readers -->
+  <div class="burpi-hero-overlay" aria-hidden="true"></div>
+
+  <div class="burpi-hero-wrapper">
+    <div class="burpi-hero-content">
+      <!-- Strict H1 Header Hierarchy -->
+      <h1 id="burpi-hero-heading" class="burpi-hero-title">
+        ครีเอทีนทั่วไป<br />อาจไม่ตอบโจทย์ผู้หญิง
       </h1>
-      <p class="supp-site-hero-compare-desc">
+      <p class="burpi-hero-desc">
         ร่างกายของผู้หญิงมีความต้องการที่แตกต่างจากผู้ชาย ทั้งด้านมวลกล้ามเนื้อ
         ฮอร์โมนและการตอบสนองต่อสารอาหาร การเลือกครีเอทีนจึงควรพิจารณาสูตร ปริมาณ
         และส่วนผสมให้เหมาะสมกับร่างกายของคุณ
@@ -217,8 +193,31 @@
 </section>
 
 <script>
-  // Self-contained logic initialization
+  // Strictly scoped Vanilla JavaScript to prevent WordPress core/plugin conflicts
   document.addEventListener("DOMContentLoaded", () => {
-    // Add any future interactivity required for the hero banner here
+    // Select element using strict namespace
+    const heroSection = document.querySelector(".burpi-hero-section");
+
+    if (heroSection) {
+      // Optional: Intersection Observer setup for performance-friendly scroll triggers
+      // Can be utilized for staggering elements when scrolled into view
+      const burpiObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute("data-visible", "true");
+              // Stop observing once animated to save resources
+              burpiObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          rootMargin: "0px",
+          threshold: 0.1,
+        },
+      );
+
+      burpiObserver.observe(heroSection);
+    }
   });
 </script>
