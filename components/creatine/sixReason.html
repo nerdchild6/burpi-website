@@ -1,71 +1,250 @@
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+  /* Import cascading font stack for English and Thai */
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap");
 
-  .supp-site-whyus-section {
-    --whyus-bg: #FD006A;
-    --whyus-card-bg: #FFFFFF;
-    --whyus-title-color: #FFFFFF;
-    --whyus-card-title-color: #FD006A;
-    --whyus-card-desc-color: #6B7280;
-    --whyus-icon-bg: #F5EFEB;
-    
-    background-color: var(--whyus-bg);
-    padding: 100px 20px;
-    font-family: 'Prompt', sans-serif;
-    overflow: hidden;
+  /* Base Component Namespace & Variables */
+  .burpi-creatine-component {
+    --burpi-primary: #fa006b;
+    --burpi-primary-hover: #d9005a;
+    --burpi-bg-light: #fff0f5;
+    --burpi-bg-card: #ffffff;
+    --burpi-text-dark: #1f2937;
+    --burpi-text-gray: #6b7280;
+    --burpi-text-light: #ffffff;
+    --burpi-border-color: #fce1e8;
+
+    /* Font Stack */
+    --burpi-font-main: "Inter", "Fredoka", "Noto Sans Thai", sans-serif;
+
+    font-family: var(--burpi-font-main);
+    color: var(--burpi-text-dark);
+    line-height: 1.6;
+    background-color: #ffffff;
+
+    /* Strict architecture matching the working component */
+    position: relative;
+    box-sizing: border-box;
+    overflow-x: clip; /* Fixes Elementor horizontal scroll without breaking position: sticky */
   }
 
-  .supp-site-whyus-container {
-    max-width: 1200px;
+  /* Reset within component */
+  .burpi-creatine-component * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ==========================================================================
+     Top Section: How It Works (Sticky Layer)
+     ========================================================================== */
+  .burpi-how-it-works {
+    position: -webkit-sticky;
+    position: sticky;
+    /* Default to 0 for desktop. JS will dynamically recalculate this for mobile */
+    top: 0;
+    z-index: 1;
+    background-color: #ffffff;
+
+    /* Crucial fix for Elementor column stretching bugs */
+    align-self: flex-start;
+
+    /* Extra padding at bottom to allow bottom section to overlap seamlessly */
+    padding: clamp(60px, 8vw, 100px) 20px clamp(140px, 15vw, 220px) 20px;
+  }
+
+  .burpi-container {
+    max-width: 1280px;
     margin: 0 auto;
+    width: 100%;
   }
 
-  .supp-site-whyus-title {
+  .burpi-how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: center;
+    /* Properties needed for Parallax scroll script */
+    will-change: transform, filter, opacity;
+    transform-origin: center top;
+  }
+
+  .burpi-how-text h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    color: var(--burpi-text-dark);
+    margin-bottom: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .burpi-how-text p {
+    font-size: 1.125rem;
+    color: var(--burpi-text-gray);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  /* Diagram Box */
+  .burpi-diagram-box {
+    background-color: var(--burpi-bg-light);
+    border: 2px solid var(--burpi-border-color);
+    border-radius: 32px;
+    padding: 40px;
+    position: relative;
+  }
+
+  .burpi-diagram-header {
     text-align: center;
-    color: var(--whyus-title-color);
-    font-size: 40px;
-    font-weight: 600;
-    margin-bottom: 60px;
-    margin-top: 0;
-    letter-spacing: -0.5px;
+    color: var(--burpi-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
   }
 
-  .supp-site-whyus-grid {
+  .burpi-diagram-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .burpi-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    position: relative;
+  }
+
+  .burpi-step-img-wrapper {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 8px 24px rgba(250, 0, 107, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 24px;
+    transition: transform 0.3s ease;
+  }
+
+  .burpi-step:hover .burpi-step-img-wrapper {
+    transform: translateY(-5px) scale(1.05);
+  }
+
+  .burpi-step-img-wrapper img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+  }
+
+  .burpi-step-number {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--burpi-primary);
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border: 3px solid var(--burpi-bg-light);
+  }
+
+  .burpi-step h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--burpi-text-dark);
+    margin-bottom: 8px;
+  }
+
+  .burpi-step p {
+    font-size: 0.8125rem;
+    color: var(--burpi-text-gray);
+    line-height: 1.5;
+  }
+
+  .burpi-step-arrow {
+    color: var(--burpi-primary);
+    font-size: 1.5rem;
+    align-self: center;
+    margin-top: 30px; /* Aligns with circle centers */
+    font-weight: bold;
+  }
+
+  /* ==========================================================================
+     Bottom Section: 6 Reasons (Sliding Layer)
+     ========================================================================== */
+  .burpi-reasons-section {
+    position: relative;
+    z-index: 2; /* Physically slides OVER the sticky section */
+    background-color: var(--burpi-primary);
+    padding: clamp(80px, 10vw, 120px) 20px;
+    border-radius: clamp(30px, 5vw, 48px) clamp(30px, 5vw, 48px) 0 0;
+    box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.1);
+    /* Negative margin to pull it up into the sticky section's space */
+    margin-top: -80px;
+  }
+
+  .burpi-reasons-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .burpi-reasons-title {
+    color: var(--burpi-text-light);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .burpi-reasons-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.125rem;
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  .burpi-reasons-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
   }
 
-  .supp-site-whyus-card {
-    background-color: var(--whyus-card-bg);
-    border-radius: 28px;
+  .burpi-reason-card {
+    background-color: var(--burpi-bg-card);
+    border-radius: 32px;
     padding: 40px 32px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    
-    /* Animation Base */
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
-                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), 
-                box-shadow 0.3s ease;
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s ease;
   }
 
-  /* State applied via JS Observation */
-  .supp-site-whyus-card.supp-site-is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .supp-site-whyus-card.supp-site-is-visible:hover {
+  .burpi-reason-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
   }
 
-  .supp-site-whyus-icon-wrapper {
-    background-color: var(--whyus-icon-bg);
+  .burpi-reason-icon-wrapper {
+    background-color: #f7ebe8;
     width: 64px;
     height: 64px;
     border-radius: 50%;
@@ -73,162 +252,441 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 24px;
+    color: var(--burpi-primary);
     transition: transform 0.3s ease;
   }
 
-  .supp-site-whyus-card.supp-site-is-visible:hover .supp-site-whyus-icon-wrapper {
-    transform: scale(1.1);
+  .burpi-reason-card:hover .burpi-reason-icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
   }
 
-  .supp-site-whyus-icon {
-    object-fit: cover;
+  .burpi-reason-icon-wrapper img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
   }
 
-  .supp-site-whyus-card-title {
-    color: var(--whyus-card-title-color);
-    font-size: 22px;
-    font-weight: 600;
-    margin: 0 0 12px 0;
+  .burpi-reason-card h3 {
+    color: var(--burpi-primary);
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-bottom: 12px;
     line-height: 1.3;
   }
 
-  .supp-site-whyus-card-desc {
-    color: var(--whyus-card-desc-color);
-    font-size: 15px;
+  .burpi-reason-card p {
+    color: var(--burpi-text-gray);
+    font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.6;
-    margin: 0;
   }
 
-  /* Responsive Adjustments */
+  /* ==========================================================================
+     Animations
+     ========================================================================== */
+  .burpi-fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .burpi-fade-up.burpi-is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ==========================================================================
+     Responsive Design
+     ========================================================================== */
   @media (max-width: 1024px) {
-    .supp-site-whyus-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+    .burpi-how-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
     }
-    .supp-site-whyus-title {
-      font-size: 36px;
-      margin-bottom: 48px;
+
+    .burpi-diagram-box {
+      padding: 32px 20px;
+    }
+
+    .burpi-diagram-steps {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .burpi-step {
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 24px;
+    }
+
+    .burpi-step-arrow {
+      transform: rotate(90deg);
+      margin: 8px 0 24px 0;
+    }
+
+    .burpi-reasons-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @media (max-width: 767px) {
-    .supp-site-whyus-section {
-      padding: 60px 16px;
+  @media (max-width: 768px) {
+    .burpi-how-it-works {
+      /* Massive bottom padding to guarantee the final step clears the overlap completely */
+      padding: 40px 15px 180px 15px;
     }
-    .supp-site-whyus-grid {
+
+    .burpi-reasons-section {
+      margin-top: -60px;
+    }
+
+    .burpi-reasons-grid {
       grid-template-columns: 1fr;
     }
-    .supp-site-whyus-title {
-      font-size: 28px;
-      margin-bottom: 32px;
-    }
-    .supp-site-whyus-card {
+
+    .burpi-reason-card {
       padding: 32px 24px;
       border-radius: 24px;
     }
   }
 </style>
 
-<div class="supp-site-whyus-section">
-  <div class="supp-site-whyus-container">
-    <h2 class="supp-site-whyus-title">ทำไมต้อง BURPI</h2>
-    
-    <div class="supp-site-whyus-grid">
-      <!-- Card 1 -->
-      <div class="supp-site-whyus-card">
-        <div class="supp-site-whyus-icon-wrapper">
-          <!-- TODO: Insert WordPress Media Library link here for the Flower/Berry icon -->
-          <img src="https://targacar.com/wp-content/uploads/Dandelion-1.png" alt="Berry Icon" class="supp-site-whyus-icon">
-        </div>
-        <h3 class="supp-site-whyus-card-title">สกัดจากเยอรมัน</h3>
-        <p class="supp-site-whyus-card-desc">ครีเอทินบริสุทธิ์ 99.95% ผ่านมาตรฐาน GMP ระดับยุโรป ปลอดสารเจือปน ไม่มีสารต้องห้าม</p>
-      </div>
+<div class="burpi-creatine-component">
+  <!-- Top Section (Sticky on Desktop) -->
+  <section class="burpi-how-it-works" aria-label="How Creatine Works">
+    <div class="burpi-container burpi-how-grid">
+      <!-- Text Content -->
+      <article class="burpi-how-text burpi-fade-up">
+        <h2>Creatine ทำงานอย่างไรในร่างกาย</h2>
+        <p>
+          Creatine เป็นสารที่ร่างกายสามารถสร้างได้เองบางส่วน
+          และมีบทบาทในการช่วยสร้างพลังงาน (ATP)
+          ซึ่งเป็นแหล่งพลังงานหลักของกล้ามเนื้อ
+          โดยเฉพาะในกิจกรรมที่ใช้แรงระยะสั้น เช่น เวทเทรนนิ่ง หรือการออกกำลังกาย
+        </p>
+        <p>
+          การเสริม Creatine อาจช่วยให้ร่างกายสามารถใช้พลังงานได้
+          มีประสิทธิภาพมากขึ้น เมื่อใช้ร่วมกับการออกกำลังกายที่เหมาะสม
+        </p>
+      </article>
 
-      <!-- Card 2 -->
-      <div class="supp-site-whyus-card">
-        <div class="supp-site-whyus-icon-wrapper">
-          <!-- TODO: Insert WordPress Media Library link here for the Leaf icon -->
-          <img src="https://targacar.com/wp-content/uploads/Cranberry.png" alt="Leaf Icon" class="supp-site-whyus-icon">
+      <!-- Diagram -->
+      <div
+        class="burpi-diagram-box burpi-fade-up"
+        style="transition-delay: 0.2s"
+      >
+        <div class="burpi-diagram-header">
+          <span>✦</span> กระบวนการทำงานของ Creatine <span>✦</span>
         </div>
-        <h3 class="supp-site-whyus-card-title">Burpine™ Formula</h3>
-        <p class="supp-site-whyus-card-desc">สูตรเฉพาะที่พัฒนา 3 ปี ผสมสารจากธรรมชาติที่ช่วยให้ผู้หญิงได้ประโยชน์สูงสุด โดยไม่มีผลข้างเคียง</p>
-      </div>
 
-      <!-- Card 3 -->
-      <div class="supp-site-whyus-card">
-        <div class="supp-site-whyus-icon-wrapper">
-          <!-- TODO: Insert WordPress Media Library link here for the Plant Pot icon -->
-          <img src="https://targacar.com/wp-content/uploads/Cactas.png" alt="Plant Icon" class="supp-site-whyus-icon">
-        </div>
-        <h3 class="supp-site-whyus-card-title">ไม่มีอาการบวมน้ำ</h3>
-        <p class="supp-site-whyus-card-desc">Dandelion + Cactus ช่วยระบบน้ำในร่างกาย ไม่มีอาการบวมน้ำ ผิวกระจ่างขึ้นภายใน 7 วัน</p>
-      </div>
+        <div class="burpi-diagram-steps">
+          <!-- Step 1 -->
+          <div class="burpi-step">
+            <div class="burpi-step-img-wrapper">
+              <!-- Replace with Product Image: Scoop/Powder -->
+              <img
+                src="https://via.placeholder.com/150/FFEFF4/FA006B?text=Scoop"
+                alt="Creatine Powder Scoop"
+              />
+              <span class="burpi-step-number">1</span>
+            </div>
+            <h4>Creatine</h4>
+            <p>รับประทาน Creatine<br />เข้าสู่ร่างกาย</p>
+          </div>
 
-      <!-- Card 4 -->
-      <div class="supp-site-whyus-card">
-        <div class="supp-site-whyus-icon-wrapper">
-          <!-- TODO: Insert WordPress Media Library link here for the Berry/Flower icon -->
-          <img src="https://targacar.com/wp-content/uploads/Dandelion-1.png" alt="Berry Icon" class="supp-site-whyus-icon">
-        </div>
-        <h3 class="supp-site-whyus-card-title">แข็งแรง + อ่อนโยน</h3>
-        <p class="supp-site-whyus-card-desc">เพิ่มความแข็งแรงและ Lean Muscle โดยไม่ต้องสังเวยความเป็นตัวเอง เข้มแข็งและอ่อนโยนได้พร้อมกัน</p>
-      </div>
+          <div class="burpi-step-arrow" aria-hidden="true">➔</div>
 
-      <!-- Card 5 -->
-      <div class="supp-site-whyus-card">
-        <div class="supp-site-whyus-icon-wrapper">
-          <!-- TODO: Insert WordPress Media Library link here for the Leaf icon -->
-          <img src="https://targacar.com/wp-content/uploads/Cranberry.png" alt="Leaf Icon" class="supp-site-whyus-icon">
-        </div>
-        <h3 class="supp-site-whyus-card-title">รสชาติที่หลงรัก</h3>
-        <p class="supp-site-whyus-card-desc">รสชาติที่คัดสรรสำหรับผู้หญิงอยากดื่มทุกวัน</p>
-      </div>
+          <!-- Step 2 -->
+          <div class="burpi-step">
+            <div class="burpi-step-img-wrapper">
+              <!-- Replace with Product Image: Mitochondria/ATP -->
+              <img
+                src="https://via.placeholder.com/150/FFEFF4/FA006B?text=ATP"
+                alt="ATP Energy Generation"
+              />
+              <span class="burpi-step-number">2</span>
+            </div>
+            <h4>สร้างพลังงาน ATP</h4>
+            <p>ช่วยเพิ่มการสร้างพลังงาน<br />(ATP) ในกล้ามเนื้อ</p>
+          </div>
 
-      <!-- Card 6 -->
-      <div class="supp-site-whyus-card">
-        <div class="supp-site-whyus-icon-wrapper">
-          <!-- TODO: Insert WordPress Media Library link here for the Plant Pot icon -->
-          <img src="https://targacar.com/wp-content/uploads/Cactas.png" alt="Plant Icon" class="supp-site-whyus-icon">
+          <div class="burpi-step-arrow" aria-hidden="true">➔</div>
+
+          <!-- Step 3 -->
+          <div class="burpi-step">
+            <div class="burpi-step-img-wrapper">
+              <!-- Replace with Product Image: Muscle working -->
+              <img
+                src="https://via.placeholder.com/150/FFEFF4/FA006B?text=Muscle"
+                alt="Muscle Working Efficiently"
+              />
+              <span class="burpi-step-number">3</span>
+            </div>
+            <h4>กล้ามเนื้อทำงานได้ดีขึ้น</h4>
+            <p>กล้ามเนื้อมีพลังงานพร้อมใช้<br />ทำให้ทำงานได้มีประสิทธิภาพ</p>
+          </div>
+
+          <div class="burpi-step-arrow" aria-hidden="true">➔</div>
+
+          <!-- Step 4 -->
+          <div class="burpi-step">
+            <div class="burpi-step-img-wrapper">
+              <!-- Replace with Product Image: Woman exercising -->
+              <img
+                src="https://via.placeholder.com/150/FFEFF4/FA006B?text=Exercise"
+                alt="Woman Exercising Efficiently"
+              />
+              <span class="burpi-step-number">4</span>
+            </div>
+            <h4>เสริมประสิทธิภาพ<br />การออกกำลังกาย</h4>
+            <p>
+              ช่วยให้ฝึกได้ดีขึ้น แข็งแรงขึ้น<br />และฟื้นตัวได้อย่างมีคุณภาพ
+            </p>
+          </div>
         </div>
-        <h3 class="supp-site-whyus-card-title">มีผลรับรองจากผู้เชี่ยวชาญ</h3>
-        <p class="supp-site-whyus-card-desc">ข้อมูลผ่านการรับรองจากผู้เชี่ยวชาญด้านโภชนาการสำหรับผู้หญิงโดยเฉพาะ ปลอดภัย 100%</p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- Bottom Section (Sliding Layer) -->
+  <section
+    class="burpi-reasons-section"
+    aria-label="6 Reasons Women Should Take Creatine"
+  >
+    <div class="burpi-container">
+      <header class="burpi-reasons-header burpi-fade-up">
+        <h2 class="burpi-reasons-title">6 เหตุผลที่ผู้หญิงควรทานครีเอทิน</h2>
+        <p class="burpi-reasons-subtitle">
+          งานวิจัยชี้ว่าครีเอทินช่วยสนับสนุนสุขภาพผู้หญิงได้มากกว่าการออกกำลังกาย
+          ทั้งด้านสมอง พลังงาน กล้ามเนื้อ ฮอร์โมน และกระดูก
+        </p>
+      </header>
+
+      <div class="burpi-reasons-grid">
+        <!-- Card 1: Brain -->
+        <article class="burpi-reason-card burpi-fade-up">
+          <div class="burpi-reason-icon-wrapper" aria-hidden="true">
+            <!-- Replace with Brain Icon Image -->
+            <img
+              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Brain"
+              alt=""
+            />
+          </div>
+          <h3>สนับสนุนการทำงานของสมอง</h3>
+          <p>ช่วยสนับสนุนการใช้พลังงานของสมองในบางสถานการณ์</p>
+        </article>
+
+        <!-- Card 2: Energy/Bicep -->
+        <article class="burpi-reason-card burpi-fade-up">
+          <div class="burpi-reason-icon-wrapper" aria-hidden="true">
+            <!-- Replace with Arm/Energy Icon Image -->
+            <img
+              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Arm"
+              alt=""
+            />
+          </div>
+          <h3>เพิ่มพลังงานในการออกกำลังกาย</h3>
+          <p>
+            ช่วยให้ร่างกายสร้างพลังงาน (ATP) ได้ดีขึ้นระหว่างออกกำลังกาย
+            ฟื้นตัวไวขึ้น
+          </p>
+        </article>
+
+        <!-- Card 3: Muscle -->
+        <article class="burpi-reason-card burpi-fade-up">
+          <div class="burpi-reason-icon-wrapper" aria-hidden="true">
+            <!-- Replace with Muscle Icon Image -->
+            <img
+              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Muscle"
+              alt=""
+            />
+          </div>
+          <h3>สนับสนุนมวลกล้ามเนื้อ</h3>
+          <p>ช่วยดูแลกล้ามเนื้อ เมื่อใช้ร่วมกับการออกกำลังกาย อย่างเหมาะสม</p>
+        </article>
+
+        <!-- Card 4: Female Health / Uterus -->
+        <article class="burpi-reason-card burpi-fade-up">
+          <div class="burpi-reason-icon-wrapper" aria-hidden="true">
+            <!-- Replace with Uterus/Female Health Icon Image -->
+            <img
+              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Uterus"
+              alt=""
+            />
+          </div>
+          <h3>ช่วยลดความอ่อนล้า</h3>
+          <p>เหมาะสำหรับผู้ที่ใช้พลังงานในชีวิตประจำวัน หรือออกกำลังกาย</p>
+        </article>
+
+        <!-- Card 5: Heart -->
+        <article class="burpi-reason-card burpi-fade-up">
+          <div class="burpi-reason-icon-wrapper" aria-hidden="true">
+            <!-- Replace with Heart Icon Image -->
+            <img
+              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Heart"
+              alt=""
+            />
+          </div>
+          <h3>สนับสนุนสุขภาพหัวใจ</h3>
+          <p>มีบทบาทต่อพลังงานของเซลล์ในร่างกาย</p>
+        </article>
+
+        <!-- Card 6: Gut / Overall Body -->
+        <article class="burpi-reason-card burpi-fade-up">
+          <div class="burpi-reason-icon-wrapper" aria-hidden="true">
+            <!-- Replace with Gut/Stomach Icon Image -->
+            <img
+              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Gut"
+              alt=""
+            />
+          </div>
+          <h3>ดูแลร่างกายโดยรวม</h3>
+          <p>ช่วยสนับสนุนการทำงานของร่างกายในหลายด้าน</p>
+        </article>
+      </div>
+    </div>
+  </section>
 </div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const cards = document.querySelectorAll('.supp-site-whyus-card');
-    
-    // Intersection Observer for scroll animation
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('supp-site-is-visible');
-          observer.unobserve(entry.target);
+  /* ==========================================================================
+     Animation Logic
+     ========================================================================== */
+  document.addEventListener("DOMContentLoaded", () => {
+    // 1. Dynamic Sticky Calculator (Solves Mobile "Tall Container" issues)
+    const setupDynamicSticky = () => {
+      const stickySection = document.querySelector(".burpi-how-it-works");
+      if (!stickySection) return;
+
+      let isTicking = false;
+
+      const updateStickyTop = () => {
+        const windowHeight = window.innerHeight;
+        const elementHeight = stickySection.offsetHeight; // Natural height
+
+        if (elementHeight > windowHeight) {
+          // If the element is taller than the phone screen, calculate negative top
+          // to exactly pin the BOTTOM of the element to the bottom of the screen.
+          const topVal = windowHeight - elementHeight;
+          stickySection.style.top = `${topVal}px`;
+        } else {
+          // If it fits entirely on screen (e.g. Desktop), pin normally to the top
+          stickySection.style.top = "0px";
+        }
+        isTicking = false;
+      };
+
+      const requestUpdate = () => {
+        if (!isTicking) {
+          requestAnimationFrame(updateStickyTop);
+          isTicking = true;
+        }
+      };
+
+      requestUpdate();
+      window.addEventListener("resize", requestUpdate, { passive: true });
+      window.addEventListener("scroll", requestUpdate, { passive: true }); // Accounts for iOS address bar shrinking
+
+      // Safety checks while assets load
+      let checkCount = 0;
+      const intervalId = setInterval(() => {
+        requestUpdate();
+        checkCount++;
+        if (checkCount > 10) clearInterval(intervalId); // Run checks for ~3 seconds
+      }, 300);
+    };
+
+    setupDynamicSticky();
+
+    // 2. Fade Up Intersection Observer
+    const animatedElements = document.querySelectorAll(".burpi-fade-up");
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (!prefersReducedMotion) {
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px 0px -80px 0px",
+        threshold: 0.1,
+      };
+
+      const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("burpi-is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const cards = document.querySelectorAll(".burpi-reason-card");
+      cards.forEach((card, index) => {
+        card.style.transitionDelay = `${index * 0.1}s`;
+        scrollObserver.observe(card);
+
+        card.addEventListener(
+          "mouseenter",
+          () => (card.style.transitionDelay = "0s"),
+        );
+        card.addEventListener(
+          "mouseleave",
+          () => (card.style.transitionDelay = "0s"),
+        );
+      });
+
+      animatedElements.forEach((el) => {
+        if (!el.classList.contains("burpi-reason-card")) {
+          scrollObserver.observe(el);
         }
       });
-    }, {
-      rootMargin: '0px 0px -50px 0px',
-      threshold: 0.1
-    });
+    } else {
+      animatedElements.forEach((el) => el.classList.add("burpi-is-visible"));
+    }
 
-    cards.forEach((card, index) => {
-      // Dynamic staggered delay based on the index
-      card.style.transitionDelay = `${index * 0.1}s`;
-      observer.observe(card);
+    // 3. Premium Parallax Scale/Blur Effect
+    const burpiHero = document.querySelector(".burpi-how-it-works");
+    const burpiHeroInner = document.querySelector(".burpi-how-grid");
+    const burpiReviews = document.querySelector(".burpi-reasons-section");
 
-      // Reset delay on hover so the CSS hover effects kick in instantly
-      card.addEventListener('mouseenter', () => {
-        card.style.transitionDelay = '0s';
-      });
-      
-      // Optionally re-apply a slight delay when mouse leaves to keep smoothness
-      card.addEventListener('mouseleave', () => {
-        card.style.transitionDelay = '0s';
-      });
-    });
+    if (burpiHero && burpiHeroInner && burpiReviews && !prefersReducedMotion) {
+      const updateParallax = () => {
+        const reviewsStyle = window.getComputedStyle(burpiReviews);
+        const initialOverlap =
+          Math.abs(parseInt(reviewsStyle.marginTop, 10)) || 0;
+
+        const heroRect = burpiHero.getBoundingClientRect();
+        const reviewsRect = burpiReviews.getBoundingClientRect();
+
+        const overlap = heroRect.bottom - reviewsRect.top;
+        const scrollAmt = Math.max(0, overlap - initialOverlap);
+        const maxDistance = Math.max(1, heroRect.height - initialOverlap);
+
+        let progress = scrollAmt / maxDistance;
+        progress = Math.max(0, Math.min(1, progress));
+
+        if (progress > 0) {
+          burpiHeroInner.style.transform = `scale(${1 - progress * 0.05})`;
+          burpiHeroInner.style.filter = `blur(${progress * 12}px) brightness(${1 - progress * 0.3})`;
+          burpiHeroInner.style.opacity = 1 - progress * 0.5;
+        } else {
+          burpiHeroInner.style.transform = "scale(1)";
+          burpiHeroInner.style.filter = "blur(0px) brightness(1)";
+          burpiHeroInner.style.opacity = 1;
+        }
+      };
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          window.requestAnimationFrame(updateParallax);
+        },
+        { passive: true },
+      );
+
+      updateParallax();
+    }
   });
 </script>
