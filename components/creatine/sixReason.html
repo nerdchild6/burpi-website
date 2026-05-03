@@ -95,14 +95,16 @@
 
   .burpi-diagram-header {
     text-align: center;
-    color: var(--burpi-primary);
-    font-size: 1.25rem;
+    color: var(--burpi-text-dark);
+    font-size: clamp(1.1rem, 4vw, 1.25rem); /* Slightly responsive font size */
     font-weight: 700;
     margin-bottom: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
+    line-height: 1.5;
+    /* Removed flexbox properties to allow natural text wrapping on mobile */
+  }
+
+  .burpi-text-pink {
+    color: var(--burpi-primary); /* Applied to Creatine and stars */
   }
 
   .burpi-diagram-steps {
@@ -122,11 +124,12 @@
   }
 
   .burpi-step-img-wrapper {
-    width: 100px;
-    height: 100px;
+    width: 116px;
+    height: 116px;
     border-radius: 50%;
     background-color: #ffffff;
-    box-shadow: 0 8px 24px rgba(250, 0, 107, 0.1);
+    padding: 2px; /* Creates the precise white padding from Figma */
+    box-shadow: 0 8px 24px rgba(250, 0, 107, 0.12); /* Soft shadow on the white rim */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -140,9 +143,12 @@
   }
 
   .burpi-step-img-wrapper img {
-    width: 60%;
-    height: 60%;
-    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    /* Adds the inner pink circle if you upload transparent PNGs instead of pre-made circles */
+    background-color: var(--burpi-bg-light);
   }
 
   .burpi-step-number {
@@ -152,15 +158,15 @@
     transform: translateX(-50%);
     background-color: var(--burpi-primary);
     color: #ffffff;
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.875rem;
     font-weight: 700;
-    border: 3px solid var(--burpi-bg-light);
+    border: 3px solid #ffffff; /* Seamlessly matches the white padding */
   }
 
   .burpi-step h4 {
@@ -192,7 +198,7 @@
     z-index: 2; /* Physically slides OVER the sticky section */
     background-color: var(--burpi-primary);
     padding: clamp(80px, 10vw, 120px) 20px;
-    border-radius: clamp(30px, 5vw, 48px) clamp(30px, 5vw, 48px) 0 0;
+    border-radius: 48px 48px 0 0; /* SAFARI FIX: Use exact pixels instead of clamp for 4-value shorthand */
     box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.1);
     /* Negative margin to pull it up into the sticky section's space */
     margin-top: -80px;
@@ -261,9 +267,7 @@
   }
 
   .burpi-reason-icon-wrapper img {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
+    object-fit: cover;
   }
 
   .burpi-reason-card h3 {
@@ -340,6 +344,7 @@
 
     .burpi-reasons-section {
       margin-top: -60px;
+      border-radius: 32px 32px 0 0; /* SAFARI FIX: Explicit mobile override */
     }
 
     .burpi-reasons-grid {
@@ -378,7 +383,9 @@
         style="transition-delay: 0.2s"
       >
         <div class="burpi-diagram-header">
-          <span>✦</span> กระบวนการทำงานของ Creatine <span>✦</span>
+          <span class="burpi-text-pink">✦</span> กระบวนการทำงานของ
+          <span class="burpi-text-pink">Creatine</span>
+          <span class="burpi-text-pink">✦</span>
         </div>
 
         <div class="burpi-diagram-steps">
@@ -387,7 +394,7 @@
             <div class="burpi-step-img-wrapper">
               <!-- Replace with Product Image: Scoop/Powder -->
               <img
-                src="https://via.placeholder.com/150/FFEFF4/FA006B?text=Scoop"
+                src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140255.png"
                 alt="Creatine Powder Scoop"
               />
               <span class="burpi-step-number">1</span>
@@ -403,7 +410,7 @@
             <div class="burpi-step-img-wrapper">
               <!-- Replace with Product Image: Mitochondria/ATP -->
               <img
-                src="https://via.placeholder.com/150/FFEFF4/FA006B?text=ATP"
+                src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140408.png"
                 alt="ATP Energy Generation"
               />
               <span class="burpi-step-number">2</span>
@@ -419,7 +426,7 @@
             <div class="burpi-step-img-wrapper">
               <!-- Replace with Product Image: Muscle working -->
               <img
-                src="https://via.placeholder.com/150/FFEFF4/FA006B?text=Muscle"
+                src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140454.png"
                 alt="Muscle Working Efficiently"
               />
               <span class="burpi-step-number">3</span>
@@ -435,7 +442,7 @@
             <div class="burpi-step-img-wrapper">
               <!-- Replace with Product Image: Woman exercising -->
               <img
-                src="https://via.placeholder.com/150/FFEFF4/FA006B?text=Exercise"
+                src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140604.png"
                 alt="Woman Exercising Efficiently"
               />
               <span class="burpi-step-number">4</span>
@@ -470,7 +477,7 @@
           <div class="burpi-reason-icon-wrapper" aria-hidden="true">
             <!-- Replace with Brain Icon Image -->
             <img
-              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Brain"
+              src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140649.png"
               alt=""
             />
           </div>
@@ -483,7 +490,7 @@
           <div class="burpi-reason-icon-wrapper" aria-hidden="true">
             <!-- Replace with Arm/Energy Icon Image -->
             <img
-              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Arm"
+              src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140717.png"
               alt=""
             />
           </div>
@@ -499,7 +506,7 @@
           <div class="burpi-reason-icon-wrapper" aria-hidden="true">
             <!-- Replace with Muscle Icon Image -->
             <img
-              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Muscle"
+              src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140741.png"
               alt=""
             />
           </div>
@@ -512,7 +519,7 @@
           <div class="burpi-reason-icon-wrapper" aria-hidden="true">
             <!-- Replace with Uterus/Female Health Icon Image -->
             <img
-              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Uterus"
+              src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140802.png"
               alt=""
             />
           </div>
@@ -525,7 +532,7 @@
           <div class="burpi-reason-icon-wrapper" aria-hidden="true">
             <!-- Replace with Heart Icon Image -->
             <img
-              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Heart"
+              src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140835.png"
               alt=""
             />
           </div>
@@ -538,7 +545,7 @@
           <div class="burpi-reason-icon-wrapper" aria-hidden="true">
             <!-- Replace with Gut/Stomach Icon Image -->
             <img
-              src="https://via.placeholder.com/64/F7EBE8/FA006B?text=Gut"
+              src="https://burpi.co/wp-content/uploads/2026/05/Screenshot-2026-05-03-140911.png"
               alt=""
             />
           </div>
