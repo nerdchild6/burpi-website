@@ -1,0 +1,354 @@
+<style>
+  /* Import necessary fonts */
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
+
+  /* Base Variables */
+  :root {
+    --burpi-bg-color: #ffe1e8;
+    --burpi-text-dark: #333333;
+    --burpi-text-muted: #4a4a4a;
+    --burpi-primary-pink: #ff1a62;
+    --burpi-banner-bg: #ffc9d6;
+    --burpi-banner-text: #d61556;
+    --burpi-font-main: "Fredoka", "Noto Sans Thai", sans-serif;
+  }
+
+  /* Component Scoped Styles */
+  .burpi-safety-section {
+    font-family: var(--burpi-font-main);
+    background-color: var(--burpi-bg-color);
+    padding: 3rem 1.5rem;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .burpi-safety-section *,
+  .burpi-safety-section *::before,
+  .burpi-safety-section *::after {
+    box-sizing: inherit;
+  }
+
+  .burpi-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .burpi-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  /* Text Content Layout */
+  .burpi-text-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    z-index: 2;
+  }
+
+  .burpi-heading {
+    color: var(--burpi-text-dark);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+    /* Fluid typography: min 28px, scaling up to 48px */
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    letter-spacing: -0.5px;
+  }
+
+  /* List Styles */
+  .burpi-safety-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .burpi-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .burpi-check-icon-wrapper {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background-color: var(--burpi-primary-pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px; /* Slight adjustment to align with text */
+  }
+
+  .burpi-check-icon {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .burpi-list-text {
+    color: var(--burpi-text-muted);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.5;
+    /* Fluid typography: min 16px, scaling up to 20px */
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+  }
+
+  /* Warning Banner */
+  .burpi-warning-banner {
+    background-color: var(--burpi-banner-bg);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    display: inline-block;
+    margin-top: 0.5rem;
+    align-self: flex-start; /* Align left if column layout */
+  }
+
+  .burpi-warning-text {
+    color: var(--burpi-banner-text);
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+    /* Fluid typography: min 14px, scaling up to 18px */
+    font-size: clamp(0.875rem, 1.2vw, 1.125rem);
+  }
+
+  /* Image Layout */
+  .burpi-image-content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .burpi-product-image {
+    width: 100%;
+    max-width: 600px; /* Constrain on mobile */
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.08));
+    transition: transform 0.3s ease;
+  }
+
+  .burpi-product-image:hover {
+    transform: scale(1.02);
+  }
+
+  /* Animation Classes */
+  .burpi-fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .burpi-fade-in {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .burpi-animated {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive Breakpoints */
+  @media (min-width: 992px) {
+    .burpi-safety-section {
+      padding: 5rem 2rem;
+    }
+
+    .burpi-content-wrapper {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .burpi-text-content {
+      width: 45%;
+      padding-right: 2rem;
+    }
+
+    .burpi-image-content {
+      width: 55%; /* User requested ~55-60% width */
+      justify-content: flex-end; /* Align image to the right */
+    }
+
+    .burpi-product-image {
+      max-width: 100%; /* Allow image to fill container up to natural size */
+      /* Scale up slightly to match the grandeur of the design */
+      transform: scale(1.1);
+      transform-origin: right center;
+    }
+
+    .burpi-product-image:hover {
+      transform: scale(1.12);
+    }
+  }
+
+  /* Delay utilities for sequential animation */
+  .burpi-delay-1 {
+    transition-delay: 0.1s;
+  }
+  .burpi-delay-2 {
+    transition-delay: 0.2s;
+  }
+  .burpi-delay-3 {
+    transition-delay: 0.3s;
+  }
+  .burpi-delay-4 {
+    transition-delay: 0.4s;
+  }
+</style>
+
+<section class="burpi-safety-section" aria-labelledby="burpi-safety-heading">
+  <div class="burpi-container">
+    <div class="burpi-content-wrapper">
+      <!-- Text Content Area -->
+      <div class="burpi-text-content">
+        <h2 id="burpi-safety-heading" class="burpi-heading burpi-fade-up">
+          ความปลอดภัยและข้อควรรู้
+        </h2>
+
+        <ul class="burpi-safety-list">
+          <li class="burpi-list-item burpi-fade-up burpi-delay-1">
+            <div class="burpi-check-icon-wrapper" aria-hidden="true">
+              <svg
+                class="burpi-check-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <p class="burpi-list-text">
+              Creatine เป็นอาหารเสริมที่มีงานวิจัยรองรับด้านความปลอดภัย
+            </p>
+          </li>
+          <li class="burpi-list-item burpi-fade-up burpi-delay-2">
+            <div class="burpi-check-icon-wrapper" aria-hidden="true">
+              <svg
+                class="burpi-check-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <p class="burpi-list-text">
+              การใช้ในปริมาณที่เหมาะสมถือว่าปลอดภัยสำหรับคนทั่วไป
+            </p>
+          </li>
+          <li class="burpi-list-item burpi-fade-up burpi-delay-3">
+            <div class="burpi-check-icon-wrapper" aria-hidden="true">
+              <svg
+                class="burpi-check-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <p class="burpi-list-text">
+              บางรายอาจมีอาการบวมน้ำเล็กน้อยในช่วงเริ่มต้น
+            </p>
+          </li>
+          <li class="burpi-list-item burpi-fade-up burpi-delay-4">
+            <div class="burpi-check-icon-wrapper" aria-hidden="true">
+              <svg
+                class="burpi-check-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <p class="burpi-list-text">
+              ควรเลือกผลิตภัณฑ์ที่มีมาตรฐานการผลิตที่น่าเชื่อถือ
+            </p>
+          </li>
+        </ul>
+
+        <div class="burpi-warning-banner burpi-fade-up burpi-delay-4">
+          <p class="burpi-warning-text">
+            ผลิตภัณฑ์เสริมอาหารไม่ใช่ยา ไม่มีผลในการป้องกันหรือรักษาโรค
+          </p>
+        </div>
+      </div>
+
+      <!-- Image Area -->
+      <div class="burpi-image-content burpi-fade-in">
+        <!-- REPLACE THE SRC BELOW WITH YOUR FULL COMPOSITION PNG ASSET -->
+        <!-- Ensure your PNG has a transparent background so it blends with the section's pink color -->
+        <img
+          src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-5.png"
+          alt="Burpi Creatine Pink Lemonade product tub surrounded by fresh strawberries, lemons, pink blossoms, and a splashing glass of pink lemonade"
+          class="burpi-product-image"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /**
+   * Vanilla JS for Intersection Observer (Scroll Animations)
+   * This ensures elements animate in smoothly when they enter the viewport,
+   * improving perceived performance and UI polish without heavy libraries.
+   */
+  document.addEventListener("DOMContentLoaded", () => {
+    // Check if IntersectionObserver is supported (standard in modern browsers)
+    if ("IntersectionObserver" in window) {
+      const animationObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Add the 'animated' class to trigger CSS transitions
+              entry.target.classList.add("burpi-animated");
+              // Stop observing once animated to prevent repeating
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          // Trigger animation slightly before the element fully comes into view
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.15,
+        },
+      );
+
+      // Select all elements meant to be animated
+      const animatedElements = document.querySelectorAll(
+        ".burpi-fade-up, .burpi-fade-in",
+      );
+      animatedElements.forEach((el) => animationObserver.observe(el));
+    } else {
+      // Fallback for very old browsers: just show everything immediately
+      const animatedElements = document.querySelectorAll(
+        ".burpi-fade-up, .burpi-fade-in",
+      );
+      animatedElements.forEach((el) => el.classList.add("burpi-animated"));
+    }
+  });
+</script>
