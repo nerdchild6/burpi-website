@@ -1,319 +1,387 @@
 <style>
-/* Import Prompt font for Thai typography */
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap');
+  /* * 1. TYPOGRAPHY: Advanced Dual-Font Stack 
+ * English: Inter | Thai: Noto Sans Thai
+ */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap");
 
-.supp-site-strength-section {
-    background-color: #FAFAFA;
-    padding: 120px 20px;
-    font-family: 'Prompt', sans-serif;
-    /* Removed overflow: hidden; which was clipping the outer shadow */
+  .burpi-strength-section {
+    background-color: #fafafa;
+    /* Fluid padding for responsive breathing room */
+    padding: clamp(60px, 8vw, 120px) clamp(16px, 5vw, 24px);
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
     position: relative;
-}
+    overflow: hidden; /* Prevent badge clipping on very small screens, safely contained */
+    box-sizing: border-box;
+  }
 
-.supp-site-container {
+  .burpi-strength-section *,
+  .burpi-strength-section *::before,
+  .burpi-strength-section *::after {
+    box-sizing: border-box;
+  }
+
+  .burpi-container {
     max-width: 1140px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 80px;
-}
+    gap: clamp(40px, 8vw, 80px);
+  }
 
-.supp-site-content {
+  .burpi-content {
     flex: 1;
+    min-width: 300px;
     max-width: 500px;
-}
+  }
 
-.supp-site-title {
-    font-size: 3.5rem;
+  /* Fluid Typography using clamp() for perfect scaling */
+  .burpi-title {
+    font-size: clamp(2.25rem, 4vw + 1rem, 3.5rem);
     font-weight: 700;
     line-height: 1.25;
     color: #333333;
+    margin-top: 0;
     margin-bottom: 24px;
-}
+    letter-spacing: -0.02em;
+  }
 
-.supp-site-highlight {
-    color: #FF006E; /* Bright Pink from design */
+  .burpi-highlight {
+    color: #ff006e;
     display: inline-block;
-    transition: transform 0.3s ease, text-shadow 0.3s ease;
-}
+    transition:
+      transform 0.3s ease,
+      text-shadow 0.3s ease;
+  }
 
-.supp-site-highlight:hover {
+  .burpi-highlight:hover {
     transform: scale(1.02) rotate(-1deg);
     text-shadow: 0 4px 15px rgba(255, 0, 110, 0.2);
-}
+  }
 
-.supp-site-description {
-    font-size: 1.125rem;
+  .burpi-description {
+    font-size: clamp(1rem, 1.5vw + 0.5rem, 1.125rem);
     line-height: 1.6;
-    color: #666666;
+    color: #555555;
     font-weight: 400;
-}
+    margin: 0;
+  }
 
-.supp-site-image-wrapper {
+  .burpi-image-wrapper {
     flex: 1;
     display: flex;
     justify-content: flex-end;
-}
+    margin: 0; /* Reset default figure margins */
+  }
 
-.supp-site-image-inner {
+  .burpi-image-inner {
     position: relative;
     max-width: 520px;
     width: 100%;
-}
+  }
 
-.supp-site-main-img {
+  .burpi-main-img {
     width: 100%;
     height: auto;
     border-radius: 24px !important;
     object-fit: cover;
     display: block;
-    background-color: #F0F0F0; /* Fallback background to prevent transparent PNG shadow issues */
-    /* Increased shadow opacity, spread, and y-offset so it's clearly visible */
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12) !important; 
-}
+    background-color: #f0f0f0;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12) !important;
+    aspect-ratio: 12/13; /* Prevent Cumulative Layout Shift (CLS) */
+  }
 
-/* --- Added Animation Utilities --- */
-.supp-anim {
+  /* * 2. ANIMATIONS & POLISH 
+ */
+  .burpi-anim {
     will-change: opacity, transform;
-}
-.supp-anim-fade-up {
+  }
+  .burpi-anim-fade-up {
     opacity: 0;
     transform: translateY(40px);
-    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
-}
-.supp-anim-fade-left {
+    transition:
+      opacity 1s cubic-bezier(0.25, 1, 0.5, 1),
+      transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .burpi-anim-fade-left {
     opacity: 0;
     transform: translateX(50px);
-    transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-}
-.supp-anim.supp-anim-active {
+    transition:
+      opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+      transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .burpi-anim.burpi-anim-active {
     opacity: 1;
     transform: translate(0);
-}
-.supp-delay-1 { transition-delay: 0.15s; }
-.supp-delay-2 { transition-delay: 0.3s; }
+  }
+  .burpi-delay-1 {
+    transition-delay: 0.15s;
+  }
+  .burpi-delay-2 {
+    transition-delay: 0.3s;
+  }
 
-/* Floating Effect for Image */
-@keyframes suppFloating {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-12px); }
-    100% { transform: translateY(0px); }
-}
-.supp-float {
-    animation: suppFloating 6s ease-in-out infinite;
-}
-/* --------------------------------- */
+  @keyframes burpiFloating {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  .burpi-float {
+    animation: burpiFloating 6s ease-in-out infinite;
+  }
 
-.supp-site-badge {
+  /* * 3. BADGE COMPONENT 
+ */
+  .burpi-badge {
     position: absolute;
-    bottom: -40px;
-    left: -70px;
-    background: #FFFFFF;
+    bottom: clamp(-40px, -5vw, -30px);
+    left: clamp(-40px, -5vw, -70px);
+    background: #ffffff;
     border-radius: 20px;
-    padding: 24px;
+    padding: clamp(16px, 2vw, 24px);
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08); /* Soft drop shadow */
-    width: 380px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    width: max-content; /* Let it size dynamically based on content */
+    max-width: calc(
+      100vw - 32px
+    ); /* Absolute safety bound to prevent horizontal scroll */
     z-index: 2;
-    
-    /* Using CSS Variables to combine scroll animation, hover, and centering seamlessly */
-    --supp-center-x: 0px;
-    --supp-hover-y: 0px;
-    --supp-anim-y: 40px; 
-    transform: translateX(var(--supp-center-x)) translateY(calc(var(--supp-anim-y) + var(--supp-hover-y)));
+    margin: 0;
+
+    /* Animation state setup combining scroll-in, hover, and responsive centering */
+    --burpi-center-x: 0px;
+    --burpi-hover-y: 0px;
+    --burpi-anim-y: 40px;
+    transform: translateX(var(--burpi-center-x))
+      translateY(calc(var(--burpi-anim-y) + var(--burpi-hover-y)));
     opacity: 0;
-    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
-}
+    transition:
+      opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+      transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+      box-shadow 0.3s ease;
+  }
 
-.supp-site-badge.supp-anim-active {
+  .burpi-badge.burpi-anim-active {
     opacity: 1;
-    --supp-anim-y: 0px; /* Resolves the scroll-in animation state */
-    transition-delay: 0.6s; /* Wait for image to appear first */
-}
+    --burpi-anim-y: 0px;
+    transition-delay: 0.6s;
+    /* CRITICAL FIX: Redeclare transform so the generic animation utility doesn't reset it to translate(0) */
+    transform: translateX(var(--burpi-center-x))
+      translateY(calc(var(--burpi-anim-y) + var(--burpi-hover-y)));
+  }
 
-.supp-site-badge:hover {
-    --supp-hover-y: -8px; /* Triggers the hover float state */
+  .burpi-badge:hover {
+    --burpi-hover-y: -8px;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
-}
+    /* CRITICAL FIX: Ensure hover state maintains the centering variables */
+    transform: translateX(var(--burpi-center-x))
+      translateY(calc(var(--burpi-anim-y) + var(--burpi-hover-y)));
+  }
 
-.supp-site-badge:hover .supp-site-badge-icon svg {
+  .burpi-badge:hover .burpi-badge-icon svg {
     transform: rotate(360deg) scale(1.1);
-}
+  }
 
-.supp-site-badge-icon {
+  .burpi-badge-icon {
     flex-shrink: 0;
-    width: 24px;
-    height: 24px;
+    width: clamp(20px, 3vw, 24px);
+    height: clamp(20px, 3vw, 24px);
     display: flex;
     justify-content: center;
     align-items: center;
     margin-top: 2px;
-}
+  }
 
-.supp-site-badge-icon svg {
+  .burpi-badge-icon svg {
     width: 100%;
     height: 100%;
     transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
+  }
 
-.supp-site-badge-text-wrap {
+  .burpi-badge-text-wrap {
     display: flex;
     flex-direction: column;
     gap: 4px;
-}
+    flex: 1;
+    min-width: 0; /* Allows text to wrap within a flex container instead of overflowing */
+    max-width: 250px; /* Forces text to wrap beautifully matching the desktop reference image */
+  }
 
-.supp-site-badge-title {
-    font-size: 1rem;
+  .burpi-badge-title {
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
     font-weight: 700;
     color: #222222;
     line-height: 1.2;
-}
+    white-space: normal;
+    word-wrap: break-word;
+  }
 
-.supp-site-badge-desc {
-    font-size: 0.8125rem;
+  .burpi-badge-desc {
+    font-size: clamp(0.75rem, 1.2vw, 0.8125rem);
     color: #666666;
     line-height: 1.5;
-}
+    white-space: normal;
+    word-wrap: break-word;
+  }
 
-/* Responsive Adjustments */
-@media (max-width: 1200px) {
-    .supp-site-container {
-        gap: 40px;
+  /* * 4. RESPONSIVE BREAKPOINTS (Mobile-First approach adapted for desktop-first cascade)
+ */
+  @media (max-width: 991px) {
+    .burpi-container {
+      flex-direction: column;
+      text-align: center;
     }
-    .supp-site-badge {
-        left: -40px;
-        width: 340px;
-        padding: 20px;
+    .burpi-content {
+      max-width: 100%;
     }
-}
+    .burpi-description {
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 600px;
+    }
+    .burpi-image-wrapper {
+      justify-content: center;
+      width: 100%;
+    }
+    .burpi-badge {
+      /* Standard Absolute Centering for Tablets and Mobile */
+      left: 50%;
+      right: auto;
+      --burpi-center-x: -50%;
+      width: max-content;
+      max-width: 90%; /* Safely contains it within the image edges */
+      bottom: -25px;
+      padding: 16px 20px;
+      border-radius: 16px;
+    }
+    .burpi-badge-text-wrap {
+      /* Release the tight desktop constraint so text flows better horizontally on tablets/phones */
+      max-width: none;
+    }
+    .burpi-image-inner {
+      margin-bottom: 40px; /* Provides space so the centered badge doesn't overlap text below */
+    }
+  }
 
-@media (max-width: 991px) {
-    .supp-site-strength-section {
-        padding: 80px 20px;
-        overflow-x: hidden; /* Added specifically on mobile to prevent badge horizontal scroll if needed */
+  @media (max-width: 480px) {
+    .burpi-badge {
+      padding: 14px 16px;
+      gap: 12px;
+      max-width: 95%; /* Takes advantage of slightly more space on small devices */
+      bottom: -30px;
     }
-    .supp-site-container {
-        flex-direction: column;
-        text-align: center;
-        gap: 60px;
+    .burpi-badge-icon {
+      width: 22px;
+      height: 22px;
     }
-    .supp-site-content {
-        max-width: 100%;
+    .burpi-badge-text-wrap {
+      gap: 2px;
     }
-    .supp-site-description {
-        margin: 0 auto;
-        max-width: 600px;
-    }
-    .supp-site-image-wrapper {
-        justify-content: center;
-        width: 100%;
-    }
-    .supp-site-badge {
-        left: 50%;
-        --supp-center-x: -50%; /* Replaces traditional translateX(-50%) to allow animation blending */
-        bottom: -40px;
-        width: 90%;
-        max-width: 380px;
-    }
-    .supp-site-badge:hover {
-        /* Handled safely by CSS variables now */
-    }
-    .supp-site-image-inner {
-        margin-bottom: 40px;
-    }
-}
-
-@media (max-width: 767px) {
-    .supp-site-strength-section {
-        padding: 60px 16px;
-    }
-    .supp-site-title {
-        font-size: 2.5rem;
-    }
-    .supp-site-description {
-        font-size: 1rem;
-    }
-    .supp-site-badge {
-        padding: 16px;
-        gap: 12px;
-        bottom: -50px;
-        left: 20px;
-    }
-    .supp-site-image-inner {
-        margin-bottom: 50px;
-    }
-    .supp-site-badge-icon {
-        width: 20px;
-        height: 20px;
-    }
-}
+  }
 </style>
 
-<div class="supp-site-strength-section">
-    <div class="supp-site-container">
-        
-        <!-- Text Content -->
-        <div class="supp-site-content">
-            <h2 class="supp-site-title supp-anim supp-anim-fade-up">
-                ความแข็งแกร่ง<br>
-                <span class="supp-site-highlight">แบบผู้หญิง</span>
-            </h2>
-            <p class="supp-site-description supp-anim supp-anim-fade-up supp-delay-1">
-                เราเชื่อว่าความงามที่แท้จริงเริ่มต้นจากความแข็งแกร่งภายใน burpi ถูกสร้างขึ้นเพื่อสนับสนุนผู้หญิงเอเชียให้ก้าวข้ามขีดจำกัดของตัวเองในทุกๆ วัน
-            </p>
-        </div>
-
-        <!-- Image & Badge Content -->
-        <!-- Added fade-left to wrapper, float to inner so they composite beautifully -->
-        <div class="supp-site-image-wrapper supp-anim supp-anim-fade-left supp-delay-2">
-            <div class="supp-site-image-inner supp-float">
-                <!-- Replace src with your WordPress media library link (Target dimension ~ 600x650) -->
-                <img class="supp-site-main-img" src="https://targacar.com/wp-content/uploads/hero.png" alt="Woman in pink activewear">
-                
-                <div class="supp-site-badge supp-anim">
-                    <div class="supp-site-badge-icon">
-                        <!-- Expert Approved Rosette Icon -->
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2.25L14.7 5.25H18.75V9.3L21.75 12L18.75 14.7V18.75H14.7L12 21.75L9.3 18.75H5.25V14.7L2.25 12L5.25 9.3V5.25H9.3L12 2.25Z" fill="#FF006E"/>
-                            <path d="M10.5 15L7.5 12L8.55 10.95L10.5 12.9L15.45 7.95L16.5 9L10.5 15Z" fill="white"/>
-                        </svg>
-                    </div>
-                    <div class="supp-site-badge-text-wrap">
-                        <div class="supp-site-badge-title">Expert Approved</div>
-                        <div class="supp-site-badge-desc">ข้อมูลทั้งหมดผ่านการรับรองจากผู้เชี่ยวชาญด้านโภชนาการสำหรับผู้หญิงโดยเฉพาะ</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+<!-- 
+  SEMANTIC HTML5 WRAPPER 
+  Utilizes aria-labelledby for screen readers to establish context based on the H2 title. 
+-->
+<section class="burpi-strength-section" aria-labelledby="burpi-heading">
+  <div class="burpi-container">
+    <!-- Text Content -->
+    <div class="burpi-content">
+      <h2 id="burpi-heading" class="burpi-title burpi-anim burpi-anim-fade-up">
+        ความแข็งแกร่ง<br />
+        <span class="burpi-highlight">แบบผู้หญิง</span>
+      </h2>
+      <p class="burpi-description burpi-anim burpi-anim-fade-up burpi-delay-1">
+        เรานำแนวทางโภชนาการและการออกกำลังกายที่อ้างอิงจากงานวิจัยมาใช้เพื่อสนับสนุนความแข็งแรงของร่างกายผู้หญิงอย่างเหมาะสมโดยคำนึงถึงความปลอดภัยและความแตกต่างของแต่ละบุคคล
+      </p>
     </div>
-</div>
+
+    <!-- Image & Contextual Badge (Wrapped in semantic figure/figcaption) -->
+    <figure
+      class="burpi-image-wrapper burpi-anim burpi-anim-fade-left burpi-delay-2"
+    >
+      <div class="burpi-image-inner burpi-float">
+        <!-- Replace with Product Image (Target dimension ~ 600x650) -->
+        <!-- SEO Optimized alt attribute based on the content -->
+        <img
+          class="burpi-main-img"
+          src="https://targacar.com/wp-content/uploads/hero.png"
+          alt="Burpi Dietary Supplement Product - Empowering Asian women with inner strength"
+          loading="lazy"
+          decoding="async"
+          width="600"
+          height="650"
+        />
+
+        <figcaption class="burpi-badge burpi-anim">
+          <!-- aria-hidden="true" applied to purely decorative icon -->
+          <div class="burpi-badge-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 2.25L14.7 5.25H18.75V9.3L21.75 12L18.75 14.7V18.75H14.7L12 21.75L9.3 18.75H5.25V14.7L2.25 12L5.25 9.3V5.25H9.3L12 2.25Z"
+                fill="#FF006E"
+              />
+              <path
+                d="M10.5 15L7.5 12L8.55 10.95L10.5 12.9L15.45 7.95L16.5 9L10.5 15Z"
+                fill="white"
+              />
+            </svg>
+          </div>
+          <div class="burpi-badge-text-wrap">
+            <strong class="burpi-badge-title">Expert Approved</strong>
+            <span class="burpi-badge-desc"
+              >ข้อมูลทั้งหมดผ่านการรับรองจากผู้เชี่ยวชาญด้านโภชนาการสำหรับผู้หญิงโดยเฉพาะ</span
+            >
+          </div>
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
 
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        // Setup Intersection Observer for Scroll Animations
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px 0px -50px 0px', // Trigger slightly before the element fully enters viewport
-            threshold: 0.15
-        };
+  // IIFE to strictly avoid namespace pollution in the global Elementor scope
+  (function () {
+    const initBurpiAnimations = () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px 0px -50px 0px",
+        threshold: 0.15,
+      };
 
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('supp-anim-active');
-                    observer.unobserve(entry.target); // Run animation only once
-                }
-            });
-        }, observerOptions);
-
-        // Target all elements with the animation class
-        const animatedElements = document.querySelectorAll('.supp-anim');
-        animatedElements.forEach((el) => {
-            observer.observe(el);
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("burpi-anim-active");
+            observer.unobserve(entry.target); // Fire once per element for performance
+          }
         });
-    });
+      }, observerOptions);
+
+      const animatedElements = document.querySelectorAll(".burpi-anim");
+      animatedElements.forEach((el) => {
+        observer.observe(el);
+      });
+    };
+
+    // Robust initialization handling Elementor's asynchronous loading
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initBurpiAnimations);
+    } else {
+      initBurpiAnimations();
+    }
+  })();
 </script>
