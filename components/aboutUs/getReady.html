@@ -1,0 +1,289 @@
+<!-- 
+  BURPI COMPONENT: Call To Action Section
+  Instructions: Paste this directly into your Elementor "HTML" widget.
+-->
+
+<style>
+  /* --- 1. Typography & Font Stack --- */
+  /* Importing Inter (Latin primary), Fredoka (Latin secondary), and Noto Sans Thai (Thai characters) */
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap");
+
+  /* --- 2. Base Wrapper & Layout --- */
+  .burpi-cta-wrapper {
+    /* Fluid padding for smooth scaling across devices */
+    padding: clamp(40px, 5vw, 60px) clamp(20px, 4vw, 20px)
+      clamp(60px, 10vw, 150px) clamp(20px, 4vw, 20px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f6f6f6; /* Blends with Elementor parent section */
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* --- 3. Main CTA Box --- */
+  .burpi-cta-box {
+    background: linear-gradient(90deg, #c4145b 0%, #fb608d 100%);
+    border-radius: clamp(16px, 4vw, 24px);
+    width: 100%;
+    max-width: 950px;
+    padding: clamp(40px, 8vw, 70px) clamp(24px, 5vw, 40px);
+    position: relative;
+    overflow: hidden;
+    /* Cascading Font Stack: English -> Thai */
+    font-family: "Inter", "Fredoka", "Noto Sans Thai", sans-serif;
+    text-align: center;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(196, 20, 91, 0.15);
+    box-sizing: border-box;
+    transition:
+      transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      box-shadow 0.4s ease;
+  }
+
+  .burpi-cta-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 45px rgba(196, 20, 91, 0.25);
+  }
+
+  /* --- 4. Watermark (Decorative UI) --- */
+  .burpi-cta-watermark {
+    position: absolute;
+    top: 50%;
+    right: clamp(-60px, -5vw, -30px);
+    font-size: clamp(300px, 50vw, 550px);
+    font-weight: 800;
+    color: rgba(160, 10, 60, 0.08);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    animation: burpi-float-anim 6s ease-in-out infinite;
+  }
+
+  @keyframes burpi-float-anim {
+    0% {
+      transform: translateY(-50%) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-53%) rotate(-1deg);
+    }
+    100% {
+      transform: translateY(-50%) rotate(0deg);
+    }
+  }
+
+  /* --- 5. Content Elements (Fluid Typography) --- */
+  .burpi-cta-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .burpi-cta-heading {
+    /* Fluid typography: seamlessly scales from 28px to 36px */
+    font-size: clamp(1.75rem, 3vw + 1rem, 2.25rem);
+    font-weight: 600;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.2px;
+    color: #ffffff;
+    line-height: 1.3;
+    font-family: "Inter", "Fredoka", "Noto Sans Thai", sans-serif;
+  }
+
+  .burpi-cta-subheading {
+    /* Fluid typography: seamlessly scales from 16px to 20px */
+    font-size: clamp(1rem, 2vw + 0.5rem, 1.25rem);
+    font-weight: 300;
+    margin: 0 0 clamp(30px, 5vw, 45px) 0;
+    opacity: 0.95;
+    letter-spacing: 0.3px;
+    max-width: 600px;
+    line-height: 1.2rem;
+  }
+
+  /* --- 6. Buttons & Interactions --- */
+  .burpi-cta-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .burpi-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 2vw, 16px) clamp(24px, 4vw, 40px);
+    border-radius: 50px;
+    font-size: clamp(1rem, 1.5vw + 0.5rem, 1.125rem);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    min-width: 200px;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  .burpi-btn-primary-getReady {
+    background-color: #ffffff;
+    color: #c4145b;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .burpi-btn-primary-getReady:hover,
+  .burpi-btn-primary-getReady:focus-visible {
+    background-color: #fdfdfd;
+    color: #e51d6c;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    outline: none;
+  }
+
+  .burpi-btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+  }
+
+  .burpi-btn-secondary:hover,
+  .burpi-btn-secondary:focus-visible {
+    background-color: #ffffff;
+    color: #c4145b;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    outline: none;
+  }
+
+  .burpi-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* --- 7. Scroll Animations (A11y Respectful) --- */
+  .burpi-animate .burpi-cta-heading,
+  .burpi-animate .burpi-cta-subheading,
+  .burpi-animate .burpi-cta-actions {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1),
+      transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .burpi-animate .burpi-cta-heading {
+    transition-delay: 0.1s;
+  }
+  .burpi-animate .burpi-cta-subheading {
+    transition-delay: 0.2s;
+  }
+  .burpi-animate .burpi-cta-actions {
+    transition-delay: 0.3s;
+  }
+
+  .burpi-animate.burpi-is-visible .burpi-cta-heading,
+  .burpi-animate.burpi-is-visible .burpi-cta-subheading,
+  .burpi-animate.burpi-is-visible .burpi-cta-actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Respect user's reduced motion preferences for A11y */
+  @media (prefers-reduced-motion: reduce) {
+    .burpi-animate .burpi-cta-heading,
+    .burpi-animate .burpi-cta-subheading,
+    .burpi-animate .burpi-cta-actions,
+    .burpi-cta-watermark {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .burpi-cta-box:hover {
+      transform: none !important;
+    }
+  }
+
+  /* --- 8. Specific Mobile Overrides (Fallback for Flex behaviors) --- */
+  @media (max-width: 480px) {
+    .burpi-cta-actions {
+      flex-direction: column;
+    }
+    .burpi-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<!-- Semantic HTML5 Section with Accessibility Roles -->
+<section class="burpi-cta-wrapper" aria-labelledby="burpi-cta-title">
+  <div class="burpi-cta-box burpi-animate" id="burpi-cta-box-id">
+    <!-- Decorative Watermark (Hidden from Screen Readers to boost A11y & SEO) -->
+    <div class="burpi-cta-watermark" aria-hidden="true">b</div>
+
+    <div class="burpi-cta-content">
+      <!-- Strict Heading Hierarchy -->
+      <h2 id="burpi-cta-title" class="burpi-cta-heading">
+        พร้อมที่จะเริ่ม ความเปลี่ยนแปลง ของคุณหรือยัง?
+      </h2>
+      <p class="burpi-cta-subheading">
+        เข้าร่วมเป็นส่วนหนึ่งของสาวๆ BURPI ที่มั่นใจในตัวเองในทุกๆ วัน
+      </p>
+
+      <nav class="burpi-cta-actions" aria-label="Burpi Call to Action Links">
+        <!-- Buttons with descriptive aria-labels for screen readers -->
+        <a
+          href="/products"
+          class="burpi-btn burpi-btn-primary-getReady"
+          aria-label="ดูสินค้าทั้งหมดของ Burpi"
+        >
+          ดูสินค้าทั้งหมด
+        </a>
+        <a
+          href="/contact"
+          class="burpi-btn burpi-btn-secondary"
+          aria-label="ปรึกษาผู้เชี่ยวชาญเกี่ยวกับผลิตภัณฑ์ Burpi"
+        >
+          ปรึกษาผู้เชี่ยวชาญ
+        </a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<script>
+  /**
+   * BURPI Vanilla JS: Intersection Observer for Scroll Animations
+   * Strictly namespaced to prevent conflicts.
+   */
+  document.addEventListener("DOMContentLoaded", () => {
+    const burpiObserverOptions = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.15,
+    };
+
+    const burpiCtaObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          // Add visible class to trigger CSS transitions
+          entry.target.classList.add("burpi-is-visible");
+          // Disconnect to ensure it only animates once for better performance
+          observer.unobserve(entry.target);
+        }
+      });
+    }, burpiObserverOptions);
+
+    const burpiCtaBox = document.getElementById("burpi-cta-box-id");
+    if (burpiCtaBox) {
+      burpiCtaObserver.observe(burpiCtaBox);
+    }
+  });
+</script>
