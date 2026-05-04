@@ -1,0 +1,257 @@
+<aside
+  class="burpi-disclaimer-banner"
+  aria-label="Medical Disclaimer and Product Certifications"
+>
+  <!-- CSS Styles -->
+  <style>
+    /* * 1. Font Imports 
+         * Using Inter (English) and Noto Sans Thai (Thai) for seamless typography
+         */
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap");
+
+    /* 2. Core Variables & Reset */
+    .burpi-disclaimer-banner {
+      --burpi-primary-pink: #fa0068; /* Exact hex match from design */
+      --burpi-white: #ffffff;
+      --burpi-text-color: #ffffff;
+      --burpi-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      font-family: "Inter", "Noto Sans Thai", sans-serif;
+      background-color: var(--burpi-white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      opacity: 0; /* For JS fade-in */
+      transform: translateY(10px);
+      transition:
+        opacity 0.6s ease-out,
+        transform 0.6s ease-out;
+      overflow: hidden;
+    }
+
+    .burpi-disclaimer-banner.burpi-is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3. Left Section: Pink Disclaimer Area */
+    .burpi-disclaimer-content {
+      background-color: var(--burpi-primary-pink);
+      color: var(--burpi-text-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-grow: 1;
+      padding: 18px 24px;
+      gap: 12px;
+    }
+
+    .burpi-icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .burpi-icon-wrapper svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--burpi-white);
+    }
+
+    .burpi-disclaimer-text {
+      margin: 0;
+      padding: 0;
+      /* Fluid Typography: Scales smoothly between mobile and desktop */
+      font-size: clamp(0.875rem, 1.2vw + 0.3rem, 1.125rem);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.2px;
+      text-align: left;
+    }
+
+    /* 4. Right Section: White Certifications Area */
+    .burpi-certifications {
+      background-color: var(--burpi-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .burpi-cert-item {
+      display: block;
+      width: 50px;
+      height: 50px;
+      overflow: hidden;
+      transition: var(--burpi-transition);
+    }
+
+    .burpi-cert-item:hover {
+      transform: scale(1.1) translateY(-2px);
+      filter: brightness(0.95);
+    }
+
+    .burpi-cert-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* Applying pink filter approximation for placeholder visibility */
+      /* Remove this filter if you use pre-colored SVGs or PNGs */
+    }
+
+    /* 5. Responsive Design (Mobile First principles applying downward) */
+    @media (max-width: 992px) {
+      .burpi-certifications {
+        padding: 16px 20px;
+        gap: 16px;
+      }
+      .burpi-cert-item {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .burpi-disclaimer-banner {
+        flex-direction: column;
+      }
+
+      .burpi-disclaimer-content {
+        padding: 16px 20px;
+        justify-content: flex-start;
+      }
+
+      .burpi-disclaimer-text {
+        text-align: left;
+      }
+
+      .burpi-certifications {
+        padding: 20px;
+        background-color: #fafafa;
+        border-top: 1px solid #f0f0f0;
+        justify-content: space-around;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .burpi-cert-item {
+        width: 38px;
+        height: 38px;
+      }
+    }
+  </style>
+
+  <!-- Semantic HTML Structure -->
+  <div class="burpi-disclaimer-content">
+    <!-- Alert Icon -->
+    <span class="burpi-icon-wrapper" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+    </span>
+
+    <!-- Dual-Language Disclaimer Text -->
+    <p class="burpi-disclaimer-text">
+      ข้อมูลนี้จัดทำเพื่อการให้ความรู้ ไม่ใช่คำแนะนำทางการแพทย์
+      ควรปรึกษาผู้เชี่ยวชาญก่อนตัดสินใจใช้ผลิตภัณฑ์
+    </p>
+  </div>
+
+  <div class="burpi-certifications" aria-label="Brand Quality Certifications">
+    <!-- Replace with ISO 9001:2015 Logo Asset -->
+    <div class="burpi-cert-item">
+      <img
+        src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-13.png"
+        alt="Certified ISO 9001:2015 Quality Management System"
+        class="burpi-cert-img"
+        loading="lazy"
+        width="50"
+        height="50"
+      />
+    </div>
+
+    <!-- Replace with ISO 22000 Logo Asset -->
+    <div class="burpi-cert-item">
+      <img
+        src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-12.png"
+        alt="Certified ISO 22000 Food Safety Management"
+        class="burpi-cert-img"
+        loading="lazy"
+        width="50"
+        height="50"
+      />
+    </div>
+
+    <!-- Replace with GHPs Logo Asset -->
+    <div class="burpi-cert-item">
+      <img
+        src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-9.png"
+        alt="Certified Good Hygiene Practices (GHPs)"
+        class="burpi-cert-img"
+        loading="lazy"
+        width="50"
+        height="50"
+      />
+    </div>
+
+    <!-- Replace with HACCP Logo Asset -->
+    <div class="burpi-cert-item">
+      <img
+        src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-14.png"
+        alt="Certified Hazard Analysis Critical Control Point (HACCP)"
+        class="burpi-cert-img"
+        loading="lazy"
+        width="50"
+        height="50"
+      />
+    </div>
+  </div>
+
+  <!-- Vanilla JavaScript for Performance Polish -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const burpiBanner = document.querySelector(".burpi-disclaimer-banner");
+
+      // Intersection Observer to smoothly fade in the banner when it enters the viewport
+      // This prevents CLS (Cumulative Layout Shift) and improves perceived performance
+      if ("IntersectionObserver" in window) {
+        const burpiObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("burpi-is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.1,
+          },
+        );
+
+        if (burpiBanner) {
+          burpiObserver.observe(burpiBanner);
+        }
+      } else {
+        // Fallback for older browsers
+        if (burpiBanner) {
+          burpiBanner.classList.add("burpi-is-visible");
+        }
+      }
+    });
+  </script>
+</aside>
