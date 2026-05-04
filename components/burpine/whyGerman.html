@@ -32,7 +32,7 @@
     }
 
     /* 3. Layout Grid */
-    .burpi-container {
+    .burpi-container-whyGerman {
       max-width: 1280px;
       margin: 0 auto;
       display: grid;
@@ -42,7 +42,7 @@
     }
 
     @media (min-width: 992px) {
-      .burpi-container {
+      .burpi-container-whyGerman {
         grid-template-columns: 1fr 1.1fr;
         gap: 4rem;
       }
@@ -65,14 +65,14 @@
       object-fit: cover;
       border-radius: 32px !important; /* Forced global override */
       box-shadow: 0 12px 35px rgba(236, 21, 97, 0.08);
-      transition: var(--burpi-transition);
+      transition: var(--burpi-transition) !important; /* Forced transition */
       background-color: #fff;
       display: block;
     }
 
     .burpi-img-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 45px rgba(236, 21, 97, 0.12);
+      transform: translateY(-5px) !important;
+      box-shadow: 0 18px 45px rgba(236, 21, 97, 0.12) !important;
     }
 
     /* Top Left Image */
@@ -140,12 +140,12 @@
       border-radius: 50px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
       border: 1px solid rgba(0, 0, 0, 0.02);
-      transition: var(--burpi-transition);
+      transition: var(--burpi-transition) !important; /* Forced transition */
     }
 
     .burpi-badge-germany:hover {
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+      transform: translateY(-2px) !important;
     }
 
     .burpi-flag-icon {
@@ -183,7 +183,7 @@
     }
 
     /* 6. Features List */
-    .burpi-feature-list {
+    .burpi-feature-list-whyGerman {
       list-style: none;
       padding: 0;
       margin: 0;
@@ -192,7 +192,7 @@
       gap: 1.25rem;
     }
 
-    .burpi-feature-item {
+    .burpi-feature-item-whyGerman {
       display: flex;
       align-items: flex-start;
       gap: 1rem;
@@ -220,14 +220,14 @@
       stroke-linejoin: round;
     }
 
-    .burpi-feature-content h3 {
+    .burpi-feature-content-whyGerman h3 {
       font-size: clamp(1rem, 1.5vw, 1.1rem);
       font-weight: 600;
       color: var(--burpi-text-dark);
       margin: 0 0 0.25rem 0;
     }
 
-    .burpi-feature-content p {
+    .burpi-feature-content-whyGerman p {
       font-size: clamp(0.875rem, 1.2vw, 0.95rem);
       color: var(--burpi-text-muted);
       margin: 0;
@@ -254,14 +254,14 @@
       align-items: center;
       justify-content: center;
       padding: 8px;
-      transition: var(--burpi-transition);
+      transition: var(--burpi-transition) !important; /* Forced transition */
       border: 2px solid transparent;
     }
 
     .burpi-cert-badge:hover {
-      transform: translateY(-3px) scale(1.05);
-      border-color: rgba(236, 21, 97, 0.2);
-      box-shadow: 0 8px 20px rgba(236, 21, 97, 0.12);
+      transform: translateY(-3px) scale(1.05) !important;
+      border-color: rgba(236, 21, 97, 0.2) !important;
+      box-shadow: 0 8px 20px rgba(236, 21, 97, 0.12) !important;
     }
 
     .burpi-cert-badge img {
@@ -269,9 +269,39 @@
       height: 100%;
       object-fit: contain;
     }
+
+    /* 7. Animation States (Fixes hover specificity & load states) */
+    .burpi-anim-hidden {
+      opacity: 0 !important;
+      transform: translateY(20px) !important;
+      transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+
+    .burpi-anim-visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+
+    /* Ensure hovers override the visible state transform */
+    .burpi-anim-visible.burpi-img-card:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 18px 45px rgba(236, 21, 97, 0.12) !important;
+    }
+
+    .burpi-anim-visible.burpi-badge-germany:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .burpi-anim-visible.burpi-cert-badge:hover {
+      transform: translateY(-3px) scale(1.05) !important;
+      border-color: rgba(236, 21, 97, 0.2) !important;
+      box-shadow: 0 8px 20px rgba(236, 21, 97, 0.12) !important;
+    }
   </style>
 
-  <div class="burpi-container">
+  <div class="burpi-container-whyGerman">
     <!-- Left Column: Image Collage -->
     <div class="burpi-image-collage">
       <!-- Replace src with your gym accessories image -->
@@ -319,15 +349,15 @@
         </div>
       </header>
 
-      <ul class="burpi-feature-list">
+      <ul class="burpi-feature-list-whyGerman">
         <!-- Feature 1 -->
-        <li class="burpi-feature-item">
+        <li class="burpi-feature-item-whyGerman">
           <div class="burpi-check-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <article class="burpi-feature-content">
+          <article class="burpi-feature-content-whyGerman">
             <h3>ผ่านมาตรฐานการผลิตระดับสากล</h3>
             <p>
               วัตถุดิบและกระบวนการผลิตได้รับการควบคุมตามมาตรฐานที่ยอมรับในอุตสาหกรรม
@@ -336,39 +366,39 @@
         </li>
 
         <!-- Feature 2 -->
-        <li class="burpi-feature-item">
+        <li class="burpi-feature-item-whyGerman">
           <div class="burpi-check-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <article class="burpi-feature-content">
+          <article class="burpi-feature-content-whyGerman">
             <h3>คัดเลือกวัตถุดิบอย่างพิถีพิถัน</h3>
             <p>เลือกเฉพาะวัตถุดิบคุณภาพสูง เพื่อประสิทธิภาพที่ดีที่สุด</p>
           </article>
         </li>
 
         <!-- Feature 3 -->
-        <li class="burpi-feature-item">
+        <li class="burpi-feature-item-whyGerman">
           <div class="burpi-check-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <article class="burpi-feature-content">
+          <article class="burpi-feature-content-whyGerman">
             <h3>ผลิตภายใต้มาตรฐาน GMP</h3>
             <p>ควบคุมทุกขั้นตอนการผลิตอย่างเป็นระบบ สะอาด และปลอดภัย</p>
           </article>
         </li>
 
         <!-- Feature 4 -->
-        <li class="burpi-feature-item">
+        <li class="burpi-feature-item-whyGerman">
           <div class="burpi-check-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <article class="burpi-feature-content">
+          <article class="burpi-feature-content-whyGerman">
             <h3>คงคุณภาพสม่ำเสมอในทุกครั้งที่ใช้งาน</h3>
             <p>
               ผ่านการควบคุมมาตรฐาน
@@ -378,26 +408,26 @@
         </li>
 
         <!-- Feature 5 -->
-        <li class="burpi-feature-item">
+        <li class="burpi-feature-item-whyGerman">
           <div class="burpi-check-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <article class="burpi-feature-content">
+          <article class="burpi-feature-content-whyGerman">
             <h3>ละลายน้ำได้ดี ดูดซึมได้ง่ายขึ้น</h3>
             <p>เนื้อผงละเอียด ชงง่าย ลดปัญหาการจับตัวเป็นก้อน</p>
           </article>
         </li>
 
         <!-- Feature 6 -->
-        <li class="burpi-feature-item">
+        <li class="burpi-feature-item-whyGerman">
           <div class="burpi-check-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <article class="burpi-feature-content">
+          <article class="burpi-feature-content-whyGerman">
             <h3>ลดโอกาสระคายเคืองทางเดินอาหาร</h3>
             <p>
               ครีเอทีนที่มีความบริสุทธิ์สูง มีแนวโน้มช่วยลดอาการไม่สบายท้อง เช่น
@@ -449,35 +479,54 @@
   </div>
 
   <script>
-    // Optional: Add vanilla JS intersections observer for smooth scroll reveals if needed in Elementor
-    document.addEventListener("DOMContentLoaded", () => {
-      const observerOptions = {
-        root: null,
-        rootMargin: "0px",
-        threshold: 0.1,
+    // Self-executing function to bypass Elementor's late DOMContentLoaded injection
+    (function () {
+      const initBurpiAnimations = () => {
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Switch classes instead of inline !important to preserve hover states
+              entry.target.classList.remove("burpi-anim-hidden");
+              entry.target.classList.add("burpi-anim-visible");
+
+              // Remove inline delay after animation finishes so hover is instant
+              setTimeout(() => {
+                entry.target.style.transitionDelay = "0s";
+              }, 600);
+
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        const animateElements = document.querySelectorAll(
+          ".burpi-img-card, .burpi-heading, .burpi-feature-item, .burpi-cert-badge, .burpi-badge-germany",
+        );
+
+        animateElements.forEach((el, index) => {
+          el.classList.add("burpi-anim-hidden");
+          el.style.setProperty(
+            "transition-delay",
+            `${index * 0.08}s`,
+            "important",
+          );
+          observer.observe(el);
+        });
       };
 
-      const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = "1";
-            entry.target.style.transform = "translateY(0)";
-            observer.unobserve(entry.target);
-          }
-        });
-      }, observerOptions);
-
-      // Select elements to animate
-      const animateElements = document.querySelectorAll(
-        ".burpi-feature-item, .burpi-cert-badge, .burpi-badge-germany",
-      );
-
-      animateElements.forEach((el, index) => {
-        el.style.opacity = "0";
-        el.style.transform = "translateY(15px)";
-        el.style.transition = `all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) ${index * 0.05}s`;
-        observer.observe(el);
-      });
-    });
+      // Check if DOM is already parsed (Common in Elementor HTML widgets)
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initBurpiAnimations);
+      } else {
+        // Execute immediately if DOMContentLoaded already fired
+        initBurpiAnimations();
+      }
+    })();
   </script>
 </section>
