@@ -11,6 +11,12 @@
   :root {
     --burpi-primary: #d81b60; /* Vibrant Pink/Magenta */
     --burpi-primary-hover: #c2185b;
+    --burpi-gradient-primary: linear-gradient(
+      to right,
+      #8e0045 0%,
+      #f50076 100%
+    );
+    --burpi-gradient-hover: linear-gradient(to right, #730038 0%, #d80064 100%);
     --burpi-text-dark: #1f2937;
     --burpi-text-muted: #4b5563;
     --burpi-bg-light: #fafafa;
@@ -249,7 +255,7 @@
   }
 
   .burpi-btn-primary {
-    background-color: var(--burpi-primary);
+    background: var(--burpi-gradient-primary);
     color: #ffffff;
     font-family: inherit;
     font-size: 1rem;
@@ -268,7 +274,7 @@
 
   .burpi-btn-primary:hover,
   .burpi-btn-primary:focus {
-    background-color: var(--burpi-primary-hover);
+    background: var(--burpi-gradient-hover);
     transform: translateY(-2px);
     box-shadow: 0 10px 15px -3px rgba(216, 27, 96, 0.3);
     outline: none;
@@ -277,11 +283,34 @@
   .burpi-btn-primary:active {
     transform: translateY(0);
   }
+
+  /* ========================================
+     Animation Classes
+     ======================================== */
+  @keyframes burpiFadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .burpi-animate-on-scroll {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+
+  .burpi-animate-on-scroll.burpi-is-visible {
+    animation: burpiFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
 </style>
 
 <section class="burpi-research-section" aria-labelledby="burpi-main-heading">
   <div class="burpi-container">
-    <header>
+    <header class="burpi-animate-on-scroll">
       <h2 id="burpi-main-heading" class="burpi-section-title">
         งานวิจัยที่เกี่ยวข้องและข้อมูลสนับสนุน
       </h2>
@@ -289,7 +318,7 @@
 
     <div class="burpi-research-list">
       <!-- Card 1 -->
-      <article class="burpi-research-card">
+      <article class="burpi-research-card burpi-animate-on-scroll">
         <div class="burpi-card-image">
           <!-- Replace with Product/Research Image -->
           <img
@@ -373,7 +402,7 @@
       </article>
 
       <!-- Card 2 -->
-      <article class="burpi-research-card">
+      <article class="burpi-research-card burpi-animate-on-scroll">
         <div class="burpi-card-image">
           <!-- Replace with Product/Research Image -->
           <img
@@ -457,7 +486,7 @@
       </article>
 
       <!-- Card 3 -->
-      <article class="burpi-research-card">
+      <article class="burpi-research-card burpi-animate-on-scroll">
         <div class="burpi-card-image">
           <!-- Replace with Product/Research Image -->
           <img
@@ -545,7 +574,7 @@
       </article>
 
       <!-- Card 4 -->
-      <article class="burpi-research-card">
+      <article class="burpi-research-card burpi-animate-on-scroll">
         <div class="burpi-card-image">
           <!-- Replace with Product/Research Image -->
           <img
@@ -603,7 +632,7 @@
       </article>
 
       <!-- Card 5 -->
-      <article class="burpi-research-card">
+      <article class="burpi-research-card burpi-animate-on-scroll">
         <div class="burpi-card-image">
           <!-- Replace with Product/Research Image -->
           <img
@@ -688,7 +717,7 @@
       </article>
     </div>
 
-    <div class="burpi-actions">
+    <div class="burpi-actions burpi-animate-on-scroll">
       <button
         type="button"
         id="burpi-btn-load-more"
@@ -708,6 +737,28 @@
     ========================================
   */
   document.addEventListener("DOMContentLoaded", () => {
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px 0px -50px 0px",
+      threshold: 0.1,
+    };
+
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("burpi-is-visible");
+          observer.unobserve(entry.target); // Only animate once
+        }
+      });
+    }, observerOptions);
+
+    const animatedElements = document.querySelectorAll(
+      ".burpi-animate-on-scroll",
+    );
+    animatedElements.forEach((el) => scrollObserver.observe(el));
+
+    // Load More Button Logic
     const loadMoreBtn = document.getElementById("burpi-btn-load-more");
 
     if (loadMoreBtn) {
