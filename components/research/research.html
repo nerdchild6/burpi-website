@@ -1,0 +1,731 @@
+<style>
+  /* ========================================
+    Burpi Component Styles
+    Namespace: burpi-
+    ========================================
+  */
+
+  /* Import Google Fonts: English (Inter) first, then Thai (Noto Sans Thai) */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
+
+  :root {
+    --burpi-primary: #d81b60; /* Vibrant Pink/Magenta */
+    --burpi-primary-hover: #c2185b;
+    --burpi-text-dark: #1f2937;
+    --burpi-text-muted: #4b5563;
+    --burpi-bg-light: #fafafa;
+    --burpi-card-bg: #ffffff;
+    --burpi-border-light: #fbcfe8; /* Soft pink border */
+    --burpi-border-divider: #f3f4f6;
+
+    --burpi-font-main: "Inter", "Noto Sans Thai", sans-serif;
+
+    --burpi-radius-lg: 16px;
+    --burpi-radius-full: 9999px;
+
+    --burpi-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --burpi-shadow-hover:
+      0 10px 25px -5px rgba(216, 27, 96, 0.1),
+      0 8px 10px -6px rgba(216, 27, 96, 0.05);
+
+    --burpi-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Reset & Base within namespace */
+  .burpi-research-section {
+    font-family: var(--burpi-font-main);
+    background-color: var(--burpi-bg-light);
+    padding: clamp(3rem, 6vw, 5rem) 1rem;
+    color: var(--burpi-text-dark);
+    line-height: 1.6;
+    box-sizing: border-box;
+  }
+
+  .burpi-research-section *,
+  .burpi-research-section *::before,
+  .burpi-research-section *::after {
+    box-sizing: inherit;
+  }
+
+  .burpi-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* Typography */
+  .burpi-section-title {
+    text-align: center;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--burpi-text-dark);
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  /* Card Layout */
+  .burpi-research-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .burpi-research-card {
+    background: var(--burpi-card-bg);
+    border: 1px solid var(--burpi-border-light);
+    border-radius: var(--burpi-radius-lg);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    transition: var(--burpi-transition);
+    box-shadow: var(--burpi-shadow-sm);
+  }
+
+  .burpi-research-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--burpi-shadow-hover);
+    border-color: var(--burpi-primary);
+  }
+
+  @media (min-width: 768px) {
+    .burpi-research-card {
+      grid-template-columns: 200px 1fr 200px; /* Image | Content | References */
+      gap: 2rem;
+      align-items: start;
+    }
+  }
+
+  /* Card Image */
+  .burpi-card-image {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--burpi-border-divider);
+    background: var(--burpi-bg-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .burpi-card-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 3/4;
+    transition: transform 0.5s ease;
+  }
+
+  .burpi-research-card:hover .burpi-card-image img {
+    transform: scale(1.03);
+  }
+
+  /* Card Content */
+  .burpi-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .burpi-card-title {
+    color: var(--burpi-primary);
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .burpi-card-subtitle {
+    font-weight: 600;
+    color: var(--burpi-text-dark);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .burpi-card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .burpi-card-list li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: var(--burpi-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .burpi-card-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 6px;
+    height: 6px;
+    background-color: var(--burpi-primary);
+    border-radius: 50%;
+  }
+
+  /* Card References */
+  .burpi-card-references {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--burpi-border-divider);
+  }
+
+  @media (min-width: 768px) {
+    .burpi-card-references {
+      padding-top: 0;
+      border-top: none;
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--burpi-border-divider);
+      height: 100%;
+    }
+  }
+
+  .burpi-ref-title {
+    color: var(--burpi-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .burpi-ref-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .burpi-ref-list li {
+    font-size: 0.875rem;
+  }
+
+  .burpi-ref-link {
+    color: var(--burpi-text-dark);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: var(--burpi-transition);
+  }
+
+  .burpi-ref-link:hover,
+  .burpi-ref-link:focus {
+    color: var(--burpi-primary);
+    outline: none;
+  }
+
+  .burpi-ref-icon {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--burpi-primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+
+  .burpi-ref-link:hover .burpi-ref-icon {
+    transform: translate(2px, -2px);
+  }
+
+  /* Bottom Actions */
+  .burpi-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .burpi-btn-primary {
+    background-color: var(--burpi-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.875rem 2.5rem;
+    border: none;
+    border-radius: var(--burpi-radius-full);
+    cursor: pointer;
+    transition: var(--burpi-transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 6px -1px rgba(216, 27, 96, 0.2);
+  }
+
+  .burpi-btn-primary:hover,
+  .burpi-btn-primary:focus {
+    background-color: var(--burpi-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(216, 27, 96, 0.3);
+    outline: none;
+  }
+
+  .burpi-btn-primary:active {
+    transform: translateY(0);
+  }
+</style>
+
+<section class="burpi-research-section" aria-labelledby="burpi-main-heading">
+  <div class="burpi-container">
+    <header>
+      <h2 id="burpi-main-heading" class="burpi-section-title">
+        งานวิจัยที่เกี่ยวข้องและข้อมูลสนับสนุน
+      </h2>
+    </header>
+
+    <div class="burpi-research-list">
+      <!-- Card 1 -->
+      <article class="burpi-research-card">
+        <div class="burpi-card-image">
+          <!-- Replace with Product/Research Image -->
+          <img
+            src="https://placehold.co/400x500/FCE7F3/D81B60?text=Research+Paper+1"
+            alt="งานวิจัยแบบ Randomized Controlled Trial เกี่ยวกับ Creatine และ PMS"
+            loading="lazy"
+            width="200"
+            height="266"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <h3 class="burpi-card-title">ครีเอทีนกับวันนั้นของเดือน</h3>
+          <p class="burpi-card-subtitle">
+            ทำไมช่วง PMS ถึงรู้สึกเหนื่อยกว่าปกติ
+          </p>
+          <ul class="burpi-card-list">
+            <li>
+              งานวิจัยแบบ Randomized Controlled Trial (RCT) ปี 2023 พบว่า ในช่วง
+              Luteal Phase ซึ่งเป็นช่วงก่อนมีประจำเดือน
+              ร่างกายของผู้หญิงมีแนวโน้ม ฟื้นตัวจากความเหนื่อยล้าได้ช้าลง,
+              ทนต่อความเครียดจากการออกกำลังกายได้น้อยลง,
+              ประสิทธิภาพการออกกำลังกายลดลงเมื่อเทียบกับช่วง Follicular Phase
+              นอกจากนี้ ยังมีข้อมูลทางชีววิทยาที่ระบุว่า
+            </li>
+            <li>
+              ในช่วงนี้ร่างกายมีการ สลายโปรตีน (protein breakdown)
+              สูงขึ้นตามธรรมชาติ ทำให้มีความเป็นไปได้ว่า การเสริม Creatine
+              อาจช่วยสนับสนุนพลังงาน และช่วยรักษามวลกล้ามเนื้อในช่วงนี้
+            </li>
+          </ul>
+        </div>
+        <div class="burpi-card-references">
+          <h4 class="burpi-ref-title">แหล่งอ้างอิง</h4>
+          <ul class="burpi-ref-list">
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read Nutrients Journal article on MDPI in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Nutrients Journal<br />(MDPI, 2023)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read PubMed Central article on NIH in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                PubMed Central<br />(NIH)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="burpi-research-card">
+        <div class="burpi-card-image">
+          <!-- Replace with Product/Research Image -->
+          <img
+            src="https://placehold.co/400x500/FCE7F3/D81B60?text=Research+Paper+2"
+            alt="งานวิจัยในวารสาร Scientific Reports เกี่ยวกับสมองและพลังงาน"
+            loading="lazy"
+            width="200"
+            height="266"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <h3 class="burpi-card-title">ครีเอทีนกับความเหนื่อยล้าทางสมอง</h3>
+          <p class="burpi-card-subtitle">
+            นอนน้อย งานเยอะ สมองล้าเกี่ยวกับพลังงานหรือไม่
+          </p>
+          <ul class="burpi-card-list">
+            <li>
+              งานวิจัยในวารสาร Scientific Reports (2024) พบว่า Creatine
+              มีบทบาทสำคัญในระบบพลังงานของสมอง โดยเฉพาะในรูปของ Phosphocreatine
+              ซึ่งช่วยรักษาระดับ ATP ในสถานการณ์ที่สมองต้องทำงานหนัก เช่น
+              การอดนอน, ความเครียดสะสม, การใช้สมองต่อเนื่อง
+            </li>
+            <li>
+              การเสริม Creatine อาจมีความเกี่ยวข้องกับ
+              การลดความเหนื่อยล้าทางจิตใจ, การเพิ่มความเร็วในการตอบสนอง,
+              ช่วยสนับสนุนความจำระยะสั้น นอกจากนี้ งานวิจัยก่อนหน้ายังพบว่า
+              หลังการอดนอน 24 ชั่วโมง Creatine อาจมีผลต่อการทำงานของสมองส่วน
+              Prefrontal Cortex ซึ่งเกี่ยวข้องกับการตัดสินใจและสมาธิ
+            </li>
+          </ul>
+        </div>
+        <div class="burpi-card-references">
+          <h4 class="burpi-ref-title">แหล่งอ้างอิง</h4>
+          <ul class="burpi-ref-list">
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read Scientific Reports article on Nature in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Scientific Reports<br />(Nature, 2024)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read PubMed article on NIH in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                PubMed (NIH)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="burpi-research-card">
+        <div class="burpi-card-image">
+          <!-- Replace with Product/Research Image -->
+          <img
+            src="https://placehold.co/400x500/FCE7F3/D81B60?text=Research+Paper+3"
+            alt="การวิเคราะห์ข้อมูลจากโครงการ NHANES เกี่ยวกับสุขภาพสืบพันธุ์"
+            loading="lazy"
+            width="200"
+            height="266"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <h3 class="burpi-card-title">
+            สุขภาพสืบพันธุ์ (Pre-conception Health)
+          </h3>
+          <p class="burpi-card-subtitle">
+            การดูแลร่างกายก่อนการตั้งครรภ์ สำคัญกว่าที่คิด
+          </p>
+          <ul class="burpi-card-list">
+            <li>
+              การวิเคราะห์ข้อมูลจากโครงการ NHANES พบว่า
+              ผู้หญิงที่ได้รับครีเอทีนจากอาหารในระดับที่เพียงพอมีแนวโน้มด้านสุขภาพโดยรวมที่ดีขึ้นในบางด้าน
+              รวมถึงความสมดุลของระบบที่เกี่ยวข้องกับฮอร์โมน อย่างไรก็ตาม
+              ประเด็นนี้ยังอยู่ในระยะของการศึกษาเพิ่มเติม
+              และกำลังได้รับความสนใจเพิ่มขึ้นในด้าน Pre-conception Health
+              (สุขภาพก่อนตั้งครรภ์)
+            </li>
+            <li>
+              สุขภาพสืบพันธุ์เริ่มต้นตั้งแต่ช่วงก่อนการตั้งครรภ์
+              (Pre-conception) ซึ่งร่างกายต้องมีความพร้อมทั้งด้านฮอร์โมน พลังงาน
+              และการทำงานของเซลล์ งานวิจัยด้านโภชนาการชี้ว่า
+              "ความสมดุลของสารอาหาร"
+              มีบทบาทสำคัญต่อสุขภาพผู้หญิงในระยะยาวและการทำงานของร่างกายในภาพรวม
+            </li>
+          </ul>
+        </div>
+        <div class="burpi-card-references">
+          <h4 class="burpi-ref-title">แหล่งอ้างอิง</h4>
+          <ul class="burpi-ref-list">
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read PubMed Central article on NIH in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                PubMed Central<br />(NIH)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read Nutrients Journal article on MDPI in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Nutrients Journal<br />(MDPI)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="burpi-research-card">
+        <div class="burpi-card-image">
+          <!-- Replace with Product/Research Image -->
+          <img
+            src="https://placehold.co/400x500/FCE7F3/D81B60?text=Research+Paper+4"
+            alt="งานวิจัยคุณภาพการนอนและการฟื้นตัวของร่างกาย"
+            loading="lazy"
+            width="200"
+            height="266"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <h3 class="burpi-card-title">ครีเอทีนกับคุณภาพการนอน</h3>
+          <p class="burpi-card-subtitle">
+            ออกกำลังกายแล้วนอนหลับยาก ร่างกายฟื้นตัวอย่างไร
+          </p>
+          <ul class="burpi-card-list">
+            <li>
+              คุณภาพการนอนเป็นปัจจัยสำคัญของการฟื้นตัวของร่างกาย
+              โดยเฉพาะในผู้ที่ออกกำลังกายเป็นประจำ งานวิจัยปี 2024
+              พบว่าในบางกลุ่มตัวอย่าง Creatine อาจมีความสัมพันธ์กับ
+              การเพิ่มระยะเวลาการนอนหลับ, การลดความเหนื่อยล้าหลังออกกำลังกาย
+              แม้ว่าผลลัพธ์จะยังอยู่ในระยะของการศึกษาเพิ่มเติม
+              แต่กลไกที่เกี่ยวข้องกับพลังงานระดับเซลล์
+              อาจเป็นหนึ่งในปัจจัยสำคัญที่เชื่อมโยงกับการนอน
+            </li>
+          </ul>
+        </div>
+        <div class="burpi-card-references">
+          <h4 class="burpi-ref-title">แหล่งอ้างอิง</h4>
+          <ul class="burpi-ref-list">
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read Nutrients Journal article on MDPI in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Nutrients Journal<br />(MDPI, 2024)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="burpi-research-card">
+        <div class="burpi-card-image">
+          <!-- Replace with Product/Research Image -->
+          <img
+            src="https://placehold.co/400x500/FCE7F3/D81B60?text=Research+Paper+5"
+            alt="งานวิจัยเรื่องครีเอทีนกับการเปลี่ยนแปลงของน้ำในร่างกาย"
+            loading="lazy"
+            width="200"
+            height="266"
+          />
+        </div>
+        <div class="burpi-card-content">
+          <h3 class="burpi-card-title">
+            ครีเอทีนกับการเปลี่ยนแปลงของน้ำในร่างกาย
+          </h3>
+          <p class="burpi-card-subtitle">
+            การเปลี่ยนแปลงของน้ำในร่างกายเกิดจากอะไร
+          </p>
+          <ul class="burpi-card-list">
+            <li>
+              หนึ่งในความกังวลที่พบบ่อยคือ ครีเอทีนอาจทำให้เกิดการกักเก็บน้ำ
+              (water retention) อย่างไรก็ตาม งานวิจัย RCT ปี 2023 พบว่า
+              การเปลี่ยนแปลงของน้ำในร่างกาย ไม่ได้ขึ้นอยู่กับ Creatine
+              เพียงอย่างเดียว แต่เกี่ยวข้องกับหลายปัจจัย เช่น ช่วงของรอบเดือน,
+              ระดับฮอร์โมน, การใช้ยาคุมกำเนิด ซึ่งแสดงให้เห็นว่า
+              ผลลัพธ์ที่เกิดขึ้นในผู้หญิงมีความซับซ้อนมากกว่าที่เคยเข้าใจ
+            </li>
+            <li>
+              Creatine
+              อาจช่วยในการเพิ่มมวลกล้ามเนื้อไร้ไขมันและความแข็งแรงโดยที่ไม่ทำให้น้ำหนักเพิ่มขึ้น
+            </li>
+          </ul>
+        </div>
+        <div class="burpi-card-references">
+          <h4 class="burpi-ref-title">แหล่งอ้างอิง</h4>
+          <ul class="burpi-ref-list">
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read Nutrients Journal article on MDPI in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Nutrients Journal<br />(MDPI, 2023)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="burpi-ref-link"
+                aria-label="Read PubMed Central article on NIH in a new tab"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                PubMed Central<br />(NIH)
+                <svg
+                  class="burpi-ref-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                  ></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="burpi-actions">
+      <button
+        type="button"
+        id="burpi-btn-load-more"
+        class="burpi-btn-primary"
+        aria-label="อ่านข้อมูลและงานวิจัยเพิ่มเติม"
+      >
+        อ่านเพิ่มเติม
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ========================================
+    Burpi Component Scripts
+    Namespace: burpi-
+    ========================================
+  */
+  document.addEventListener("DOMContentLoaded", () => {
+    const loadMoreBtn = document.getElementById("burpi-btn-load-more");
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", function (e) {
+        // Prevent default behavior if needed, add interaction logic here.
+        // Currently sets a simple ripple/feedback effect.
+        const originalText = this.innerText;
+        this.innerText = "กำลังโหลด...";
+        this.style.opacity = "0.8";
+
+        // Simulate an API call or loading state for Elementor integration
+        setTimeout(() => {
+          this.innerText = originalText;
+          this.style.opacity = "1";
+          // console.log('[Burpi] Load more clicked.');
+          // Add your custom Elementor logic/popup triggers here
+        }, 800);
+      });
+    }
+  });
+</script>
