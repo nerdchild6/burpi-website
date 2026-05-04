@@ -1,410 +1,598 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQ Section</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+<style>
+  /* * 1. Dual-Font Typography Setup
+   * Inter (English) loads first, falling back to Noto Sans Thai for Thai characters.
+   */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
 
-        /* * Prefix: supp-site-
-         * Resetting box-sizing specifically for this component 
-         */
-        .supp-site-faq-section {
-            font-family: 'Prompt', sans-serif;
-            background-color: #f7f7f7;
-            padding: 80px 20px;
-            display: flex;
-            justify-content: center;
-            box-sizing: border-box;
-            width: 100%;
-            overflow: hidden; /* Prevents scrollbar issues during animation */
+  /* * 2. Component Scoped Reset & Variables
+   * Strictly using burpi- prefix to prevent WordPress/Elementor theme bleed.
+   */
+  .burpi-faq-section {
+    --burpi-color-primary: #ff007f;
+    --burpi-color-primary-light: rgba(255, 0, 127, 0.08);
+    --burpi-color-primary-hover: rgba(255, 0, 127, 0.15);
+    --burpi-color-bg: #f8f9fa;
+    --burpi-color-card: #ffffff;
+    --burpi-color-text-main: #111827;
+    --burpi-color-text-muted: #4b5563;
+    --burpi-color-border: #e5e7eb;
+
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
+    background-color: var(--burpi-color-bg);
+    /* Fluid padding: scales between mobile and desktop */
+    padding: clamp(3rem, 6vw, 6rem) clamp(1rem, 4vw, 2rem);
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .burpi-faq-section *,
+  .burpi-faq-section *::before,
+  .burpi-faq-section *::after {
+    box-sizing: border-box;
+  }
+
+  .burpi-faq-container {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* * 3. Fluid Typography & Semantic Layout
+   */
+  .burpi-faq-title {
+    text-align: center;
+    /* Fluid typography: 28px on mobile, scales to 40px on desktop */
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--burpi-color-text-main);
+    margin-top: 0;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-family: "Inter", "Noto Sans Thai", sans-serif !important;
+  }
+
+  .burpi-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .burpi-faq-item {
+    background-color: var(--burpi-color-card) !important;
+    border-radius: 24px;
+    border: 2px solid transparent;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Interactive States */
+  .burpi-faq-item.burpi-is-visible:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    z-index: 2;
+  }
+
+  .burpi-faq-item.burpi-active {
+    border-color: var(--burpi-color-primary);
+    box-shadow: 0 8px 25px var(--burpi-color-primary-light);
+  }
+
+  .burpi-faq-item.burpi-active.burpi-is-visible:hover {
+    box-shadow: 0 14px 35px var(--burpi-color-primary-hover);
+  }
+
+  /* * 4. Overriding Elementor Button Styles completely 
+   */
+  .burpi-faq-section .burpi-faq-header {
+    padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.5rem, 4vw, 2.5rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    width: 100%;
+    text-align: left;
+    transition: background-color 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: none !important;
+  }
+
+  .burpi-faq-header:focus-visible {
+    outline: 2px solid var(--burpi-color-primary) !important;
+    outline-offset: -2px;
+    border-radius: 24px;
+  }
+
+  .burpi-faq-item:not(.burpi-active) .burpi-faq-header:hover {
+    background-color: #fcfcfc !important;
+  }
+
+  .burpi-faq-question {
+    /* Fluid question size */
+    font-size: clamp(1.125rem, 2vw, 1.25rem);
+    font-weight: 600;
+    color: var(--burpi-color-text-main);
+    margin: 0;
+    transition: color 0.3s ease;
+    padding-right: 1rem;
+    font-family: "Inter", "Noto Sans Thai", sans-serif !important;
+  }
+
+  .burpi-faq-item.burpi-active .burpi-faq-question {
+    color: var(--burpi-color-primary);
+  }
+
+  /* SVG Icon Animations */
+  .burpi-faq-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+    background-color: #f3f4f6;
+    border-radius: 50%;
+  }
+
+  .burpi-faq-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--burpi-color-text-muted);
+    stroke-width: 2.5;
+    transition: stroke 0.3s ease;
+  }
+
+  .burpi-faq-item.burpi-active .burpi-faq-icon {
+    transform: rotate(180deg);
+    background-color: var(--burpi-color-primary-light);
+  }
+
+  .burpi-faq-item.burpi-active .burpi-faq-icon svg {
+    stroke: var(--burpi-color-primary);
+  }
+
+  /* Accordion Body & Animation */
+  .burpi-faq-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    visibility: hidden; /* A11y: Hide from screen readers when collapsed */
+  }
+
+  .burpi-faq-item.burpi-active .burpi-faq-body {
+    visibility: visible;
+  }
+
+  .burpi-faq-answer {
+    padding: 0 clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2rem)
+      clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(0.9375rem, 1.5vw, 1rem);
+    font-weight: 400;
+    color: var(--burpi-color-text-muted);
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease;
+  }
+
+  .burpi-faq-item.burpi-active .burpi-faq-answer {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+  }
+
+  .burpi-faq-answer strong {
+    font-weight: 600;
+    color: var(--burpi-color-text-main);
+  }
+
+  /* * 5. Scroll Reveal Animations 
+   */
+  .burpi-animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .burpi-is-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+</style>
+
+<!-- SEO Optimization: JSON-LD Schema for FAQPage -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Creatine คืออะไร?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Creatine เป็นสารที่ร่างกายสามารถสร้างได้เองตามธรรมชาติ
+              และพบได้ในอาหารบางชนิด เช่น เนื้อสัตว์
+              มีบทบาทสำคัญในการช่วยสร้างพลังงานระดับเซลล์ (ATP)
+              ซึ่งใช้ในกิจกรรมที่ต้องออกแรง เช่น การออกกำลังกาย การเคลื่อนไหว
+              และการทำงานของกล้ามเนื้อ งานวิจัยระบุว่า การเสริม Creatine
+              อาจช่วยสนับสนุนสมรรถภาพการออกกำลังกาย
+              โดยเฉพาะในกิจกรรมที่ใช้แรงระยะสั้น เช่น เวทเทรนนิ่ง หรือคาร์ดิโอ"
         }
-
-        .supp-site-faq-section *,
-        .supp-site-faq-section *::before,
-        .supp-site-faq-section *::after {
-            box-sizing: border-box;
+      },
+      {
+        "@type": "Question",
+        "name": "ผู้หญิงกินแล้วบวมไหม?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "การบวม ที่หลายคนกังวล มักเป็นความเข้าใจที่คลาดเคลื่อน Creatine
+              อาจทำให้น้ำถูกดึงเข้าสู่ เซลล์กล้ามเนื้อ (intracellular water)
+              ซึ่งเป็นส่วนหนึ่งของกลไกการทำงานตามธรรมชาติของร่างกาย
+              จากงานวิจัยพบว่า การเปลี่ยนแปลงของน้ำในร่างกาย ขึ้นอยู่กับหลายปัจจัย
+              เช่น ฮอร์โมน รอบเดือน และรูปแบบการใช้ชีวิต ไม่ใช่ผลจาก Creatine
+              เพียงอย่างเดียว และไม่ได้หมายถึงการสะสมไขมัน"
         }
-
-        .supp-site-faq-container {
-            width: 100%;
-            max-width: 860px;
+      },
+      {
+        "@type": "Question",
+        "name": "Burpine™ ช่วยอะไร?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Burpine™ พัฒนาสูตรโดยมี Creatine Monohydrate เป็นส่วนประกอบหลัก
+              ร่วมกับสารสกัดที่คัดเลือกมา
+              เพื่อให้เหมาะกับการใช้ในชีวิตประจำวันของผู้หญิงโดยเฉพาะ
+              แนวคิดของสูตรมุ่งเน้นการดูแลร่างกายในภาพรวม ทั้งด้านพลังงาน
+              การออกกำลังกาย การฟื้นตัว และความสมดุลของร่างกาย
+              พร้อมทั้งสนับสนุนสุขภาพผิวและการทำงานของร่างกายในระดับเซลล์
+              จึงเหมาะสำหรับผู้หญิงที่ต้องการดูแลตัวเองในชีวิตประจำวัน
+              ทั้งความแข็งแรง ความสดชื่น
+              และภาพลักษณ์ที่ดูสุขภาพดีจากภายในสู่ภายนอก"
         }
-
-        /* Initial state for scroll/load animations */
-        .supp-site-animate-on-scroll {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
-                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                        border-color 0.4s ease;
+      },
+      {
+        "@type": "Question",
+        "name": "ควรกินตอนไหน?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "สามารถรับประทานได้ทุกเวลาที่สะดวก
+              โดยแนวทางทั่วไปแนะนำให้รับประทานร่วมกับมื้ออาหาร
+              หรือหลังการออกกำลังกาย เพื่อสนับสนุนการฟื้นตัวของกล้ามเนื้อ
+              สิ่งสำคัญคือความสม่ำเสมอในการรับประทาน"
         }
-
-        /* Visible state triggered by JS */
-        .supp-site-is-visible {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
+      },
+      {
+        "@type": "Question",
+        "name": "ต้องกินทุกวันไหม?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "การรับประทาน Creatine อย่างต่อเนื่องมีส่วนช่วยให้ระดับในร่างกายคงที่
+              ซึ่งเป็นแนวทางที่ใช้ในงานวิจัยส่วนใหญ่
+              สามารถรับประทานในปริมาณที่เหมาะสมได้ทุกวัน
+              รวมถึงในวันที่ไม่ได้ออกกำลังกาย เพื่อให้ร่างกายได้รับอย่างสม่ำเสมอ"
         }
-
-        .supp-site-faq-title {
-            text-align: center;
-            font-size: 36px;
-            font-weight: 700;
-            color: #000000;
-            margin-top: 0;
-            margin-bottom: 48px;
-            line-height: 1.2;
-        }
-
-        .supp-site-faq-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        /* * FIX FOR BACKGROUND COLOR:
-         * Apply the white background to the parent container (.supp-site-faq-item)
-         * instead of the button. This prevents theme button styles from overriding it.
-         */
-        .supp-site-faq-item {
-            background-color: #ffffff !important;
-            border-radius: 28px;
-            border: 2px solid transparent;
-            overflow: hidden;
-            /* Optional: subtle shadow to detach from grey background */
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Hover animation effect */
-        .supp-site-faq-item.supp-site-is-visible:hover {
-            transform: translateY(-4px) !important;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-            z-index: 2;
-        }
-
-        .supp-site-faq-item.supp-site-active {
-            border-color: #ff007f;
-            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.08);
-        }
-
-        .supp-site-faq-item.supp-site-active.supp-site-is-visible:hover {
-            box-shadow: 0 14px 35px rgba(255, 0, 127, 0.15);
-        }
-
-        .supp-site-faq-section .supp-site-faq-header {
-            padding: 28px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            user-select: none;
-            /* Aggressively override Elementor/Theme button backgrounds */
-            background: #ffffff !important; 
-            background-color: #ffffff !important;
-            background-image: none !important;
-            border: none !important;
-            outline: none !important;
-            width: 100%;
-            text-align: left;
-            transition: all 0.3s ease;
-            appearance: none;
-            -webkit-appearance: none;
-            box-shadow: none !important;
-        }
-
-        /* Subtle hover effect for inactive items */
-        .supp-site-faq-item:not(.supp-site-active) .supp-site-faq-header:hover {
-            background: #fafafa !important;
-            background-color: #fafafa !important;
-        }
-
-        .supp-site-faq-question {
-            font-size: 20px;
-            font-weight: 600;
-            color: #222222;
-            margin: 0;
-            transition: color 0.3s ease;
-        }
-
-        .supp-site-faq-item.supp-site-active .supp-site-faq-question {
-            color: #ff007f;
-        }
-
-        .supp-site-faq-icon {
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            flex-shrink: 0;
-            margin-left: 20px;
-        }
-        
-        .supp-site-faq-icon svg {
-            width: 18px;
-            height: 18px;
-            stroke: #666666;
-            stroke-width: 2.5;
-            transition: stroke 0.3s ease;
-        }
-
-        .supp-site-faq-item.supp-site-active .supp-site-faq-icon {
-            transform: rotate(180deg);
-        }
-
-        .supp-site-faq-item.supp-site-active .supp-site-faq-icon svg {
-            stroke: #ff007f;
-        }
-
-        .supp-site-faq-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .supp-site-faq-answer {
-            padding: 0 40px 32px 40px;
-            font-size: 16px;
-            font-weight: 400;
-            color: #555555;
-            line-height: 1.7;
-            margin: 0;
-            opacity: 0;
-            transform: translateY(-10px);
-            transition: opacity 0.4s ease, transform 0.4s ease;
-            transition-delay: 0s;
-        }
-
-        /* Animate answer text in when body expands */
-        .supp-site-faq-item.supp-site-active .supp-site-faq-answer {
-            opacity: 1;
-            transform: translateY(0);
-            transition-delay: 0.1s;
-        }
-        
-        .supp-site-faq-answer strong {
-            font-weight: 600;
-            color: #333333;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .supp-site-faq-section {
-                padding: 60px 16px;
-            }
-            .supp-site-faq-title {
-                font-size: 28px;
-                margin-bottom: 32px;
-            }
-            .supp-site-faq-header {
-                padding: 24px 24px;
-            }
-            .supp-site-faq-answer {
-                padding: 0 24px 24px 24px;
-                font-size: 15px;
-            }
-            .supp-site-faq-question {
-                font-size: 18px;
-            }
-            .supp-site-faq-item {
-                border-radius: 20px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-<div class="supp-site-faq-section">
-    <div class="supp-site-faq-container">
-        <h2 class="supp-site-faq-title supp-site-animate-on-scroll">Q&A คำถามที่พบบ่อย</h2>
-        
-        <div class="supp-site-faq-list">
-            
-            <!-- FAQ Item 1 -->
-            <div class="supp-site-faq-item supp-site-animate-on-scroll">
-                <button class="supp-site-faq-header" aria-expanded="false">
-                    <h3 class="supp-site-faq-question">Creatine คืออะไร?</h3>
-                    <div class="supp-site-faq-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </div>
-                </button>
-                <div class="supp-site-faq-body">
-                    <div class="supp-site-faq-answer">
-                        ครีเอทีน (Creatine) คือกรดอะมิโนชนิดหนึ่งที่ร่างกายสร้างขึ้นเองได้บางส่วน และได้รับจากอาหาร พบมากในเนื้อสัตว์และปลา ช่วยเพิ่มประสิทธิภาพในการออกกำลังกายและสร้างกล้ามเนื้อ
-                    </div>
-                </div>
-            </div>
-
-            <!-- FAQ Item 2 -->
-            <div class="supp-site-faq-item supp-site-animate-on-scroll">
-                <button class="supp-site-faq-header" aria-expanded="false">
-                    <h3 class="supp-site-faq-question">ผู้หญิงกินแล้วบวมไหม?</h3>
-                    <div class="supp-site-faq-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </div>
-                </button>
-                <div class="supp-site-faq-body">
-                    <div class="supp-site-faq-answer">
-                        ไม่บวมค่ะ อาการบวมน้ำมักเกิดจากการกักเก็บน้ำในกล้ามเนื้อ (Intracellular Water) ซึ่งทำให้กล้ามเนื้อดูเต็มและเฟิร์มขึ้น ไม่ใช่อาการบวมน้ำใต้ชั้นผิวหนังที่ทำให้ดูอ้วนขึ้นแต่อย่างใด
-                    </div>
-                </div>
-            </div>
-
-            <!-- FAQ Item 3 (Active by default based on design) -->
-            <div class="supp-site-faq-item supp-site-active supp-site-animate-on-scroll">
-                <button class="supp-site-faq-header" aria-expanded="true">
-                    <h3 class="supp-site-faq-question">Burpine™ ช่วยอะไร?</h3>
-                    <div class="supp-site-faq-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </div>
-                </button>
-                <div class="supp-site-faq-body">
-                    <div class="supp-site-faq-answer">
-                        Burpine™ ไม่ได้มีแค่ Creatine บริสุทธิ์ แต่เราออกแบบสูตรมาเพื่อผู้หญิงโดยเฉพาะ ด้วยส่วนผสมที่ช่วยดูแลผิวพรรณและปรับสมดุลฮอร์โมน ให้คุณแข็งแรงจากภายในและเปล่งประกายสู่ภายนอก (Radiant Health)
-                    </div>
-                </div>
-            </div>
-
-            <!-- FAQ Item 4 -->
-            <div class="supp-site-faq-item supp-site-animate-on-scroll">
-                <button class="supp-site-faq-header" aria-expanded="false">
-                    <h3 class="supp-site-faq-question">ควรกินตอนไหน?</h3>
-                    <div class="supp-site-faq-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </div>
-                </button>
-                <div class="supp-site-faq-body">
-                    <div class="supp-site-faq-answer">
-                        สามารถทานเวลาไหนก็ได้ที่สะดวก แนะนำให้ทานพร้อมมื้ออาหารหรือหลังออกกำลังกาย เพื่อการดูดซึมที่ดีที่สุด และควรทานเวลาเดิมเป็นประจำทุกวัน
-                    </div>
-                </div>
-            </div>
-
-            <!-- FAQ Item 5 -->
-            <div class="supp-site-faq-item supp-site-animate-on-scroll">
-                <button class="supp-site-faq-header" aria-expanded="false">
-                    <h3 class="supp-site-faq-question">ต้องกินทุกวันไหม?</h3>
-                    <div class="supp-site-faq-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </div>
-                </button>
-                <div class="supp-site-faq-body">
-                    <div class="supp-site-faq-answer">
-                        แนะนำให้ทานต่อเนื่องทุกวัน เพื่อรักษาระดับ Creatine ในกล้ามเนื้อให้คงที่ แม้ในวันที่ไม่ได้ออกกำลังกายก็ตาม
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const faqSection = document.querySelector('.supp-site-faq-section');
-        if (!faqSection) return;
-        
-        const faqItems = faqSection.querySelectorAll('.supp-site-faq-item');
-
-        // Accordion Logic
-        faqItems.forEach(item => {
-            const header = item.querySelector('.supp-site-faq-header');
-            const body = item.querySelector('.supp-site-faq-body');
-
-            // Initialize correct max-height for pre-active item on load
-            if (item.classList.contains('supp-site-active')) {
-                setTimeout(() => {
-                    body.style.maxHeight = body.scrollHeight + 'px';
-                }, 50);
-            }
-
-            header.addEventListener('click', () => {
-                const isActive = item.classList.contains('supp-site-active');
-
-                // Close all other open items
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item && otherItem.classList.contains('supp-site-active')) {
-                        otherItem.classList.remove('supp-site-active');
-                        otherItem.querySelector('.supp-site-faq-body').style.maxHeight = '0px';
-                        otherItem.querySelector('.supp-site-faq-header').setAttribute('aria-expanded', 'false');
-                    }
-                });
-
-                // Toggle current item
-                if (!isActive) {
-                    item.classList.add('supp-site-active');
-                    body.style.maxHeight = body.scrollHeight + 'px';
-                    header.setAttribute('aria-expanded', 'true');
-                } else {
-                    item.classList.remove('supp-site-active');
-                    body.style.maxHeight = '0px';
-                    header.setAttribute('aria-expanded', 'false');
-                }
-            });
-        });
-        
-        // Recalculate heights on window resize
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                faqItems.forEach(item => {
-                    if (item.classList.contains('supp-site-active')) {
-                        const body = item.querySelector('.supp-site-faq-body');
-                        body.style.maxHeight = 'none'; // Temporarily clear to recalculate
-                        const newHeight = body.scrollHeight; 
-                        body.style.maxHeight = newHeight + 'px';
-                    }
-                });
-            }, 150);
-        });
-
-        // DOM Load & Scroll Animation Logic (Intersection Observer)
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px 0px -50px 0px',
-            threshold: 0.1
-        };
-
-        const scrollObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('supp-site-is-visible');
-                    
-                    // Remove the inline transition-delay after animation finishes 
-                    // so the hover effect doesn't get delayed
-                    setTimeout(() => {
-                        entry.target.style.transitionDelay = '0s';
-                    }, 1000); 
-
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        const animatedElements = document.querySelectorAll('.supp-site-animate-on-scroll');
-        animatedElements.forEach((el, index) => {
-            // Apply a staggered delay based on the element's index
-            el.style.transitionDelay = `${index * 0.12}s`;
-            scrollObserver.observe(el);
-        });
-    });
+      }
+    ]
+  }
 </script>
 
-</body>
-</html>
+<!-- Semantic Wrapper for the FAQ component -->
+<section class="burpi-faq-section" aria-labelledby="burpi-faq-heading">
+  <div class="burpi-faq-container">
+    <!-- Flawless Heading Hierarchy -->
+    <h2 id="burpi-faq-heading" class="burpi-faq-title burpi-animate-on-scroll">
+      Q&A คำถามที่พบบ่อย
+    </h2>
+
+    <div class="burpi-faq-list">
+      <!-- FAQ Item 1 -->
+      <article class="burpi-faq-item burpi-animate-on-scroll">
+        <!-- A11y: aria-expanded and aria-controls strictly implemented -->
+        <button
+          class="burpi-faq-header"
+          id="burpi-faq-btn-1"
+          aria-expanded="false"
+          aria-controls="burpi-faq-content-1"
+        >
+          <h3 class="burpi-faq-question">Creatine คืออะไร?</h3>
+          <div class="burpi-faq-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+        <div
+          id="burpi-faq-content-1"
+          class="burpi-faq-body"
+          role="region"
+          aria-labelledby="burpi-faq-btn-1"
+        >
+          <div class="burpi-faq-answer">
+            Creatine เป็นสารที่ร่างกายสามารถสร้างได้เองตามธรรมชาติ
+            และพบได้ในอาหารบางชนิด เช่น เนื้อสัตว์
+            มีบทบาทสำคัญในการช่วยสร้างพลังงานระดับเซลล์ (ATP)
+            ซึ่งใช้ในกิจกรรมที่ต้องออกแรง เช่น การออกกำลังกาย การเคลื่อนไหว
+            และการทำงานของกล้ามเนื้อ งานวิจัยระบุว่า การเสริม Creatine
+            อาจช่วยสนับสนุนสมรรถภาพการออกกำลังกาย
+            โดยเฉพาะในกิจกรรมที่ใช้แรงระยะสั้น เช่น เวทเทรนนิ่ง หรือคาร์ดิโอ
+          </div>
+        </div>
+      </article>
+
+      <!-- FAQ Item 2 -->
+      <article class="burpi-faq-item burpi-animate-on-scroll">
+        <button
+          class="burpi-faq-header"
+          id="burpi-faq-btn-2"
+          aria-expanded="false"
+          aria-controls="burpi-faq-content-2"
+        >
+          <h3 class="burpi-faq-question">ผู้หญิงกินแล้วบวมไหม?</h3>
+          <div class="burpi-faq-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+        <div
+          id="burpi-faq-content-2"
+          class="burpi-faq-body"
+          role="region"
+          aria-labelledby="burpi-faq-btn-2"
+        >
+          <div class="burpi-faq-answer">
+            การบวม ที่หลายคนกังวล มักเป็นความเข้าใจที่คลาดเคลื่อน Creatine
+            อาจทำให้น้ำถูกดึงเข้าสู่ เซลล์กล้ามเนื้อ (intracellular water)
+            ซึ่งเป็นส่วนหนึ่งของกลไกการทำงานตามธรรมชาติของร่างกาย
+            จากงานวิจัยพบว่า การเปลี่ยนแปลงของน้ำในร่างกาย ขึ้นอยู่กับหลายปัจจัย
+            เช่น ฮอร์โมน รอบเดือน และรูปแบบการใช้ชีวิต ไม่ใช่ผลจาก Creatine
+            เพียงอย่างเดียว และไม่ได้หมายถึงการสะสมไขมัน
+          </div>
+        </div>
+      </article>
+
+      <!-- FAQ Item 3 (Active by default) -->
+      <article class="burpi-faq-item burpi-active burpi-animate-on-scroll">
+        <button
+          class="burpi-faq-header"
+          id="burpi-faq-btn-3"
+          aria-expanded="true"
+          aria-controls="burpi-faq-content-3"
+        >
+          <h3 class="burpi-faq-question">Burpine™ ช่วยอะไร?</h3>
+          <div class="burpi-faq-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+        <div
+          id="burpi-faq-content-3"
+          class="burpi-faq-body"
+          role="region"
+          aria-labelledby="burpi-faq-btn-3"
+        >
+          <div class="burpi-faq-answer">
+            Burpine™ พัฒนาสูตรโดยมี Creatine Monohydrate เป็นส่วนประกอบหลัก
+            ร่วมกับสารสกัดที่คัดเลือกมา
+            เพื่อให้เหมาะกับการใช้ในชีวิตประจำวันของผู้หญิงโดยเฉพาะ
+            แนวคิดของสูตรมุ่งเน้นการดูแลร่างกายในภาพรวม ทั้งด้านพลังงาน
+            การออกกำลังกาย การฟื้นตัว และความสมดุลของร่างกาย
+            พร้อมทั้งสนับสนุนสุขภาพผิวและการทำงานของร่างกายในระดับเซลล์
+            จึงเหมาะสำหรับผู้หญิงที่ต้องการดูแลตัวเองในชีวิตประจำวัน
+            ทั้งความแข็งแรง ความสดชื่น
+            และภาพลักษณ์ที่ดูสุขภาพดีจากภายในสู่ภายนอก
+          </div>
+        </div>
+      </article>
+
+      <!-- FAQ Item 4 -->
+      <article class="burpi-faq-item burpi-animate-on-scroll">
+        <button
+          class="burpi-faq-header"
+          id="burpi-faq-btn-4"
+          aria-expanded="false"
+          aria-controls="burpi-faq-content-4"
+        >
+          <h3 class="burpi-faq-question">ควรกินตอนไหน?</h3>
+          <div class="burpi-faq-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+        <div
+          id="burpi-faq-content-4"
+          class="burpi-faq-body"
+          role="region"
+          aria-labelledby="burpi-faq-btn-4"
+        >
+          <div class="burpi-faq-answer">
+            สามารถรับประทานได้ทุกเวลาที่สะดวก
+            โดยแนวทางทั่วไปแนะนำให้รับประทานร่วมกับมื้ออาหาร
+            หรือหลังการออกกำลังกาย เพื่อสนับสนุนการฟื้นตัวของกล้ามเนื้อ
+            สิ่งสำคัญคือความสม่ำเสมอในการรับประทาน
+          </div>
+        </div>
+      </article>
+
+      <!-- FAQ Item 5 -->
+      <article class="burpi-faq-item burpi-animate-on-scroll">
+        <button
+          class="burpi-faq-header"
+          id="burpi-faq-btn-5"
+          aria-expanded="false"
+          aria-controls="burpi-faq-content-5"
+        >
+          <h3 class="burpi-faq-question">ต้องกินทุกวันไหม?</h3>
+          <div class="burpi-faq-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+        <div
+          id="burpi-faq-content-5"
+          class="burpi-faq-body"
+          role="region"
+          aria-labelledby="burpi-faq-btn-5"
+        >
+          <div class="burpi-faq-answer">
+            การรับประทาน Creatine อย่างต่อเนื่องมีส่วนช่วยให้ระดับในร่างกายคงที่
+            ซึ่งเป็นแนวทางที่ใช้ในงานวิจัยส่วนใหญ่
+            สามารถรับประทานในปริมาณที่เหมาะสมได้ทุกวัน
+            รวมถึงในวันที่ไม่ได้ออกกำลังกาย เพื่อให้ร่างกายได้รับอย่างสม่ำเสมอ
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const burpiFaqSection = document.querySelector(".burpi-faq-section");
+    if (!burpiFaqSection) return;
+
+    const burpiFaqItems = burpiFaqSection.querySelectorAll(".burpi-faq-item");
+
+    // 1. Accordion Logic with Accessible State Management
+    burpiFaqItems.forEach((item) => {
+      const header = item.querySelector(".burpi-faq-header");
+      const body = item.querySelector(".burpi-faq-body");
+
+      // Initialize max-height for elements set as active by default
+      if (item.classList.contains("burpi-active")) {
+        // Request animation frame ensures DOM is ready for scrollHeight calculation
+        requestAnimationFrame(() => {
+          body.style.maxHeight = body.scrollHeight + "px";
+        });
+      }
+
+      // Handle Click & Keyboard events
+      header.addEventListener("click", () => {
+        const isActive = item.classList.contains("burpi-active");
+
+        // Close others for Accordion effect
+        burpiFaqItems.forEach((otherItem) => {
+          if (
+            otherItem !== item &&
+            otherItem.classList.contains("burpi-active")
+          ) {
+            otherItem.classList.remove("burpi-active");
+            otherItem.querySelector(".burpi-faq-body").style.maxHeight = "0px";
+            otherItem
+              .querySelector(".burpi-faq-header")
+              .setAttribute("aria-expanded", "false");
+          }
+        });
+
+        // Toggle current item state
+        if (!isActive) {
+          item.classList.add("burpi-active");
+          body.style.maxHeight = body.scrollHeight + "px";
+          header.setAttribute("aria-expanded", "true");
+        } else {
+          item.classList.remove("burpi-active");
+          body.style.maxHeight = "0px";
+          header.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    // 2. Responsive Recalculation (Debounced)
+    let burpiResizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(burpiResizeTimer);
+      burpiResizeTimer = setTimeout(() => {
+        burpiFaqItems.forEach((item) => {
+          if (item.classList.contains("burpi-active")) {
+            const body = item.querySelector(".burpi-faq-body");
+            body.style.maxHeight = "none"; // Temporarily clear
+            const newHeight = body.scrollHeight;
+            body.style.maxHeight = newHeight + "px"; // Re-apply
+          }
+        });
+      }, 150);
+    });
+
+    // 3. Performance-Optimized Scroll Animations (Intersection Observer)
+    const burpiObserverOptions = {
+      root: null,
+      rootMargin: "0px 0px -50px 0px",
+      threshold: 0.1,
+    };
+
+    const burpiScrollObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("burpi-is-visible");
+
+            // Cleanup transition delays to prevent hover lag post-animation
+            setTimeout(() => {
+              entry.target.style.transitionDelay = "0s";
+            }, 800);
+
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      burpiObserverOptions,
+    );
+
+    const burpiAnimatedElements = document.querySelectorAll(
+      ".burpi-animate-on-scroll",
+    );
+    burpiAnimatedElements.forEach((el, index) => {
+      el.style.transitionDelay = `${index * 0.1}s`;
+      burpiScrollObserver.observe(el);
+    });
+  });
+</script>
