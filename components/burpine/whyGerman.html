@@ -1,292 +1,483 @@
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap');
+<section class="burpi-feature-section" aria-labelledby="burpi-main-heading">
+  <style>
+    /* ==========================================================================
+           BURPI COMPONENT STYLES (Namespaced to prevent theme bleeding)
+           ========================================================================== */
 
-.supp-site-section-wrapper {
-    background-color: #F4E2E6; /* Exact match from design */
-    padding: 100px 20px;
-    font-family: 'Prompt', sans-serif;
-    display: flex;
-    justify-content: center;
-    box-sizing: border-box;
-    overflow: hidden; /* Prevent scrollbars during animation */
-}
+    /* 1. Font Imports */
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
 
-.supp-site-section-wrapper *, 
-.supp-site-section-wrapper *::before, 
-.supp-site-section-wrapper *::after {
-    box-sizing: inherit;
-}
+    /* 2. CSS Variables */
+    .burpi-feature-section {
+      --burpi-bg-color: #fae8eb;
+      --burpi-accent-pink: #ec1561;
+      --burpi-text-dark: #2d2d2d;
+      --burpi-text-muted: #555555;
+      --burpi-badge-bg: #ffffff;
+      --burpi-font-main: "Inter", "Noto Sans Thai", sans-serif;
+      --burpi-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 
-.supp-site-container-whyGerman {
-    max-width: 1200px;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-}
-
-/* --- Image Grid Layout --- */
-.supp-site-image-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 24px;
-}
-
-.supp-site-col-left {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.supp-site-col-right {
-    display: flex;
-    align-items: center;
-}
-
-.supp-site-image-box {
-    width: 100%;
-    border-radius: 32px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 15px 35px rgba(202, 24, 90, 0.08); /* Soft pinkish shadow */
-    cursor: pointer;
-}
-
-.supp-site-image-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
-}
-
-.supp-site-col-left .supp-site-image-box {
-    aspect-ratio: 1 / 1;
-}
-
-.supp-site-col-right .supp-site-image-box {
-    height: auto;
-}
-
-/* Hover Effects */
-.supp-site-image-box:hover img {
-    transform: scale(1.08);
-    filter: brightness(1.05);
-}
-
-.supp-site-image-box::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(0,0,0,0.05));
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.supp-site-image-box:hover::after {
-    opacity: 1;
-}
-
-/* --- Content Layout --- */
-.supp-site-content-container {
-    padding: 20px 0;
-}
-
-.supp-site-title-whyGerman {
-    font-size: 38px;
-    font-weight: 600;
-    color: #3A3A3A;
-    margin: 0 0 28px 0;
-    line-height: 1.25;
-}
-
-.supp-site-paragraph {
-    font-size: 17px;
-    font-weight: 300;
-    color: #5F5F5F;
-    line-height: 1.8;
-    margin: 0 0 24px 0;
-}
-
-.supp-site-quote-wrapper {
-    margin-top: 48px;
-    padding-left: 28px;
-    border-left: 5px solid #CA185A; /* Deep Pink Accent */
-}
-
-.supp-site-quote-text {
-    font-size: 20px;
-    font-weight: 400;
-    color: #3A3A3A;
-    margin: 0 0 16px 0;
-    line-height: 1.6;
-}
-
-.supp-site-quote-author {
-    font-size: 14px;
-    font-weight: 500;
-    color: #888888;
-    letter-spacing: 1.5px;
-    margin: 0;
-    text-transform: uppercase;
-}
-
-/* --- Scroll Animations --- */
-.supp-site-anim {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.supp-site-anim.supp-site-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Staggered Delays for beautiful cascade */
-.supp-site-delay-1 { transition-delay: 0.1s; }
-.supp-site-delay-2 { transition-delay: 0.25s; }
-.supp-site-delay-3 { transition-delay: 0.4s; }
-.supp-site-delay-4 { transition-delay: 0.55s; }
-.supp-site-delay-5 { transition-delay: 0.7s; }
-
-/* --- Responsive Design --- */
-
-/* Tablet (Under 1024px) */
-@media (max-width: 1023px) {
-    .supp-site-container-whyGerman {
-        grid-template-columns: 1fr;
-        gap: 60px;
-    }
-    .supp-site-image-grid {
-        max-width: 700px;
-        margin: 0 auto;
-    }
-    .supp-site-content-container {
-        text-align: center;
-        max-width: 800px;
-        margin: 0 auto;
-    }
-    .supp-site-quote-wrapper {
-        text-align: left;
-        display: inline-block;
-    }
-}
-
-/* Mobile (Under 767px) */
-@media (max-width: 767px) {
-    .supp-site-section-wrapper {
-        padding: 60px 15px;
+      background-color: var(--burpi-bg-color);
+      font-family: var(--burpi-font-main);
+      padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem);
+      overflow: hidden;
+      box-sizing: border-box;
+      width: 100%;
     }
 
-    .supp-site-title-whyGerman {
-        font-size: 32px;
+    .burpi-feature-section *,
+    .burpi-feature-section *::before,
+    .burpi-feature-section *::after {
+      box-sizing: inherit;
     }
-    
-    .supp-site-image-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
+
+    /* 3. Layout Grid */
+    .burpi-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
     }
-    
-    .supp-site-col-left {
+
+    @media (min-width: 992px) {
+      .burpi-container {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 4rem;
+      }
+    }
+
+    /* 4. Left Image Collage (CSS Grid separated layout) */
+    .burpi-image-collage {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto auto;
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+      width: 100%;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    .burpi-img-card {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 32px !important; /* Forced global override */
+      box-shadow: 0 12px 35px rgba(236, 21, 97, 0.08);
+      transition: var(--burpi-transition);
+      background-color: #fff;
+      display: block;
+    }
+
+    .burpi-img-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px rgba(236, 21, 97, 0.12);
+    }
+
+    /* Top Left Image */
+    .burpi-img-top-left {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    /* Bottom Left Image */
+    .burpi-img-bottom-left {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    /* Right Product Image (Center Vertically) */
+    .burpi-img-product {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+    }
+
+    /* 5. Right Content Area */
+    .burpi-content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .burpi-header-wrapper {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .burpi-header-wrapper {
         flex-direction: row;
-        gap: 16px;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
     }
 
-    .supp-site-col-right {
-        height: 350px; /* Fixed height for product on mobile */
-    }
-    
-    .supp-site-image-box {
-        border-radius: 20px;
-    }
-
-    .supp-site-quote-wrapper {
-        border-left: none;
-        padding-left: 0;
-        text-align: center;
-        border-top: 4px solid #CA185A;
-        padding-top: 28px;
-        display: block;
+    .burpi-heading {
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--burpi-text-dark);
+      margin: 0;
+      letter-spacing: -0.02em;
     }
 
-    .supp-site-quote-text {
-        font-size: 18px;
+    .burpi-text-accent {
+      color: var(--burpi-accent-pink);
     }
-}
-</style>
 
-<section class="supp-site-section-wrapper">
-    <div class="supp-site-container-whyGerman">
-        
-        <!-- Image Grid Area -->
-        <div class="supp-site-image-grid">
-            <div class="supp-site-col-left">
-                <div class="supp-site-image-box supp-site-anim supp-site-delay-1">
-                    <!-- INSERT WORDPRESS MEDIA LINK HERE: Top Left Image (Fitness Accessories) -->
-                    <img src="https://targacar.com/wp-content/uploads/whyGerman1.png" alt="Fitness Accessories">
-                </div>
-                <div class="supp-site-image-box supp-site-anim supp-site-delay-2">
-                    <!-- INSERT WORDPRESS MEDIA LINK HERE: Bottom Left Image (Woman Drinking) -->
-                    <img src="https://targacar.com/wp-content/uploads/whyGerman3.png" alt="Woman drinking supplement">
-                </div>
-            </div>
-            <div class="supp-site-col-right">
-                <div class="supp-site-image-box supp-site-anim supp-site-delay-3">
-                    <!-- INSERT WORDPRESS MEDIA LINK HERE: Main Product Image (Creatine Pink Lemonade) -->
-                    <img src="https://targacar.com/wp-content/uploads/whyGerman2.png" alt="Burpi Creatine Pink Lemonade">
-                </div>
-            </div>
-        </div>
+    /* Highlighted Area 1: Germany Badge */
+    .burpi-badge-germany {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--burpi-badge-bg);
+      padding: 12px 24px 12px 16px;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      transition: var(--burpi-transition);
+    }
 
-        <!-- Content Area -->
-        <div class="supp-site-content-container">
-            <h2 class="supp-site-title-whyGerman supp-site-anim supp-site-delay-2">ทำไมต้องเป็น สกัดจากเยอรมัน</h2>
-            
-            <p class="supp-site-paragraph supp-site-anim supp-site-delay-3">
-                burpi รู้ดีว่าร่างกายของผู้หญิงสมควรได้รับสิ่งที่ดีที่สุดเท่านั้น ครีเอทีนของเราสกัดจากเยอรมัน ผ่านกระบวนการผลิตระดับ GMP ที่เข้มงวดที่สุดในโลก ได้ความบริสุทธิ์สูงถึง 99.95% ไม่มีสารเจือปน ไม่มีสิ่งที่ไม่จำเป็น มีแต่สิ่งที่ร่างกายคุณต้องการจริงๆ
-            </p>
-            
-            <p class="supp-site-paragraph supp-site-anim supp-site-delay-4">
-                ผลลัพธ์คือครีเอทีนที่ละลายเนียน ดูดซึมได้เต็มประสิทธิภาพ ไม่ทำให้ปวดท้อง และที่สำคัญ ออกฤทธิ์จริง ไม่ว่าจะเป็นวันที่คุณเทรนหนัก หรือวันที่แค่อยากดูแลตัวเองให้ดีขึ้น
-            </p>
-            
-            <div class="supp-site-quote-wrapper supp-site-anim supp-site-delay-5">
-                <p class="supp-site-quote-text">"เราเลือกมาตรฐานเยอรมัน เพราะคุณควรได้รับสิ่งที่ดีที่สุดในทุกกระปุก"</p>
-                <p class="supp-site-quote-author">— FOUNDER OF BURPI</p>
-            </div>
-        </div>
+    .burpi-badge-germany:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
 
+    .burpi-flag-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(
+        to bottom,
+        #000000 33.33%,
+        #dd0000 33.33%,
+        #dd0000 66.66%,
+        #ffce00 66.66%
+      );
+      flex-shrink: 0;
+    }
+
+    .burpi-badge-text-wrapper {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .burpi-badge-text-top {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--burpi-text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .burpi-badge-text-bottom {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--burpi-text-dark);
+      letter-spacing: 0.02em;
+    }
+
+    /* 6. Features List */
+    .burpi-feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .burpi-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .burpi-check-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background-color: var(--burpi-accent-pink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3px;
+    }
+
+    .burpi-check-icon svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .burpi-feature-content h3 {
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
+      font-weight: 600;
+      color: var(--burpi-text-dark);
+      margin: 0 0 0.25rem 0;
+    }
+
+    .burpi-feature-content p {
+      font-size: clamp(0.875rem, 1.2vw, 0.95rem);
+      color: var(--burpi-text-muted);
+      margin: 0;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* Highlighted Area 2: Certifications */
+    .burpi-certifications-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .burpi-cert-badge {
+      width: clamp(70px, 8vw, 85px);
+      height: clamp(70px, 8vw, 85px);
+      border-radius: 50%;
+      background-color: var(--burpi-badge-bg);
+      box-shadow: 0 4px 15px rgba(236, 21, 97, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      transition: var(--burpi-transition);
+      border: 2px solid transparent;
+    }
+
+    .burpi-cert-badge:hover {
+      transform: translateY(-3px) scale(1.05);
+      border-color: rgba(236, 21, 97, 0.2);
+      box-shadow: 0 8px 20px rgba(236, 21, 97, 0.12);
+    }
+
+    .burpi-cert-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  </style>
+
+  <div class="burpi-container">
+    <!-- Left Column: Image Collage -->
+    <div class="burpi-image-collage">
+      <!-- Replace src with your gym accessories image -->
+      <img
+        src="https://targacar.com/wp-content/uploads/whyGerman1.png"
+        alt="Pink fitness accessories including sports bra and water bottle"
+        class="burpi-img-card burpi-img-top-left"
+        loading="lazy"
+      />
+
+      <!-- Replace src with your woman drinking shake image -->
+      <img
+        src="https://targacar.com/wp-content/uploads/whyGerman3.png"
+        alt="Woman smiling while preparing Burpi dietary supplement shake"
+        class="burpi-img-card burpi-img-bottom-left"
+        loading="lazy"
+      />
+
+      <!-- Replace src with your main product tub image -->
+      <img
+        src="https://targacar.com/wp-content/uploads/whyGerman2.png"
+        alt="Burpi Creatine Pink Lemonade supplement tub 150g"
+        class="burpi-img-card burpi-img-product"
+      />
     </div>
-</section>
 
-<script>
+    <!-- Right Column: Content -->
+    <div class="burpi-content-area">
+      <header class="burpi-header-wrapper">
+        <h2 id="burpi-main-heading" class="burpi-heading">
+          ทำไมเราจึงเลือก<br />
+          สารสกัดจาก<span class="burpi-text-accent">เยอรมัน</span>
+        </h2>
+
+        <!-- Highlighted Area 1: From Germany Badge -->
+        <div
+          class="burpi-badge-germany"
+          aria-label="Ingredient sourced from Germany"
+        >
+          <div class="burpi-flag-icon" aria-hidden="true"></div>
+          <div class="burpi-badge-text-wrapper">
+            <span class="burpi-badge-text-top">FROM</span>
+            <span class="burpi-badge-text-bottom">GERMANY</span>
+          </div>
+        </div>
+      </header>
+
+      <ul class="burpi-feature-list">
+        <!-- Feature 1 -->
+        <li class="burpi-feature-item">
+          <div class="burpi-check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <article class="burpi-feature-content">
+            <h3>ผ่านมาตรฐานการผลิตระดับสากล</h3>
+            <p>
+              วัตถุดิบและกระบวนการผลิตได้รับการควบคุมตามมาตรฐานที่ยอมรับในอุตสาหกรรม
+            </p>
+          </article>
+        </li>
+
+        <!-- Feature 2 -->
+        <li class="burpi-feature-item">
+          <div class="burpi-check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <article class="burpi-feature-content">
+            <h3>คัดเลือกวัตถุดิบอย่างพิถีพิถัน</h3>
+            <p>เลือกเฉพาะวัตถุดิบคุณภาพสูง เพื่อประสิทธิภาพที่ดีที่สุด</p>
+          </article>
+        </li>
+
+        <!-- Feature 3 -->
+        <li class="burpi-feature-item">
+          <div class="burpi-check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <article class="burpi-feature-content">
+            <h3>ผลิตภายใต้มาตรฐาน GMP</h3>
+            <p>ควบคุมทุกขั้นตอนการผลิตอย่างเป็นระบบ สะอาด และปลอดภัย</p>
+          </article>
+        </li>
+
+        <!-- Feature 4 -->
+        <li class="burpi-feature-item">
+          <div class="burpi-check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <article class="burpi-feature-content">
+            <h3>คงคุณภาพสม่ำเสมอในทุกครั้งที่ใช้งาน</h3>
+            <p>
+              ผ่านการควบคุมมาตรฐาน
+              เพื่อให้ได้คุณภาพที่ใกล้เคียงกันในทุกครั้งที่ใช้งาน
+            </p>
+          </article>
+        </li>
+
+        <!-- Feature 5 -->
+        <li class="burpi-feature-item">
+          <div class="burpi-check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <article class="burpi-feature-content">
+            <h3>ละลายน้ำได้ดี ดูดซึมได้ง่ายขึ้น</h3>
+            <p>เนื้อผงละเอียด ชงง่าย ลดปัญหาการจับตัวเป็นก้อน</p>
+          </article>
+        </li>
+
+        <!-- Feature 6 -->
+        <li class="burpi-feature-item">
+          <div class="burpi-check-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <article class="burpi-feature-content">
+            <h3>ลดโอกาสระคายเคืองทางเดินอาหาร</h3>
+            <p>
+              ครีเอทีนที่มีความบริสุทธิ์สูง มีแนวโน้มช่วยลดอาการไม่สบายท้อง เช่น
+              ท้องอืด หรือท้องผูก
+            </p>
+          </article>
+        </li>
+      </ul>
+
+      <!-- Highlighted Area 2: Certification Badges -->
+      <div class="burpi-certifications-row" aria-label="Product Certifications">
+        <!-- Replace src with your ISO 9001 transparent badge image -->
+        <div class="burpi-cert-badge">
+          <img
+            src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-13.png"
+            alt="ISO 9001:2015 Quality Management Certified"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Replace src with your ISO 22000 transparent badge image -->
+        <div class="burpi-cert-badge">
+          <img
+            src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-12.png"
+            alt="ISO 22000 Food Safety Management Certified"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Replace src with your GHPs transparent badge image -->
+        <div class="burpi-cert-badge">
+          <img
+            src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-9.png"
+            alt="Good Hygiene Practices (GHPs) Certified"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Replace src with your HACCP transparent badge image -->
+        <div class="burpi-cert-badge">
+          <img
+            src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-14.png"
+            alt="HACCP Food Safety Certified"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Optional: Add vanilla JS intersections observer for smooth scroll reveals if needed in Elementor
     document.addEventListener("DOMContentLoaded", () => {
-        // Intersection Observer for scroll animations
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15 // Triggers when 15% of the element is visible
-        };
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
 
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Add visible class to trigger CSS transition
-                    entry.target.classList.add('supp-site-visible');
-                    // Stop observing once animated
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
 
-        // Select all elements with the animation class and observe them
-        const animatedElements = document.querySelectorAll('.supp-site-anim');
-        animatedElements.forEach(el => observer.observe(el));
+      // Select elements to animate
+      const animateElements = document.querySelectorAll(
+        ".burpi-feature-item, .burpi-cert-badge, .burpi-badge-germany",
+      );
+
+      animateElements.forEach((el, index) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(15px)";
+        el.style.transition = `all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) ${index * 0.05}s`;
+        observer.observe(el);
+      });
     });
-</script>
+  </script>
+</section>
