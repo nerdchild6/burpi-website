@@ -1,143 +1,196 @@
-<!-- Google Fonts: Prompt for Thai & English -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500&display=swap" rel="stylesheet">
-
 <style>
-  /* Base Container */
-  .supp-site-properties-bar {
+  /* * Advanced Dual-Font Typography Setup
+   * Inter for English/Latin characters (loaded first)
+   * Noto Sans Thai as fallback for Thai characters 
+   */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap");
+
+  /* Base Section & Reset */
+  .burpi-benefits-section {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 2px solid #fdf6f5;
+    box-sizing: border-box;
+    /* Fluid padding based on viewport */
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 5vw, 2rem);
+  }
+
+  /* Semantic List Container */
+  .burpi-benefits-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 40px;
-    padding: 24px;
-    background-color: #ffffff;
-    border-top: 2px solid #FDF6F5; /* Subtle top border based on the image's top edge */
-    font-family: 'Prompt', sans-serif;
-    color: #4A4A4A;
-    box-sizing: border-box;
+    /* Increased gap for desktop version as requested */
+    gap: 80px;
+    flex-wrap: wrap;
     width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
   }
 
   /* Individual Property Item */
-  .supp-site-property-item {
+  .burpi-benefit-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 16px;
-    font-weight: 400;
+    /* Cascading Font Stack */
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
+    /* Fluid Typography: Scales smoothly between 14px and 16px */
+    font-size: clamp(0.875rem, 1vw + 0.5rem, 1rem);
+    font-weight: 500;
     line-height: 1.5;
-    transition: transform 0.2s ease, color 0.2s ease;
+    color: #ff007b;
+    cursor: default;
+    /* Hardware acceleration for smooth transitions */
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.3s ease;
+    will-change: transform;
   }
 
-  /* Hover effect for interactivity requirement */
-  .supp-site-property-item:hover {
-    transform: translateY(-2px);
-    color: #B21655;
+  /* Interactivity Polish */
+  .burpi-benefit-item:hover {
+    transform: translateY(-3px);
+    color: #b21655;
   }
 
   /* Icon Wrapper */
-  .supp-site-property-icon {
+  .burpi-benefit-icon {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 24px;
     height: 24px;
     flex-shrink: 0;
+    /* Inherits color from parent for hover transitions */
+    color: inherit;
   }
 
-  /* SVG Styling */
-  .supp-site-property-icon svg {
+  .burpi-benefit-icon svg {
     width: 100%;
     height: 100%;
+    stroke: currentColor;
   }
 
-  .text {
-    color: #FF007B;
+  /* Text Styling */
+  .burpi-benefit-text {
+    color: inherit;
   }
 
-  /* Responsive Design */
+  /* Responsive Design: Tablet Landscape / Small Desktop */
   @media (max-width: 1024px) {
-    .supp-site-properties-bar {
-      gap: 24px;
-      flex-wrap: wrap;
+    .burpi-benefits-list {
+      gap: 40px;
     }
   }
 
+  /* Responsive Design: Tablet */
   @media (max-width: 768px) {
-    .supp-site-properties-bar {
+    .burpi-benefits-list {
       display: grid;
-      grid-template-columns: repeat(2, auto);
+      grid-template-columns: repeat(auto-fit, minmax(160px, auto));
       justify-content: center;
       column-gap: 32px;
-      row-gap: 20px;
-      padding: 24px 16px;
-    }
-    .supp-site-property-item {
-      font-size: 15px;
+      row-gap: 24px;
     }
   }
 
+  /* Responsive Design: Mobile */
   @media (max-width: 480px) {
-    .supp-site-properties-bar {
+    .burpi-benefits-list {
       grid-template-columns: 1fr;
       justify-content: flex-start;
-      row-gap: 16px;
+      row-gap: 20px;
     }
-    .supp-site-property-item {
-      font-size: 14px;
+
+    .burpi-benefit-item {
       justify-content: flex-start;
     }
   }
 </style>
 
-<div class="supp-site-properties-bar">
-  <!-- Property 1 -->
-  <div class="supp-site-property-item">
-    <span class="text">สัมผัสความเปลี่ยนแปลงภายใน 7 วัน</span>
-  </div>
+<!-- Semantic HTML5 Section with Accessibility (A11y) Roles -->
+<section class="burpi-benefits-section" aria-label="Product Benefits Summary">
+  <ul class="burpi-benefits-list" role="list">
+    <!-- Property 1 -->
+    <li class="burpi-benefit-item">
+      <span class="burpi-benefit-text">สัมผัสความเปลี่ยนแปลงภายใน 7 วัน</span>
+    </li>
 
-  <!-- Property 2 -->
-  <div class="supp-site-property-item">
-    <div class="supp-site-property-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FF007B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M8 12l3 3 5-6"></path>
-      </svg>
-    </div>
-    <span class="text">ลดบวมน้ำ</span>
-  </div>
+    <!-- Property 2 -->
+    <li class="burpi-benefit-item">
+      <!-- aria-hidden hides redundant icons from screen readers -->
+      <div class="burpi-benefit-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l3 3 5-6"></path>
+        </svg>
+      </div>
+      <span class="burpi-benefit-text">ลดบวมน้ำ</span>
+    </li>
 
-  <!-- Property 3 -->
-  <div class="supp-site-property-item">
-    <div class="supp-site-property-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FF007B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M8 12l3 3 5-6"></path>
-      </svg>
-    </div>
-    <span class="text">สัดส่วนกระชับ</span>
-  </div>
+    <!-- Property 3 -->
+    <li class="burpi-benefit-item">
+      <div class="burpi-benefit-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l3 3 5-6"></path>
+        </svg>
+      </div>
+      <span class="burpi-benefit-text">สัดส่วนกระชับ</span>
+    </li>
 
-  <!-- Property 4 -->
-  <div class="supp-site-property-item">
-    <div class="supp-site-property-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FF007B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M8 12l3 3 5-6"></path>
-      </svg>
-    </div>
-    <span class="text">เพิ่มพลังงาน</span>
-  </div>
-  
-  <!-- Property 5 -->
-  <div class="supp-site-property-item">
-    <div class="supp-site-property-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FF007B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M8 12l3 3 5-6"></path>
-      </svg>
-    </div>
-    <span class="text">มั่นใจขึ้น 100%</span>
-  </div>
-</div>
+    <!-- Property 4 -->
+    <li class="burpi-benefit-item">
+      <div class="burpi-benefit-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l3 3 5-6"></path>
+        </svg>
+      </div>
+      <span class="burpi-benefit-text">เพิ่มพลังงาน</span>
+    </li>
+
+    <!-- Property 5 -->
+    <li class="burpi-benefit-item">
+      <div class="burpi-benefit-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l3 3 5-6"></path>
+        </svg>
+      </div>
+      <span class="burpi-benefit-text">มั่นใจขึ้น 100%</span>
+    </li>
+  </ul>
+</section>
