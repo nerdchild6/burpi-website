@@ -227,29 +227,40 @@
     /* Highlighted Area 2: Certifications */
     .burpi-certifications-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      margin-top: 1rem;
+      justify-content: flex-start; /* Aligns badges to the left */
       align-items: center;
+      gap: 1.25rem; /* Space between badges */
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
     }
 
     .burpi-cert-badge {
-      width: clamp(70px, 8vw, 85px);
-      height: clamp(70px, 8vw, 85px);
+      /* Using fixed dimensions instead of flex stretching */
+      width: 70px;
+      height: 70px;
+      flex-shrink: 0;
       border-radius: 50%;
-      background-color: var(--burpi-badge-bg);
-      box-shadow: 0 4px 15px rgba(236, 21, 97, 0.06);
+      overflow: hidden;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 8px;
-      border: 2px solid transparent;
+      align-items: center;
+      background-color: #ffffff; /* Fallback for transparency */
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .burpi-cert-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
     }
 
     .burpi-cert-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block;
     }
 
     /* ==========================================================================
@@ -500,7 +511,7 @@
         <!-- Replace src with your ISO 9001 transparent badge image -->
         <div class="burpi-cert-badge">
           <img
-            src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-13.png"
+            src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060326.png"
             alt="ISO 9001:2015 Quality Management Certified"
             loading="lazy"
           />
@@ -509,7 +520,7 @@
         <!-- Replace src with your ISO 22000 transparent badge image -->
         <div class="burpi-cert-badge">
           <img
-            src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-12.png"
+            src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060348.png"
             alt="ISO 22000 Food Safety Management Certified"
             loading="lazy"
           />
@@ -518,7 +529,7 @@
         <!-- Replace src with your GHPs transparent badge image -->
         <div class="burpi-cert-badge">
           <img
-            src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-9.png"
+            src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060407.png"
             alt="Good Hygiene Practices (GHPs) Certified"
             loading="lazy"
           />
@@ -527,7 +538,7 @@
         <!-- Replace src with your HACCP transparent badge image -->
         <div class="burpi-cert-badge">
           <img
-            src="https://burpi.co/wp-content/uploads/2026/05/Rectangle-14.png"
+            src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060430.png"
             alt="HACCP Food Safety Certified"
             loading="lazy"
           />
