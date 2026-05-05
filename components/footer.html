@@ -1,0 +1,315 @@
+<!-- 
+  Burpi Footer Component
+  Paste this entire code block into an Elementor "HTML" widget.
+-->
+<style>
+  /* Import necessary fonts strictly inside style tag */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap");
+
+  /* Root variables for precise theming */
+  :root {
+    --burpi-bg-dark: #19191b;
+    --burpi-bg-border: #2a2a2c;
+    --burpi-primary-pink: #f91871; /* Sampled from logo/headings */
+    --burpi-text-main: #f0f0f0;
+    --burpi-text-muted: #a1a1aa;
+    --burpi-radius-large: 48px;
+    --burpi-transition: all 0.3s ease;
+  }
+
+  /* Main Footer Container 
+    Implements the negative top styling to overlap the section above
+  */
+  .burpi-footer {
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
+    background-color: var(--burpi-bg-dark);
+    color: var(--burpi-text-main);
+
+    /* The requested negative top overlapping effect */
+    position: relative;
+    z-index: 50;
+    margin-top: -48px; /* Pulls footer up. Adjust this value based on your above section's padding */
+    border-top-left-radius: var(--burpi-radius-large);
+    border-top-right-radius: var(--burpi-radius-large);
+
+    /* Spacing */
+    padding: clamp(3rem, 6vw, 5rem) 5% 1.5rem;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Inner Container for max-width alignment */
+  .burpi-footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  /* Top Section Grid Layout */
+  .burpi-footer-main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .burpi-footer-main-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .burpi-footer-main-grid {
+      grid-template-columns: 2.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  /* Column Specifics */
+  .burpi-brand-col {
+    padding-right: 2rem;
+  }
+
+  /* Stylized Logo Representation (Replace with actual img if preferred) */
+  .burpi-footer-logo-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--burpi-primary-pink);
+    letter-spacing: -1.5px;
+    margin: 0 0 1rem 0;
+    line-height: 1;
+    display: block;
+    text-decoration: none;
+  }
+
+  .burpi-brand-desc {
+    color: var(--burpi-text-main);
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    line-height: 1.6;
+    max-width: 350px;
+    margin: 0;
+    font-weight: 300;
+  }
+
+  /* Headings */
+  .burpi-footer-heading {
+    color: var(--burpi-primary-pink);
+    font-size: 1.125rem;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-family: "Inter", "Noto Sans Thai", sans-serif !important;
+  }
+
+  /* Navigation Lists */
+  .burpi-footer-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .burpi-footer-nav a {
+    color: var(--burpi-text-main);
+    text-decoration: none;
+    font-size: clamp(0.875rem, 1vw, 0.95rem);
+    font-weight: 300;
+    transition: var(--burpi-transition);
+    opacity: 0.9;
+  }
+
+  .burpi-footer-nav a:hover,
+  .burpi-footer-nav a:focus {
+    color: var(--burpi-primary-pink);
+    opacity: 1;
+    padding-left: 4px;
+  }
+
+  /* Social Icons */
+  .burpi-social-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .burpi-social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--burpi-text-main);
+    transition: var(--burpi-transition);
+  }
+
+  .burpi-social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .burpi-social-icon:hover,
+  .burpi-social-icon:focus {
+    color: var(--burpi-primary-pink);
+    transform: translateY(-3px);
+  }
+
+  /* Bottom Bar Area */
+  .burpi-footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid var(--burpi-bg-border);
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .burpi-footer-bottom {
+      flex-direction: row;
+    }
+  }
+
+  .burpi-copyright {
+    color: var(--burpi-text-muted);
+    font-size: 0.8rem;
+    margin: 0;
+  }
+
+  .burpi-legal-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .burpi-legal-nav a {
+    color: var(--burpi-text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: var(--burpi-transition);
+  }
+
+  .burpi-legal-nav a:hover {
+    color: var(--burpi-text-main);
+  }
+</style>
+
+<footer class="burpi-footer" aria-label="Site Footer">
+  <div class="burpi-footer-inner">
+    <!-- Main Footer Links Grid -->
+    <div class="burpi-footer-main-grid">
+      <!-- Brand Column -->
+      <div class="burpi-brand-col">
+        <!-- Using stylized text as a placeholder for the SVG logo to maintain self-containment. 
+             Replace this anchor with your <img> tag if needed. -->
+        <a href="/" class="burpi-footer-logo-text" aria-label="Burpi Home"
+          >burpi</a
+        >
+        <p class="burpi-brand-desc">
+          ออกแบบผลิตภัณฑ์เพื่อผู้หญิง ที่ต้องการดูแลตัวเองอย่างมั่นใจในทุกวัน
+        </p>
+      </div>
+
+      <!-- About Links -->
+      <nav aria-label="เกี่ยวกับเรา (About Us)">
+        <h3 class="burpi-footer-heading">เกี่ยวกับเรา</h3>
+        <ul class="burpi-footer-nav">
+          <li><a href="#">เรื่องราวของแบรนด์</a></li>
+          <li><a href="#">ความปลอดภัยและมาตรฐาน</a></li>
+          <li><a href="#">งานวิจัย</a></li>
+        </ul>
+      </nav>
+
+      <!-- Order Links -->
+      <nav aria-label="การสั่งซื้อ (Ordering)">
+        <h3 class="burpi-footer-heading">การสั่งซื้อ</h3>
+        <ul class="burpi-footer-nav">
+          <li><a href="#">วิธีการสั่งซื้อ</a></li>
+          <li><a href="#">นโยบายการคืนสินค้า</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contact & Socials -->
+      <address aria-label="ติดต่อเรา (Contact Us)" style="font-style: normal">
+        <h3 class="burpi-footer-heading">ติดต่อเรา</h3>
+        <div class="burpi-social-group">
+          <!-- Facebook -->
+          <a
+            href="#"
+            class="burpi-social-icon"
+            aria-label="Visit our Facebook page"
+          >
+            <!-- Replace src with your actual image URL -->
+            <img
+              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074603.png"
+              alt="Facebook Icon"
+            />
+          </a>
+          <!-- Instagram -->
+          <a
+            href="#"
+            class="burpi-social-icon"
+            aria-label="Visit our Instagram page"
+          >
+            <img
+              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074615.png"
+              alt="Instagram Icon"
+            />
+          </a>
+          <!-- TikTok -->
+          <a
+            href="#"
+            class="burpi-social-icon"
+            aria-label="Visit our TikTok page"
+          >
+            <img
+              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074627.png"
+              alt="TikTok Icon"
+            />
+          </a>
+          <!-- Shop Icon -->
+          <a href="#" class="burpi-social-icon" aria-label="Visit our Store">
+            <img
+              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074658.png"
+              alt="Shop Icon"
+            />
+          </a>
+          <!-- Chat Icon -->
+          <a
+            href="#"
+            class="burpi-social-icon"
+            aria-label="Chat with us on Line"
+          >
+            <img
+              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074710.png"
+              alt="Chat Icon"
+            />
+          </a>
+        </div>
+      </address>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="burpi-footer-bottom">
+      <p class="burpi-copyright">
+        &copy; 2024BURPI Thailand. All rights reserved.
+      </p>
+
+      <ul class="burpi-legal-nav">
+        <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+        <li><a href="#">ข้อกำหนดและเงื่อนไข</a></li>
+        <li><a href="#">ข้อจำกัดความรับผิดชอบ</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
