@@ -227,15 +227,15 @@
     /* Highlighted Area 2: Certifications */
     .burpi-certifications-row {
       display: flex;
-      justify-content: flex-start; /* Aligns badges to the left */
+      justify-content: center; /* Centers across the whole screen now */
       align-items: center;
-      gap: 1.25rem; /* Space between badges */
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      flex-wrap: wrap; /* Allows wrapping on very small screens */
+      gap: 1.25rem;
+      margin-top: clamp(2.5rem, 5vw, 4rem); /* Spacing from the grid above */
+      width: 100%;
     }
 
     .burpi-cert-badge {
-      /* Using fixed dimensions instead of flex stretching */
       width: 70px;
       height: 70px;
       flex-shrink: 0;
@@ -244,7 +244,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #ffffff; /* Fallback for transparency */
+      background-color: #ffffff;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
       transition:
         transform 0.3s ease,
@@ -275,11 +275,10 @@
     .burpi-badge-germany {
       opacity: 0;
       transform: translateY(30px);
-      /* Standard snappy transition for hover interactions later */
       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
-    /* B. Triggered State (When JS adds data-visible="true" to the Section) */
+    /* B. Triggered State */
     .burpi-feature-section[data-visible="true"] .burpi-img-card,
     .burpi-feature-section[data-visible="true"] .burpi-heading,
     .burpi-feature-section[data-visible="true"] .burpi-feature-item-whyGerman,
@@ -289,8 +288,7 @@
       transform: translateY(0);
     }
 
-    /* C. Cascading Staggered Entrance Delays (Only applied during initial load) */
-    /* Images */
+    /* C. Cascading Staggered Entrance Delays */
     .burpi-feature-section[data-visible="true"] .burpi-img-top-left {
       transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s;
     }
@@ -300,16 +298,12 @@
     .burpi-feature-section[data-visible="true"] .burpi-img-product {
       transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s;
     }
-
-    /* Header */
     .burpi-feature-section[data-visible="true"] .burpi-heading {
       transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s;
     }
     .burpi-feature-section[data-visible="true"] .burpi-badge-germany {
       transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
     }
-
-    /* List Items */
     .burpi-feature-section[data-visible="true"]
       .burpi-feature-item-whyGerman:nth-child(1) {
       transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) 0.6s;
@@ -334,8 +328,6 @@
       .burpi-feature-item-whyGerman:nth-child(6) {
       transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) 1.1s;
     }
-
-    /* Certification Badges */
     .burpi-feature-section[data-visible="true"] .burpi-cert-badge:nth-child(1) {
       transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) 1.2s;
     }
@@ -349,7 +341,7 @@
       transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) 1.5s;
     }
 
-    /* D. Hover State Overrides (Force 0s delay so hovering doesn't wait to execute!) */
+    /* D. Hover State Overrides */
     .burpi-feature-section[data-visible="true"] .burpi-img-card:hover {
       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) 0s !important;
       transform: translateY(-5px);
@@ -505,45 +497,45 @@
           </article>
         </li>
       </ul>
+    </div>
+  </div>
 
-      <!-- Highlighted Area 2: Certification Badges -->
-      <div class="burpi-certifications-row" aria-label="Product Certifications">
-        <!-- Replace src with your ISO 9001 transparent badge image -->
-        <div class="burpi-cert-badge">
-          <img
-            src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060326.png"
-            alt="ISO 9001:2015 Quality Management Certified"
-            loading="lazy"
-          />
-        </div>
+  <!-- Highlighted Area 2: Certification Badges MOVED OUTSIDE THE GRID -->
+  <div class="burpi-certifications-row" aria-label="Product Certifications">
+    <!-- Replace src with your ISO 9001 transparent badge image -->
+    <div class="burpi-cert-badge">
+      <img
+        src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060326.png"
+        alt="ISO 9001:2015 Quality Management Certified"
+        loading="lazy"
+      />
+    </div>
 
-        <!-- Replace src with your ISO 22000 transparent badge image -->
-        <div class="burpi-cert-badge">
-          <img
-            src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060348.png"
-            alt="ISO 22000 Food Safety Management Certified"
-            loading="lazy"
-          />
-        </div>
+    <!-- Replace src with your ISO 22000 transparent badge image -->
+    <div class="burpi-cert-badge">
+      <img
+        src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060348.png"
+        alt="ISO 22000 Food Safety Management Certified"
+        loading="lazy"
+      />
+    </div>
 
-        <!-- Replace src with your GHPs transparent badge image -->
-        <div class="burpi-cert-badge">
-          <img
-            src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060407.png"
-            alt="Good Hygiene Practices (GHPs) Certified"
-            loading="lazy"
-          />
-        </div>
+    <!-- Replace src with your GHPs transparent badge image -->
+    <div class="burpi-cert-badge">
+      <img
+        src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060407.png"
+        alt="Good Hygiene Practices (GHPs) Certified"
+        loading="lazy"
+      />
+    </div>
 
-        <!-- Replace src with your HACCP transparent badge image -->
-        <div class="burpi-cert-badge">
-          <img
-            src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060430.png"
-            alt="HACCP Food Safety Certified"
-            loading="lazy"
-          />
-        </div>
-      </div>
+    <!-- Replace src with your HACCP transparent badge image -->
+    <div class="burpi-cert-badge">
+      <img
+        src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-06-060430.png"
+        alt="HACCP Food Safety Certified"
+        loading="lazy"
+      />
     </div>
   </div>
 
