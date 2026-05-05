@@ -1,0 +1,223 @@
+<style>
+  /* * ==========================================================================
+ * BURPI - TERMS AND CONDITIONS COMPONENT
+ * ==========================================================================
+ * - Optimized for Elementor HTML Widget
+ * - Dual-font stack (Inter + Noto Sans Thai)
+ * - Fluid Typography using clamp()
+ * - BEM-inspired naming with strict 'burpi-' prefix
+ * ==========================================================================
+ */
+
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
+
+  /* Base Section Styling */
+  .burpi-terms-section {
+    background-color: #f6f6f6; /* Matches the soft grey from the design */
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 2.5rem);
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
+    color: #333333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  /* Container */
+  .burpi-terms-container {
+    width: 100%;
+    max-width: 800px; /* Optimal reading width */
+    margin: 0 auto;
+    box-sizing: border-box;
+    opacity: 0; /* For JS fade-in animation */
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .burpi-terms-container.burpi-is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Header */
+  .burpi-terms-header {
+    text-align: center;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+
+  .burpi-terms-header h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  /* Pink Divider Line */
+  .burpi-terms-divider {
+    height: 3px;
+    width: 100%;
+    max-width: 500px;
+    background-color: #e62b70; /* Vibrant pink matching the design */
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+
+  /* Meta Information (Dates, Website) */
+  .burpi-terms-meta {
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    color: #444444;
+  }
+
+  .burpi-terms-meta p {
+    margin: 0 0 0.25rem 0;
+  }
+
+  /* Content Typography */
+  .burpi-terms-content {
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    color: #333333;
+  }
+
+  .burpi-terms-content p {
+    margin: 0 0 1.5rem 0;
+    text-indent: 2.5rem; /* Thai paragraph indentation standard */
+    text-align: justify;
+    text-justify: inter-word;
+    line-height: 1.8;
+  }
+
+  /* Utility to remove indent for specific lines (like contact info) */
+  .burpi-terms-content p.burpi-no-indent {
+    text-indent: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .burpi-terms-content p.burpi-no-indent:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Mobile Responsive Adjustments */
+  @media screen and (max-width: 768px) {
+    .burpi-terms-content p {
+      text-align: left; /* Better readability on small screens */
+      text-indent: 1.5rem; /* Smaller indent on mobile */
+    }
+  }
+</style>
+
+<section class="burpi-terms-section" aria-labelledby="burpi-terms-title">
+  <div class="burpi-terms-container" id="burpi-terms-container">
+    <header class="burpi-terms-header">
+      <h1 id="burpi-terms-title">ข้อกำหนดและเงื่อนไข (Terms and Conditions)</h1>
+      <div class="burpi-terms-divider" aria-hidden="true"></div>
+    </header>
+
+    <div class="burpi-terms-meta">
+      <p>เว็บไซต์ : burpi.co</p>
+      <p>อัปเดตล่าสุด : 27 เมษายน 2569</p>
+    </div>
+
+    <article class="burpi-terms-content">
+      <p>
+        การเข้าถึงและใช้งานเว็บไซต์ burpi.co ("เว็บไซต์", "เรา") ถือว่าผู้ใช้งาน
+        ("ท่าน")
+        ยอมรับและตกลงที่จะปฏิบัติตามข้อกำหนดและเงื่อนไขฉบับนี้โดยสมบูรณ์
+        หากท่านไม่ยอมรับข้อกำหนดดังกล่าว กรุณาหยุดใช้งานเว็บไซต์ทันที
+      </p>
+
+      <p>
+        เว็บไซต์นี้จัดทำขึ้นเพื่อแสดงข้อมูลสินค้า รายละเอียดผลิตภัณฑ์
+        และข้อมูลที่เกี่ยวข้องกับแบรนด์เท่านั้น โดยไม่มีระบบสมัครสมาชิก
+        ไม่มีระบบกรอกข้อมูลส่วนบุคคล
+        และไม่มีระบบสั่งซื้อสินค้าผ่านเว็บไซต์โดยตรง
+        ข้อมูลทั้งหมดบนเว็บไซต์มีวัตถุประสงค์เพื่อให้ข้อมูลเบื้องต้นแก่ผู้ใช้งานเท่านั้น
+      </p>
+
+      <p>
+        เนื้อหาทั้งหมดที่ปรากฏบนเว็บไซต์ ไม่ว่าจะเป็นข้อความ รูปภาพ กราฟิก โลโก้
+        การออกแบบ หรือองค์ประกอบอื่นใด
+        ถือเป็นทรัพย์สินทางปัญญาของเว็บไซต์หรือเจ้าของสิทธิ์ที่เกี่ยวข้อง
+        ห้ามมิให้ผู้ใช้งานทำการคัดลอก ดัดแปลง เผยแพร่
+        หรือใช้ประโยชน์ในเชิงพาณิชย์โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร
+      </p>
+
+      <p>
+        ผู้ใช้งานตกลงที่จะไม่ใช้เว็บไซต์นี้ในลักษณะที่ผิดกฎหมาย
+        หรือก่อให้เกิดความเสียหายต่อเว็บไซต์ ระบบ หรือบุคคลอื่น
+        รวมถึงการพยายามเข้าถึงระบบโดยไม่ได้รับอนุญาต การส่งข้อมูลที่เป็นอันตราย
+        หรือการกระทำใด ๆ ที่อาจรบกวนการทำงานของเว็บไซต์
+      </p>
+
+      <p>
+        ข้อมูลเกี่ยวกับสินค้า เช่น รายละเอียด คุณสมบัติ หรือคำอธิบายต่าง ๆ
+        อาจมีการเปลี่ยนแปลงได้โดยไม่ต้องแจ้งให้ทราบล่วงหน้า
+        เว็บไซต์ไม่รับประกันว่าข้อมูลทั้งหมดจะถูกต้อง ครบถ้วน
+        หรือเป็นปัจจุบันอยู่เสมอ
+      </p>
+
+      <p>
+        เว็บไซต์อาจมีการเชื่อมโยงไปยังเว็บไซต์หรือแพลตฟอร์มภายนอก เช่น
+        ช่องทางโซเชียลมีเดีย หรือแพลตฟอร์มสำหรับการสั่งซื้อสินค้า
+        ซึ่งอยู่ภายใต้ข้อกำหนดและเงื่อนไขของผู้ให้บริการนั้น ๆ
+        เว็บไซต์ไม่มีส่วนเกี่ยวข้องและไม่รับผิดชอบต่อเนื้อหา นโยบาย
+        หรือการดำเนินงานของเว็บไซต์ภายนอกดังกล่าว
+      </p>
+
+      <p>
+        เราอาจมีการปรับปรุง แก้ไข
+        หรือเปลี่ยนแปลงข้อกำหนดและเงื่อนไขนี้เป็นครั้งคราว
+        โดยไม่ต้องแจ้งให้ทราบล่วงหน้า
+        การใช้งานเว็บไซต์อย่างต่อเนื่องถือว่าท่านยอมรับข้อกำหนดที่มีการปรับปรุงแล้ว
+      </p>
+
+      <p>
+        หากท่านมีข้อสงสัย ข้อเสนอแนะ หรือคำถามเกี่ยวกับนโยบายความเป็นส่วนตัว
+        สามารถติดต่อเราได้ผ่านช่องทางดังต่อไปนี้
+      </p>
+      <p class="burpi-no-indent">อีเมล: support@burpi.co</p>
+      <p class="burpi-no-indent">หรือช่องทางโซเชียลมีเดียของแบรนด์</p>
+    </article>
+  </div>
+</section>
+
+<script>
+  /**
+   * BURPI - Interaction Scripts
+   * Lightweight Vanilla JS for smooth entry animation.
+   * Optimized for performance and strictly name-spaced.
+   */
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("burpi-terms-container");
+
+    // Fallback if IntersectionObserver is not supported
+    if (!("IntersectionObserver" in window)) {
+      if (container) container.classList.add("burpi-is-visible");
+      return;
+    }
+
+    // Smooth fade-in observer for better UX
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("burpi-is-visible");
+            observer.unobserve(entry.target); // Run once
+          }
+        });
+      },
+      {
+        root: null,
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      },
+    );
+
+    if (container) {
+      observer.observe(container);
+    }
+  });
+</script>
