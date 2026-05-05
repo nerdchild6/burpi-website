@@ -1,0 +1,203 @@
+<style>
+  /* Burpi Component Styles
+  Namespace: burpi-
+  Fonts: Inter (English), Noto Sans Thai (Thai)
+*/
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
+
+  .burpi-privacy-wrapper {
+    /* Base wrapper matching Elementor structure */
+    width: 100%;
+    background-color: #f4f5f7; /* Matched from design background */
+    padding: clamp(3rem, 6vw, 6rem) clamp(1rem, 5vw, 2rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .burpi-privacy-container {
+    width: 100%;
+    max-width: 860px; /* Optimal reading width */
+    background: transparent;
+    font-family: "Inter", "Noto Sans Thai", sans-serif;
+    color: #212121;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .burpi-privacy-header {
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .burpi-privacy-title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #111111;
+    margin: 0;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.85rem;
+    font-family: "Inter", "Noto Sans Thai", sans-serif !important;
+  }
+
+  /* Distinctive pink underline from design */
+  .burpi-privacy-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #ec008c; /* Brand pink */
+    border-radius: 2px;
+  }
+
+  .burpi-privacy-meta {
+    margin-bottom: 2rem;
+    font-size: clamp(0.95rem, 1.5vw, 1rem);
+    color: #444444;
+  }
+
+  .burpi-privacy-meta p {
+    margin: 0.25rem 0;
+  }
+
+  .burpi-privacy-body {
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    font-weight: 400;
+    color: #333333;
+  }
+
+  /* Paragraph styling with text indent matching the design */
+  .burpi-privacy-body p {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: left;
+    text-indent: 2rem;
+  }
+
+  /* Remove indent for specific utility blocks */
+  .burpi-privacy-body .burpi-no-indent {
+    text-indent: 0;
+  }
+
+  .burpi-privacy-contact {
+    margin-top: 2.5rem;
+  }
+
+  .burpi-privacy-contact p {
+    margin-bottom: 0.25rem;
+  }
+
+  .burpi-link-primary {
+    color: #ec008c;
+    text-decoration: none;
+    font-weight: 500;
+    transition:
+      color 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  .burpi-link-primary:hover,
+  .burpi-link-primary:focus {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+</style>
+
+<section class="burpi-privacy-wrapper" aria-label="Privacy Policy Section">
+  <article class="burpi-privacy-container">
+    <header class="burpi-privacy-header">
+      <h1 class="burpi-privacy-title">
+        นโยบายความเป็นส่วนตัว (Privacy Policy)
+      </h1>
+    </header>
+
+    <div class="burpi-privacy-meta">
+      <p>เว็บไซต์ : burpi.co</p>
+      <p>อัปเดตล่าสุด : 27 เมษายน 2569</p>
+    </div>
+
+    <div class="burpi-privacy-body">
+      <p>
+        เว็บไซต์ burpi.co (“เรา”) เป็นเว็บไซต์สำหรับแสดงข้อมูลสินค้า
+        รายละเอียดผลิตภัณฑ์ และข้อมูลที่เกี่ยวข้องกับแบรนด์เท่านั้น
+        โดยไม่มีระบบสมัครสมาชิก ไม่มีการกรอกข้อมูลส่วนบุคคล
+        และไม่มีระบบสั่งซื้อสินค้าผ่านเว็บไซต์โดยตรง
+        เราให้ความสำคัญกับความเป็นส่วนตัวของผู้ใช้งานทุกท่าน
+        และมุ่งมั่นในการดำเนินการให้สอดคล้องกับกฎหมายคุ้มครองข้อมูลส่วนบุคคลที่เกี่ยวข้อง
+      </p>
+
+      <p>
+        โดยทั่วไปแล้ว
+        ผู้ใช้งานสามารถเข้าชมเว็บไซต์ของเราได้โดยไม่ต้องให้ข้อมูลส่วนบุคคลใด ๆ
+        อย่างไรก็ตาม
+        ในการใช้งานเว็บไซต์อาจมีการเก็บข้อมูลพื้นฐานโดยอัตโนมัติผ่านระบบของเว็บไซต์
+        เช่น หมายเลข IP Address ประเภทอุปกรณ์ ประเภทของ Browser
+        รวมถึงพฤติกรรมการเข้าชมเว็บไซต์
+        ข้อมูลดังกล่าวจะถูกนำไปใช้เพื่อวิเคราะห์ภาพรวมของการใช้งาน
+        ปรับปรุงประสิทธิภาพของเว็บไซต์
+        และพัฒนาประสบการณ์ของผู้ใช้งานให้ดียิ่งขึ้น
+        โดยไม่มีการนำข้อมูลดังกล่าวไปใช้เพื่อระบุตัวตนของผู้ใช้งานเป็นรายบุคคล
+      </p>
+
+      <p>
+        เว็บไซต์นี้อาจมีการใช้ Cookies หรือเทคโนโลยีที่คล้ายกัน
+        รวมถึงเครื่องมือวิเคราะห์ เช่น Google Analytics หรือ Facebook Pixel
+        เพื่อช่วยให้เราเข้าใจพฤติกรรมการใช้งานของผู้เข้าชมเว็บไซต์
+        และนำไปปรับปรุงเนื้อหา รวมถึงประสบการณ์การใช้งานให้เหมาะสมมากยิ่งขึ้น
+        ผู้ใช้งานสามารถตั้งค่า Browser ของตนเองเพื่อปฏิเสธการใช้ Cookies
+        ได้ตามต้องการ ทั้งนี้การปิดการใช้งาน Cookies
+        อาจส่งผลต่อประสบการณ์การใช้งานบางส่วนของเว็บไซต์
+      </p>
+
+      <p>
+        เราไม่มีนโยบายในการขาย แลกเปลี่ยน
+        หรือเปิดเผยข้อมูลส่วนบุคคลของผู้ใช้งานให้แก่บุคคลภายนอก
+        เว้นแต่เป็นกรณีที่จำเป็นต้องปฏิบัติตามกฎหมาย
+        หรือคำสั่งของหน่วยงานภาครัฐที่เกี่ยวข้อง
+      </p>
+
+      <p>
+        ภายในเว็บไซต์อาจมีการเชื่อมโยงไปยังเว็บไซต์หรือแพลตฟอร์มภายนอก เช่น
+        ช่องทางโซเชียลมีเดีย หรือแพลตฟอร์มสำหรับการสั่งซื้อสินค้า
+        ซึ่งเว็บไซต์ปลายทางเหล่านั้นอาจมีนโยบายความเป็นส่วนตัวที่แตกต่างออกไป
+        เราไม่สามารถควบคุมหรือรับผิดชอบต่อการดำเนินงานหรือเนื้อหาของเว็บไซต์ดังกล่าวได้
+        ผู้ใช้งานควรศึกษานโยบายความเป็นส่วนตัวของเว็บไซต์ปลายทางเพิ่มเติมก่อนใช้งาน
+      </p>
+
+      <p>
+        แม้ว่าเว็บไซต์นี้จะไม่มีการเก็บข้อมูลส่วนบุคคลโดยตรง
+        เราให้ความสำคัญกับความปลอดภัยของระบบ
+        และมีมาตรการพื้นฐานในการป้องกันการเข้าถึงโดยไม่ได้รับอนุญาต
+      </p>
+
+      <p>
+        รวมถึงการดูแลระบบเว็บไซต์ให้มีความปลอดภัยอย่างเหมาะสม
+        เราอาจมีการปรับปรุงหรือแก้ไขนโยบายความเป็นส่วนตัวนี้เป็นครั้งคราว
+        โดยไม่ต้องแจ้งให้ทราบล่วงหน้า ทั้งนี้
+        ผู้ใช้งานสามารถตรวจสอบวันที่อัปเดตล่าสุดได้ที่ด้านบนของหน้านี้
+      </p>
+
+      <div class="burpi-privacy-contact">
+        <p class="burpi-no-indent">
+          หากท่านมีข้อสงสัย ข้อเสนอแนะ หรือคำถามเกี่ยวกับนโยบายความเป็นส่วนตัว
+          สามารถติดต่อเราได้ผ่านช่องทางดังต่อไปนี้
+        </p>
+        <p class="burpi-no-indent">
+          อีเมล:
+          <a
+            href="mailto:support@burpi.co"
+            class="burpi-link-primary"
+            aria-label="ส่งอีเมลถึง support@burpi.co"
+            >support@burpi.co</a
+          >
+        </p>
+        <p class="burpi-no-indent">หรือช่องทางโซเชียลมีเดียของแบรนด์</p>
+      </div>
+    </div>
+  </article>
+</section>
