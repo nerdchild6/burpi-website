@@ -1,0 +1,414 @@
+<style>
+  /* ========================================
+  Burpi Component Styles
+  Namespace Prefix: burpi-
+  ========================================
+*/
+
+  /* 1. Typography & Font Stack imports */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap");
+
+  /* 2. Core Variables */
+  .burpi-return-policy-wrapper {
+    --burpi-color-bg: #f7f7f8;
+    --burpi-color-text-main: #1a1a1a;
+    --burpi-color-text-muted: #4a4a4a;
+    --burpi-color-primary: #ec186e; /* Bright pink from the brand */
+    --burpi-font-primary: "Inter", "Noto Sans Thai", sans-serif;
+
+    --burpi-spacing-xs: 0.5rem;
+    --burpi-spacing-sm: 1rem;
+    --burpi-spacing-md: 1.5rem;
+    --burpi-spacing-lg: 2rem;
+    --burpi-spacing-xl: 3rem;
+
+    background-color: var(--burpi-color-bg);
+    font-family: var(--burpi-font-primary);
+    color: var(--burpi-color-text-main);
+    line-height: 1.6;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 3. Global Resets inside wrapper */
+  .burpi-return-policy-wrapper *,
+  .burpi-return-policy-wrapper *::before,
+  .burpi-return-policy-wrapper *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 4. Layout & Containers */
+  .burpi-container-inner {
+    width: 100%;
+    max-width: 900px;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: var(--burpi-spacing-lg);
+  }
+
+  /* 5. Typography Styles */
+  .burpi-page-title {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--burpi-color-text-main);
+    margin-bottom: var(--burpi-spacing-md);
+  }
+
+  hr.burpi-title-divider {
+    height: 3px !important;
+    background-color: var(--burpi-color-primary) !important;
+    border: none !important;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto var(--burpi-spacing-md) auto !important;
+    border-radius: 2px;
+    display: block !important;
+  }
+
+  .burpi-last-updated {
+    font-size: 0.95rem;
+    color: var(--burpi-color-text-muted);
+    margin-bottom: var(--burpi-spacing-md);
+  }
+
+  .burpi-intro-text {
+    font-size: 1rem;
+    color: var(--burpi-color-text-main);
+    margin-bottom: var(--burpi-spacing-xl);
+  }
+
+  /* 6. Section Styles */
+  .burpi-policy-section {
+    margin-bottom: var(--burpi-spacing-lg);
+    opacity: 0; /* For JS animation */
+    transform: translateY(15px); /* For JS animation */
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .burpi-policy-section.burpi-is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .burpi-section-title {
+    font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+    font-weight: 700;
+    margin-bottom: var(--burpi-spacing-xs);
+    color: var(--burpi-color-text-main);
+  }
+
+  .burpi-section-desc {
+    margin-bottom: var(--burpi-spacing-xs);
+    font-size: 0.95rem;
+  }
+
+  /* 7. Lists */
+  .burpi-bullet-list {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: var(--burpi-spacing-sm);
+    font-size: 0.95rem;
+    color: var(--burpi-color-text-muted);
+  }
+
+  .burpi-bullet-list li {
+    margin-bottom: 0.25rem;
+  }
+
+  /* 8. Utility & Inline Styles */
+  .burpi-text-underline {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .burpi-text-bold {
+    font-weight: 700;
+  }
+
+  .burpi-text-muted {
+    color: var(--burpi-color-text-muted);
+    font-size: 0.95rem;
+    display: block;
+    margin-top: var(--burpi-spacing-xs);
+  }
+
+  /* 9. Contact Info Box */
+  .burpi-contact-info {
+    margin-top: var(--burpi-spacing-xl);
+    padding-top: var(--burpi-spacing-lg);
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .burpi-contact-info p {
+    margin-bottom: var(--burpi-spacing-xs);
+    font-size: 1rem;
+  }
+
+  .burpi-contact-list {
+    list-style-type: none;
+    padding: 0;
+    font-size: 0.95rem;
+    color: var(--burpi-color-text-muted);
+  }
+
+  .burpi-contact-list li {
+    margin-bottom: 0.25rem;
+  }
+
+  hr.burpi-bottom-divider {
+    height: 3px !important;
+    background-color: var(--burpi-color-primary) !important;
+    border: none !important;
+    width: 100%;
+    margin: var(--burpi-spacing-xl) 0 !important;
+    border-radius: 2px;
+    display: block !important;
+  }
+
+  /* 10. Image Wrapper */
+  .burpi-ordering-image-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+  }
+
+  .burpi-ordering-image-wrapper:hover {
+    transform: translateY(-5px);
+  }
+
+  .burpi-ordering-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* 11. Media Queries */
+  @media (max-width: 768px) {
+    .burpi-return-policy-wrapper {
+      padding: var(--burpi-spacing-lg) var(--burpi-spacing-sm);
+    }
+    .burpi-bullet-list {
+      padding-left: 1.25rem;
+    }
+  }
+</style>
+
+<section
+  class="burpi-return-policy-wrapper"
+  aria-label="Return Policy and Ordering Process"
+>
+  <div class="burpi-container-inner">
+    <!-- Header Section -->
+    <header class="burpi-policy-header">
+      <h1 class="burpi-page-title">นโยบายการคืนสินค้า (Return Policy)</h1>
+      <hr class="burpi-title-divider" aria-hidden="true" />
+      <p class="burpi-last-updated">อัปเดตล่าสุด : 27 เมษายน 2569</p>
+      <p class="burpi-intro-text">
+        Burpi ให้ความสำคัญกับคุณภาพสินค้าและความพึงพอใจของลูกค้า
+        หากท่านได้รับสินค้าที่มีปัญหา
+        สามารถติดต่อเพื่อขอเปลี่ยนหรือคืนสินค้าได้ตามเงื่อนไขดังต่อไปนี้
+      </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="burpi-policy-main-content">
+      <article class="burpi-policy-section burpi-animate-target">
+        <h2 class="burpi-section-title">
+          1. กรณีที่สามารถขอคืนหรือเปลี่ยนสินค้าได้
+        </h2>
+        <p class="burpi-section-desc">
+          ลูกค้าสามารถแจ้งขอคืนหรือเปลี่ยนสินค้าได้ในกรณีดังต่อไปนี้
+        </p>
+        <ul class="burpi-bullet-list">
+          <li>ได้รับสินค้าผิดจากคำสั่งซื้อ</li>
+          <li>สินค้าได้รับความเสียหายจากการขนส่ง เช่น กระปุกแตก ฝาเสียหาย</li>
+          <li>
+            สินค้ามีความผิดปกติจากกระบวนการผลิต เช่น ซีลไม่สมบูรณ์ก่อนเปิดใช้งาน
+          </li>
+        </ul>
+      </article>
+
+      <article class="burpi-policy-section burpi-animate-target">
+        <h2 class="burpi-section-title">2. ระยะเวลาในการแจ้งคืนสินค้า</h2>
+        <p class="burpi-section-desc">
+          ลูกค้าต้องแจ้งปัญหาภายใน 3 วันนับจากวันที่ได้รับสินค้า พร้อมแนบหลักฐาน
+          เช่น
+        </p>
+        <ul class="burpi-bullet-list">
+          <li>รูปถ่ายสินค้า</li>
+          <li>วิดีโอขณะเปิดกล่อง (ถ้ามี)</li>
+          <li>เลขคำสั่งซื้อ</li>
+        </ul>
+        <span class="burpi-text-muted">เพื่อให้ทีมงานตรวจสอบได้รวดเร็ว</span>
+      </article>
+
+      <article class="burpi-policy-section burpi-animate-target">
+        <h2 class="burpi-section-title">3. เงื่อนไขของสินค้าในการคืน</h2>
+        <p class="burpi-section-desc">
+          สินค้าที่ขอคืนหรือเปลี่ยนต้องมีลักษณะดังนี้
+        </p>
+        <ul class="burpi-bullet-list">
+          <li>อยู่ในสภาพสมบูรณ์</li>
+          <li>ยังไม่ผ่านการใช้งาน</li>
+          <li>ซีลสินค้ายังไม่ถูกเปิด</li>
+          <li>บรรจุภัณฑ์อยู่ในสภาพเดิม</li>
+        </ul>
+        <span class="burpi-text-muted"
+          ><span class="burpi-text-underline">ยกเว้น</span>
+          ในกรณีที่ปัญหาเกิดจากตัวสินค้าและได้รับการตรวจสอบจากทางแบรนด์แล้ว</span
+        >
+      </article>
+
+      <article class="burpi-policy-section burpi-animate-target">
+        <h2 class="burpi-section-title">4. กรณีที่ไม่สามารถคืนสินค้าได้</h2>
+        <p class="burpi-section-desc">
+          ทางแบรนด์ขอสงวนสิทธิ์ไม่รับคืนสินค้าในกรณีดังต่อไปนี้
+        </p>
+        <ul class="burpi-bullet-list">
+          <li>สินค้าถูกเปิดใช้งานแล้ว</li>
+          <li>ลูกค้าเปลี่ยนใจหลังจากได้รับสินค้า</li>
+          <li>ต้องการเปลี่ยนรสชาติ หรือเปลี่ยนสินค้า</li>
+          <li>สินค้าเสียหายจากการใช้งานของลูกค้า</li>
+          <li>ผลลัพธ์จากการใช้สินค้าไม่ตรงตามความคาดหวังส่วนบุคคล</li>
+        </ul>
+        <span class="burpi-text-muted"
+          >เนื่องจากสินค้าเป็นผลิตภัณฑ์อาหารเสริม
+          ทางแบรนด์ไม่สามารถรับคืนสินค้าที่เปิดใช้งานแล้วได้
+          เพื่อความปลอดภัยและสุขอนามัยของผู้บริโภค</span
+        >
+      </article>
+
+      <article class="burpi-policy-section burpi-animate-target">
+        <h2 class="burpi-section-title">5. การคืนเงินและการเปลี่ยนสินค้า</h2>
+        <p class="burpi-section-desc">
+          เมื่อได้รับข้อมูลครบถ้วน
+          ทางแบรนด์จะดำเนินการตรวจสอบภายในระยะเวลาที่เหมาะสม
+          หากเข้าเงื่อนไขการคืนสินค้า ทางแบรนด์จะดำเนินการดังนี้
+        </p>
+        <ul class="burpi-bullet-list">
+          <li>
+            เปลี่ยนสินค้าใหม่ให้ลูกค้า
+            <strong class="burpi-text-bold">หรือ</strong>
+          </li>
+          <li>คืนเงินผ่านช่องทางที่ลูกค้าใช้ชำระเงิน</li>
+        </ul>
+        <span class="burpi-text-muted"
+          >ระยะเวลาการดำเนินการขึ้นอยู่กับช่องทางการสั่งซื้อและระบบของแพลตฟอร์มนั้นๆ</span
+        >
+      </article>
+
+      <article class="burpi-policy-section burpi-animate-target">
+        <h2 class="burpi-section-title">6. ค่าจัดส่ง</h2>
+        <ul class="burpi-bullet-list">
+          <li>
+            หากความผิดพลาดเกิดจากทางแบรนด์ หรือการขนส่ง
+            <span class="burpi-text-underline"
+              >ทางแบรนด์เป็นผู้รับผิดชอบค่าจัดส่งทั้งหมด</span
+            >
+          </li>
+          <li>
+            หากไม่เข้าเงื่อนไขการคืนสินค้า
+            <span class="burpi-text-underline"
+              >ลูกค้าเป็นผู้รับผิดชอบค่าจัดส่งเอง</span
+            >
+          </li>
+        </ul>
+      </article>
+
+      <!-- Contact Information -->
+      <aside
+        class="burpi-contact-info burpi-animate-target"
+        aria-label="Contact Information"
+      >
+        <p class="burpi-text-bold">
+          หากต้องการแจ้งคืนสินค้า หรือสอบถามข้อมูลเพิ่มเติม สามารถติดต่อได้ที่
+        </p>
+        <ul class="burpi-contact-list">
+          <li>LINE Official: @Burpi.th</li>
+          <li>Facebook: Burpi Thailand</li>
+          <li>Shopee : @Burpi.th</li>
+          <li>TikTok Shop: @Burpi.th</li>
+        </ul>
+      </aside>
+    </main>
+
+    <hr class="burpi-bottom-divider" aria-hidden="true" />
+
+    <!-- Image Placeholder Section -->
+    <section
+      class="burpi-ordering-process-section"
+      aria-label="How to order process"
+    >
+      <figure class="burpi-ordering-image-wrapper">
+        <!-- ========================================== -->
+        <!-- REPLACEMENT INSTRUCTION:                   -->
+        <!-- Replace the 'src' below with your actual   -->
+        <!-- infographic image URL from media library.  -->
+        <!-- ========================================== -->
+        <img
+          src="https://targacar.com/wp-content/uploads/Rectangle-2111.png"
+          alt="วิธีการสั่งซื้อสินค้า Burpi สั่งง่ายๆ ได้หลายช่องทาง ผ่าน Line, Shopee, TikTok Shop และ Website"
+          class="burpi-ordering-image"
+          loading="lazy"
+          width="1200"
+          height="500"
+        />
+      </figure>
+    </section>
+  </div>
+</section>
+
+<script>
+  /* ========================================
+      Burpi Component Interactions
+      Namespace Prefix: burpi-
+      ========================================
+    */
+  document.addEventListener("DOMContentLoaded", () => {
+    // Intersection Observer for smooth fade-in scrolling effects
+    const animateTargets = document.querySelectorAll(".burpi-animate-target");
+
+    // Check if browser supports IntersectionObserver to maintain robust functionality
+    if ("IntersectionObserver" in window) {
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px 0px -50px 0px", // Trigger slightly before it comes into full view
+        threshold: 0.1,
+      };
+
+      const sectionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("burpi-is-visible");
+            // Stop observing once animated in
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      animateTargets.forEach((target) => {
+        sectionObserver.observe(target);
+      });
+    } else {
+      // Fallback for older browsers: show all immediately
+      animateTargets.forEach((target) => {
+        target.classList.add("burpi-is-visible");
+      });
+    }
+  });
+</script>
