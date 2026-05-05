@@ -1,0 +1,476 @@
+<style>
+/* ==========================================================================
+   Burpi Component Namespace Styles
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --burpi-primary: #ed1e79; /* Brand Pink */
+    --burpi-primary-light: #ffe6f0;
+    --burpi-primary-dark: #c41460;
+    --burpi-secondary: #fff;
+    --burpi-text-main: #333333;
+    --burpi-text-muted: #666666;
+    --burpi-bg-light: #f8f9fa;
+    --burpi-line-green: #00c300;
+    --burpi-shopee: #ee4d2d;
+    --burpi-tiktok: #000000;
+    --burpi-border-radius: 20px;
+    --burpi-transition: all 0.3s ease;
+}
+
+/* Base Reset within Namespace */
+.burpi-wrapper {
+    font-family: 'Fredoka', 'Noto Sans Thai', sans-serif;
+    color: var(--burpi-text-main);
+    line-height: 1.5;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 auto;
+    padding: 50px 50px;
+    background-color: var(--burpi-bg-light); /* Assuming the light gray bg outside the card */
+}
+
+.burpi-wrapper *, .burpi-wrapper *::before, .burpi-wrapper *::after {
+    box-sizing: inherit;
+}
+
+.burpi-wrapper img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.burpi-wrapper a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--burpi-transition);
+}
+
+/* Typography Hierarchy */
+.burpi-section-title {
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.burpi-title-underline {
+    height: 4px;
+    width: 150px;
+    background-color: var(--burpi-primary);
+    margin: 0 auto 30px auto;
+    border-radius: 2px;
+}
+
+/* Main Card */
+.burpi-main-card {
+    background-color: var(--burpi-secondary);
+    border: 3px solid var(--burpi-primary);
+    border-radius: var(--burpi-border-radius);
+    position: relative;
+    overflow: visible; /* To allow bubble to overflow */
+    box-shadow: 0 10px 30px rgba(237, 30, 121, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Bubble Overlay */
+.burpi-top-bubble {
+    position: absolute;
+    top: -20px;
+    right: 20px;
+    background-color: var(--burpi-primary);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    box-shadow: 0 4px 10px rgba(237, 30, 121, 0.3);
+    z-index: 10;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Header Section */
+.burpi-card-header {
+    background: linear-gradient(180deg, #fff0f5 0%, #ffffff 100%);
+    border-radius: calc(var(--burpi-border-radius) - 3px) calc(var(--burpi-border-radius) - 3px) 0 0;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+}
+
+.burpi-header-img {
+    width: 150px;
+    flex-shrink: 0;
+    transform: translateY(-20px); /* Slightly pop out of top */
+}
+
+.burpi-header-content {
+    text-align: center;
+}
+
+.burpi-header-subtitle {
+    color: var(--burpi-text-main);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.burpi-header-subtitle::before,
+.burpi-header-subtitle::after {
+    content: '✦'; /* Simple star char */
+    color: var(--burpi-primary);
+    font-size: 1rem;
+}
+
+.burpi-header-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+.burpi-header-badge {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--burpi-primary);
+    color: white;
+    padding: 8px 25px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    gap: 10px;
+}
+
+/* Steps Grid */
+.burpi-steps-container {
+    padding: 20px 30px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.burpi-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    min-width: 0; /* Prevents flex blowout */
+}
+
+.burpi-step-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--burpi-primary);
+    font-size: 2.5rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.burpi-step-number {
+    width: 40px;
+    height: 40px;
+    background-color: var(--burpi-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.burpi-step-title {
+    color: var(--burpi-primary);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.burpi-step-desc {
+    font-size: 0.9rem;
+    color: var(--burpi-text-muted);
+    margin-bottom: 15px;
+    min-height: 2.7em; /* Align visually */
+}
+
+.burpi-step-visual {
+    width: 100%;
+    max-width: 160px;
+    margin: 0 auto auto auto;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.burpi-step-visual img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Step specific elements */
+.burpi-qr-wrapper {
+    border: 2px solid #eee;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+.burpi-btn-line {
+    background-color: var(--burpi-line-green);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    width: 100%;
+    justify-content: center;
+}
+.burpi-btn-line:hover {
+    background-color: #00a000;
+}
+
+.burpi-chat-mockup, .burpi-illustration {
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.burpi-step-4-footer {
+    background-color: var(--burpi-primary-light);
+    border: 1px solid var(--burpi-primary);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+}
+.burpi-step-4-footer svg {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    fill: var(--burpi-primary);
+}
+.burpi-step-4-text {
+    font-size: 0.75rem;
+    color: var(--burpi-text-main);
+    font-weight: 500;
+    line-height: 1.3;
+}
+.burpi-step-4-text strong {
+    color: var(--burpi-primary);
+    display: block;
+}
+
+/* Channels Section */
+.burpi-channels-wrapper {
+    display: flex;
+    align-items: stretch;
+    padding: 0 20px 20px 20px;
+    gap: 15px;
+}
+
+.burpi-channels-label {
+    background-color: var(--burpi-primary);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.burpi-platform-links {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.burpi-platform {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 8px 15px;
+    border-radius: 50px;
+}
+
+.burpi-platform img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+.burpi-platform-details {
+    display: flex;
+    flex-direction: column;
+}
+.burpi-platform-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1;
+}
+.burpi-search-pill {
+    background-color: var(--burpi-primary);
+    color: white;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.burpi-channels-illustration {
+    width: 80px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Bottom Bar */
+.burpi-bottom-bar {
+    background-color: var(--burpi-primary);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 0 0 calc(var(--burpi-border-radius) - 3px) calc(var(--burpi-border-radius) - 3px);
+    font-weight: 500;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.burpi-bottom-bar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: var(--burpi-primary);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .burpi-steps-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .burpi-step {
+        flex: 1 1 40%; /* 2 columns */
+        max-width: 45%;
+    }
+    .burpi-step-arrow {
+        display: none; /* Hide arrows on tablet/mobile to save space */
+    }
+    .burpi-channels-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    .burpi-channels-label {
+        width: 100%;
+        padding: 10px;
+        flex-direction: row;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .burpi-card-header {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 50px; /* Make room for top bubble */
+    }
+    .burpi-header-img {
+        width: 120px;
+        transform: translateY(0);
+        margin-bottom: 20px;
+    }
+    .burpi-top-bubble {
+        top: -15px;
+        right: 50%;
+        transform: translateX(50%);
+        width: max-content;
+    }
+    .burpi-step {
+        flex: 1 1 100%; /* 1 column */
+        max-width: 100%;
+    }
+    .burpi-platform-links {
+        flex-direction: column;
+        width: 100%;
+    }
+    .burpi-platform {
+        width: 100%;
+        justify-content: center;
+    }
+    .burpi-channels-illustration {
+        display: none; /* Hide on small mobile to save space */
+    }
+}
+</style>
+
+<section id="burpi-how-to-order-section" class="burpi-wrapper">
+    
+    <header>
+        <h2 class="burpi-section-title">วิธีการสั่งซื้อ (How to Order)</h2>
+        <div class="burpi-title-underline" aria-hidden="true"></div>
+    </header>
+
+    <article class="burpi-main-card" style="border: none; background: transparent; box-shadow: none; padding: 0;">
+        <!-- Replace this src with the actual URL of your uploaded image -->
+        <img src="https://targacar.com/wp-content/uploads/Rectangle-2111.png" alt="วิธีการสั่งซื้อสินค้า - สั่งง่ายๆ ได้หลายช่องทาง" style="width: 100%; height: auto; display: block; border-radius: var(--burpi-border-radius);">
+    </article>
+</section>
+
+<script>
+    // Namespace: burpi
+    // Vanilla JS can be added here if specific interactivity is needed for this widget later.
+    // Currently, CSS handles the responsive layout and hover states smoothly.
+    document.addEventListener('DOMContentLoaded', () => {
+        // Example: simple tracking or console log confirming load
+        // console.log('Burpi How-To-Order Component Loaded');
+    });
+</script>
