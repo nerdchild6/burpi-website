@@ -73,16 +73,25 @@
     padding-right: 2rem;
   }
 
-  /* Stylized Logo Representation (Replace with actual img if preferred) */
-  .burpi-footer-logo-text {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--burpi-primary-pink);
-    letter-spacing: -1.5px;
-    margin: 0 0 1rem 0;
-    line-height: 1;
-    display: block;
+  /* Logo Image Link Container */
+  .burpi-footer-logo-link {
+    display: inline-block;
+    margin: 0 0 1.25rem 0;
     text-decoration: none;
+    transition: var(--burpi-transition);
+  }
+
+  .burpi-footer-logo-link:hover,
+  .burpi-footer-logo-link:focus {
+    opacity: 0.85;
+  }
+
+  /* Logo Image Element */
+  .burpi-footer-logo-img {
+    max-width: 80px !important; /* Adjust this value to match your actual logo's desired display width */
+    height: auto;
+    display: block;
+    object-fit: contain;
   }
 
   .burpi-brand-desc {
@@ -210,11 +219,18 @@
     <div class="burpi-footer-main-grid">
       <!-- Brand Column -->
       <div class="burpi-brand-col">
-        <!-- Using stylized text as a placeholder for the SVG logo to maintain self-containment. 
-             Replace this anchor with your <img> tag if needed. -->
-        <a href="/" class="burpi-footer-logo-text" aria-label="Burpi Home"
-          >burpi</a
-        >
+        <!-- Logo Image Implementation -->
+        <a href="/" class="burpi-footer-logo-link" aria-label="Burpi Home">
+          <!-- Replace with Website Logo Image (SVG recommended for best quality) -->
+          <img
+            src="https://burpi.co.th/wp-content/uploads/2026/05/Burpi-Brandbook_page-0007-1-1-e1778202543858.png"
+            alt="Burpi Dietary Supplement Brand Logo"
+            class="burpi-footer-logo-img"
+            width="140"
+            height="40"
+            loading="lazy"
+          />
+        </a>
         <p class="burpi-brand-desc">
           ออกแบบผลิตภัณฑ์เพื่อผู้หญิง ที่ต้องการดูแลตัวเองอย่างมั่นใจในทุกวัน
         </p>
@@ -224,9 +240,13 @@
       <nav aria-label="เกี่ยวกับเรา (About Us)">
         <h3 class="burpi-footer-heading">เกี่ยวกับเรา</h3>
         <ul class="burpi-footer-nav">
-          <li><a href="#">เรื่องราวของแบรนด์</a></li>
-          <li><a href="#">ความปลอดภัยและมาตรฐาน</a></li>
-          <li><a href="#">งานวิจัย</a></li>
+          <li><a href="/about-us">เรื่องราวของแบรนด์</a></li>
+          <li>
+            <a href="/creatine">ความปลอดภัยและมาตรฐาน</a>
+          </li>
+          <li>
+            <a href="/research">งานวิจัย</a>
+          </li>
         </ul>
       </nav>
 
@@ -234,8 +254,8 @@
       <nav aria-label="การสั่งซื้อ (Ordering)">
         <h3 class="burpi-footer-heading">การสั่งซื้อ</h3>
         <ul class="burpi-footer-nav">
-          <li><a href="#">วิธีการสั่งซื้อ</a></li>
-          <li><a href="#">นโยบายการคืนสินค้า</a></li>
+          <li><a href="/how-to-order">วิธีการสั่งซื้อ</a></li>
+          <li><a href="/return-policy">นโยบายการคืนสินค้า</a></li>
         </ul>
       </nav>
 
@@ -251,7 +271,7 @@
           >
             <!-- Replace src with your actual image URL -->
             <img
-              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074603.png"
+              src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-05-074603.png"
               alt="Facebook Icon"
             />
           </a>
@@ -262,7 +282,7 @@
             aria-label="Visit our Instagram page"
           >
             <img
-              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074615.png"
+              src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-05-074615.png"
               alt="Instagram Icon"
             />
           </a>
@@ -273,15 +293,15 @@
             aria-label="Visit our TikTok page"
           >
             <img
-              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074627.png"
+              src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-05-074627.png"
               alt="TikTok Icon"
             />
           </a>
           <!-- Shop Icon -->
           <a href="#" class="burpi-social-icon" aria-label="Visit our Store">
             <img
-              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074658.png"
-              alt="Shop Icon"
+              src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-05-074658.png"
+              alt="Shopee Icon"
             />
           </a>
           <!-- Chat Icon -->
@@ -291,7 +311,7 @@
             aria-label="Chat with us on Line"
           >
             <img
-              src="https://targacar.com/wp-content/uploads/Screenshot-2026-05-05-074710.png"
+              src="https://burpi.co.th/wp-content/uploads/2026/05/Screenshot-2026-05-05-074710.png"
               alt="Chat Icon"
             />
           </a>
@@ -306,9 +326,9 @@
       </p>
 
       <ul class="burpi-legal-nav">
-        <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
-        <li><a href="#">ข้อกำหนดและเงื่อนไข</a></li>
-        <li><a href="#">ข้อจำกัดความรับผิดชอบ</a></li>
+        <li><a href="/privacy-policy">นโยบายความเป็นส่วนตัว</a></li>
+        <li><a href="/terms-and-conditions">ข้อกำหนดและเงื่อนไข</a></li>
+        <li><a href="/disclaimer">ข้อจำกัดความรับผิดชอบ</a></li>
       </ul>
     </div>
   </div>
